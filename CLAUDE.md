@@ -25,10 +25,11 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 | Arquivo | Função |
 |---|---|
-| `index.html` | Estrutura HTML da página (~398 linhas, ~19 KB): cabeçalho, 5 abas, modal de configuração e importação de `styles.css`, `script.js` e `firebase.js`. |
-| `styles.css` | Estilos CSS completos (~2041 linhas, ~42 KB): variáveis `:root`, estética *Tomo Sombrio de Baróvia*, animações, selo de teste e responsividade. |
-| `script.js` | JavaScript principal (~2992 linhas, ~154 KB): `STANDALONE_FIREBASE_CONFIG`, `CHARACTER_IMAGES`, `CLASSES_DATA`, renderização das abas, `localStorage`, áudio procedural (`GothicAudio`) e partículas em `<canvas>`. |
+| `index.html` | Estrutura HTML da página (~382 linhas, ~18 KB): cabeçalho, 5 abas, modal de configuração e importação de `styles.css`, `script.js` e `firebase.js`. |
+| `styles.css` | Estilos CSS completos (~2289 linhas, ~50 KB): variáveis `:root`, estética *Noite nas Brumas*, animações, selo de teste e responsividade. |
+| `script.js` | JavaScript principal (~3074 linhas, ~158 KB): `STANDALONE_FIREBASE_CONFIG`, `CHARACTER_IMAGES`, `CLASSES_DATA`, renderização das abas, `localStorage`, áudio procedural (`GothicAudio`) e partículas em `<canvas>`. |
 | `firebase.js` | Módulo ES opcional (~116 linhas, ~4 KB): integração com Firebase Auth e Cloud Firestore (carregado via `type="module"`). |
+| `assets/` | Ilustrações originais em SVG: `castelo`, `floresta-longe`, `floresta-perto` e `cemiterio` (cenário de fundo e retratos provisórios). |
 | `.nojekyll` | Arquivo vazio para o GitHub Pages servir arquivos estáticos diretamente, sem processamento Jekyll. |
 | `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md` | Livro de regras usado como fonte das fichas. |
 | `README.md` | Descrição curta do projeto (ainda mínima). |
@@ -60,7 +61,9 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - `STANDALONE_FIREBASE_CONFIG` — configuração opcional do Firebase para deploy independente.
 - `CHARACTER_IMAGES` — mapa de 36 chaves (`barbaro-1` .. `patrulheiro-3`) para URLs ou caminhos relativos de retratos.
 - `CLASSES_DATA` — fonte única de verdade com as 12 classes e seus 3 personagens cada.
-- `renderCharMetaPills(char)` — exibe etiquetas (`pronouns`, `level`, `race`, `hp`, `ac`, `subclass`, `background`), destacando `elu/delu` quando `isNeutral: true`.
+- `renderCharMetaPills(char)` — exibe etiquetas (`pronouns`, `race`, `subclass`, `background`), destacando `elu/delu` quando `isNeutral: true`.
+- `renderCharVitals(char)` — medidores separados e animados: Nível (d20), Pontos de Vida (coração) e Classe de Armadura (escudo).
+- `initScene()` / `updateSceneDim()` — paralaxe do cenário, escurecimento ao rolar ou trocar de aba e efeito de clique nos botões.
 - `renderCharPersonality(char)` — exibe a breve descrição de personalidade no cartão e em *Meu Personagem*.
 - `renderCharSheetDetails(char)` — exibe a *"Ficha Completa"* a partir de `char.details` (combate, salvaguardas, ataques, perícias, características, magias, talentos, traços, ferramentas, idiomas e equipamento), em *Meu Personagem* e no botão *"Ver ficha completa"* de cada cartão.
 - `copyCharacterSummary()` / `copyPartySummary()` — copiam resumos formatados para a área de transferência.
@@ -68,7 +71,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - `initAshParticles()` — partículas de cinza/brasa em `<canvas>`.
 
 ### Dependências externas (CDN)
-- Google Fonts: `Cinzel`, `Lora` e `Source Sans 3`.
+- Google Fonts: `Grenze Gotisch` (só marca, abertura e nomes de classe) e `Grenze` (todo o resto).
 - Firebase JS SDK `11.6.1` (`firebase-app.js`, `firebase-auth.js`, `firebase-firestore.js`) via `gstatic.com` — ativado apenas quando `__firebase_config` ou `STANDALONE_FIREBASE_CONFIG` estiver preenchido.
 
 ### Persistência
@@ -132,7 +135,7 @@ Regras usadas (fonte: `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md`):
 ## 7. Pendências e Pontos de Atenção
 
 - **Selo de teste ativo:** `.test-badge` (`✦ Teste de Modificação Ativo`) ainda está visível no card inicial (`#view-guide`) e pode ser removido quando o usuário pedir.
-- **Imagens dos personagens:** todas as 36 entradas de `CHARACTER_IMAGES` estão vazias (`""`), usando placeholders SVG.
+- **Imagens dos personagens:** todas as 36 entradas de `CHARACTER_IMAGES` estão vazias (`""`), usando a cena provisória em janela ogival com o emblema da classe.
 - **Firebase:** `STANDALONE_FIREBASE_CONFIG` está vazio; o site funciona hoje apenas em **Modo Local**.
 - **README.md:** ainda contém apenas uma frase curta; pode ser atualizado futuramente com o link do GitHub Pages e instruções básicas.
 
@@ -140,7 +143,9 @@ Regras usadas (fonte: `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md`):
 
 ## 8. Convenções e Checklist de Publicação
 
-- Mantenha a estética **Tomo Sombrio de Baróvia** usando as variáveis CSS em `:root` (`--bg-void`, `--ink-primary`, `--crimson`, `--brass`, `--font-display`, `--font-body`, `--font-ui`).
+- Mantenha a estética **Noite nas Brumas** (medieval moderno, suspense, luar frio + sangue) usando as variáveis CSS em `:root` (`--bg-void`, `--ink-primary`, `--crimson`, `--moon`, `--candle`, `--font-title`, `--font-display`, `--font-body`, `--font-ui`).
+- As ilustrações devem ser originais ou de uso livre: o repositório é público, então não publique arte oficial dos livros.
+- Toda animação nova precisa respeitar `prefers-reduced-motion`.
 - Preserve a funcionalidade opcional (campos novos em personagens devem ser tratados com fallback).
 - Antes de publicar alterações no site:
   1. Validar a sintaxe de `script.js` e `firebase.js` com `node --check`.
