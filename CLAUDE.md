@@ -1,4 +1,4 @@
-# GEMINI.md — Crônicas das Brumas (Site-Campe-es-RPG)
+# CLAUDE.md — Crônicas das Brumas (Site-Campe-es-RPG)
 
 Guia de contexto e instruções para assistentes de IA trabalharem neste repositório com segurança, clareza e consistência.
 
@@ -31,7 +31,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 | `firebase.js` | Módulo ES opcional (~116 linhas, ~4 KB): integração com Firebase Auth e Cloud Firestore (carregado via `type="module"`). |
 | `.nojekyll` | Arquivo vazio para o GitHub Pages servir arquivos estáticos diretamente, sem processamento Jekyll. |
 | `README.md` | Descrição curta do projeto (ainda mínima). |
-| `GEMINI.md` | Este arquivo de contexto e instruções para agentes de IA. |
+| `CLAUDE.md` | Este arquivo de contexto e instruções para agentes de IA. |
 
 ---
 
