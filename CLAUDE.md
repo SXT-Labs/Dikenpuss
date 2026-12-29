@@ -138,7 +138,7 @@ Regras usadas (fonte: `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md`):
 
 - **Selo de teste ativo:** `.test-badge` (`✦ Teste de Modificação Ativo`) ainda está visível no card inicial (`#view-guide`) e pode ser removido quando o usuário pedir.
 - **Imagens dos personagens:** todas as 36 entradas de `CHARACTER_IMAGES` estão vazias (`""`), usando a cena provisória em janela ogival com o emblema da classe.
-- **Firebase:** `FIREBASE_CONFIG` está vazio até o usuário criar o projeto; enquanto isso o site funciona em **Modo Local**.
+- **Firebase:** ligado ao projeto `maldicaodestrahd` (plano grátis Spark), com login anônimo, Firestore e regras publicadas e testadas. Se `firestore.rules` mudar, o usuário precisa colar de novo no Console. Para testes, use outro código de mesa (ex.: `teste-tecnico`) e apague o que criar.
 - **PDF editável:** o usuário vai enviar a ficha; o plano é o botão "Baixar PDF editável" em *Meu Personagem*, preenchendo `assets/ficha-editavel.pdf` com o personagem escolhido.
 - **README.md:** ainda contém apenas uma frase curta; pode ser atualizado futuramente com o link do GitHub Pages e instruções básicas.
 

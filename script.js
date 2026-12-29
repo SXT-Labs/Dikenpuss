@@ -5,12 +5,12 @@
  * Vazio = cada pessoa vê só a própria escolha, guardada no aparelho.
  * ===================================================================== */
 const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: "",
+  apiKey: "AIzaSyC7kzQkbPgd2w3k6g8GzetYjyoR4Vp7N6I",
+  authDomain: "maldicaodestrahd.firebaseapp.com",
+  projectId: "maldicaodestrahd",
+  storageBucket: "maldicaodestrahd.firebasestorage.app",
+  messagingSenderId: "791698712292",
+  appId: "1:791698712292:web:1e08a4bb486eaa79ccaef1",
 };
 
 /* =====================================================================
