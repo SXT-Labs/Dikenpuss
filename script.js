@@ -1,10 +1,10 @@
 /* =====================================================================
- * 0. CONFIGURAÇÃO FIREBASE PARA DEPLOY NA VERCEL (STANDALONE)
- * Quando subir na Vercel com seu próprio projeto Firebase, preencha os
- * campos abaixo. Se deixar vazio, o app usa automaticamente a config
- * do ambiente (se existir) ou funciona em Modo Local (localStorage).
+ * 0. CONFIGURAÇÃO DO FIREBASE (ABA "A MESA" COMPARTILHADA)
+ * Cole aqui o firebaseConfig do Console do Firebase. Esses valores são
+ * públicos por natureza; quem protege os dados é o firestore.rules.
+ * Vazio = cada pessoa vê só a própria escolha, guardada no aparelho.
  * ===================================================================== */
-const STANDALONE_FIREBASE_CONFIG = {
+const FIREBASE_CONFIG = {
   apiKey: "",
   authDomain: "",
   projectId: "",
@@ -1900,7 +1900,6 @@ const state = {
   playerNotes: '',
   campaignCode: 'barovia-principal',
   partyMembers: [],
-  firebaseMode: 'local', // 'local' | 'platform' | 'standalone'
   currentUser: null,
   confirmingClear: false,
 };
@@ -2216,12 +2215,19 @@ function renderClassesGrid() {
           <p class="class-desc">${cls.description}</p>
           <div class="class-card-foot">
             <span class="stat-chip">${cls.primaryStats.join(' · ')}</span>
-            <span class="class-cta">Ver 3 opções →</span>
+            <span class="class-cta">${classAvailability(cls)} →</span>
           </div>
         </button>
       `
     )
     .join('');
+}
+
+function classAvailability(cls) {
+  const total = cls.characters.length;
+  const free = cls.characters.filter((ch) => !findClaimByOther(ch.id)).length;
+  if (free === total) return `Ver ${total} opções`;
+  return free === 0 ? 'Todos escolhidos' : `${free} de ${total} ${free === 1 ? 'livre' : 'livres'}`;
 }
 
 function openClass(classId, direction = 'forward') {
@@ -2392,24 +2398,17 @@ function renderCharactersView() {
           const isSelected =
             state.chosenCharacter?.classId === cls.id &&
             state.chosenCharacter?.characterId === char.id;
-          const myUid = state.currentUser?.uid || null;
-          const claimedByOther = state.partyMembers.find(
-            (m) =>
-              m.campaignCode === state.campaignCode &&
-              m.classId === cls.id &&
-              m.characterId === char.id &&
-              m.uid !== myUid
-          );
+          const claimedByOther = findClaimByOther(char.id);
 
           return `
             <article
               id="card-${char.id}"
-              class="tome-card interactive-card char-card stagger-card ${isSelected ? 'is-selected' : ''}"
+              class="tome-card interactive-card char-card stagger-card ${isSelected ? 'is-selected' : ''} ${claimedByOther ? 'is-claimed' : ''}"
               style="animation-delay: ${i * 60 + 50}ms;"
             >
               <span class="sheen-layer" aria-hidden="true"></span>
               <div style="position: relative;" class="portrait-wrap">
-                ${claimedByOther ? `<span class="claimed-badge">Reivindicado por ${escapeHtml(claimedByOther.playerName || 'Jogador')}</span>` : ''}
+                ${claimedByOther ? `<span class="claimed-badge">Escolhido por ${escapeHtml(claimedByOther.playerName || 'outra pessoa')}</span>` : ''}
                 ${renderCharacterPortrait(char, cls)}
                 ${isSelected ? getWaxSealSvg(false) : ''}
               </div>
@@ -2445,11 +2444,12 @@ function renderCharactersView() {
               <div class="card-actions">
                 <button
                   type="button"
-                  class="btn ${isSelected ? '' : 'btn-crimson'}"
+                  class="btn ${isSelected || claimedByOther ? '' : 'btn-crimson'}"
+                  ${claimedByOther ? 'disabled' : ''}
                   style="width: 100%;"
                   onclick="chooseCharacter('${cls.id}', '${char.id}')"
                 >
-                  ${isSelected ? 'Escolhido' : 'Escolher Personagem'}
+                  ${claimedByOther ? 'Indisponível' : isSelected ? 'Escolhido' : 'Escolher Personagem'}
                 </button>
                 ${isSelected ? `
                   <button type="button" class="btn btn-ghost" style="width: 100%;" onclick="switchTab('selected')">
@@ -2467,12 +2467,27 @@ function renderCharactersView() {
   animateStatBars(container);
 }
 
-function chooseCharacter(classId, characterId) {
-  if (state.isTransitioning) return;
+let isChoosing = false;
+async function chooseCharacter(classId, characterId) {
+  if (state.isTransitioning || isChoosing) return;
+
+  // Com a mesa conectada, a escolha só vale depois que o banco confirma a reserva
+  if (cloudTable) {
+    isChoosing = true;
+    const result = await cloudTable.claim(classId, characterId);
+    isChoosing = false;
+    if (result.status === 'taken') {
+      showToast(`Tarde demais: ${result.by || 'outra pessoa'} já escolheu este personagem.`);
+      return;
+    }
+    if (result.status === 'error') {
+      showToast('Não consegui falar com a mesa. Confira a internet e tente de novo.');
+      return;
+    }
+  }
 
   state.chosenCharacter = { classId, characterId };
   saveCharacter();
-  syncSelectionToCloud();
   updateSelectedDot();
   GothicAudio.playSealStamp();
 
@@ -2498,16 +2513,19 @@ function chooseCharacter(classId, characterId) {
   }, 420);
 }
 
-function handleClearChoice() {
+async function handleClearChoice() {
   if (!state.confirmingClear) {
     state.confirmingClear = true;
     renderSelectedView();
     return;
   }
+  if (cloudTable && !(await cloudTable.release(state.campaignCode, state.chosenCharacter.characterId))) {
+    showToast('Não consegui falar com a mesa. Confira a internet e tente de novo.');
+    return;
+  }
   state.chosenCharacter = null;
   state.confirmingClear = false;
   saveCharacter();
-  removeSelectionFromCloud();
   updateSelectedDot();
   GothicAudio.playFilterClick();
   showToast('Escolha limpa. Pronto para um novo herói.');
@@ -2692,25 +2710,32 @@ function updatePlayerMeta(field, value) {
   savePlayerMetaLocal();
 }
 
-function savePlayerMetaNow() {
+async function savePlayerMetaNow() {
   savePlayerMetaLocal();
   if (state.chosenCharacter) {
-    syncSelectionToCloud();
-    showToast('Dados atualizados na mesa!');
+    const saved = await syncSelectionToCloud();
+    if (saved) showToast(cloudTable ? 'Dados atualizados na mesa!' : 'Dados salvos neste aparelho!');
+    else if (state.chosenCharacter) showToast('Não consegui falar com a mesa. Tente de novo.');
   } else {
     showToast('Nome salvo!');
   }
 }
 
-function updateCampaignCode() {
+async function updateCampaignCode() {
   const input = document.getElementById('campaign-code-input');
   if (!input) return;
   const clean = input.value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-') || 'barovia-principal';
+  if (clean === state.campaignCode) return;
+  const oldTable = state.campaignCode;
   state.campaignCode = clean;
   savePlayerMetaLocal();
-  if (state.chosenCharacter) syncSelectionToCloud();
-  renderPartyView();
   showToast(`Mesa alterada para: ${clean}`);
+  try {
+    await cloudTable?.changeTable(oldTable);
+  } catch (e) {
+    showToast('Não consegui abrir essa mesa. Tente de novo.');
+  }
+  if (state.activeTab === 'party') renderPartyView();
 }
 
 function renderPartyView() {
@@ -2729,7 +2754,7 @@ function renderPartyView() {
               campaignCode: state.campaignCode,
               classId: state.chosenCharacter.classId,
               characterId: state.chosenCharacter.characterId,
-              playerName: state.playerName || 'Você (Local)',
+              playerName: state.playerName || 'Você',
               playerNotes: state.playerNotes || '',
             },
           ]
@@ -2739,7 +2764,7 @@ function renderPartyView() {
     <div class="section-top-bar">
       <div>
         <h2>A Mesa</h2>
-        <p>Acompanhe em tempo real os personagens já reivindicados pelo seu grupo.</p>
+        <p>Acompanhe em tempo real os personagens já escolhidos pelo seu grupo.</p>
       </div>
       <button type="button" class="btn btn-crimson" onclick="copyPartySummary()">
         Copiar Resumo da Mesa
@@ -2782,7 +2807,7 @@ function renderPartyView() {
                   <article class="tome-card party-card stagger-card ${isMine ? 'is-selected' : ''}" style="animation-delay: ${i * 55}ms;">
                     <div style="position: relative;">
                       ${renderCharacterPortrait(char, cls)}
-                      ${isMine ? getWaxSealSvg(false) : `<span class="claimed-badge">Jogador</span>`}
+                      ${isMine ? getWaxSealSvg(false) : ''}
                     </div>
                     <div>
                       <h3 class="char-name">${char.name}</h3>
@@ -2858,34 +2883,64 @@ function copyRawText(text, successMsg) {
   }
 }
 
-function copyTextSnippet(elementId, successMsg) {
-  const el = document.getElementById(elementId);
-  if (el) copyRawText(el.innerText, successMsg);
-}
-
-function openConfigModal() {
-  const statusText = document.getElementById('modal-firebase-status');
-  if (statusText) {
-    statusText.textContent =
-      state.firebaseMode === 'platform'
-        ? 'Nuvem Sincronizada (Firebase da Plataforma)'
-        : state.firebaseMode === 'standalone'
-          ? 'Nuvem Sincronizada (Firebase Próprio / Vercel)'
-          : 'Modo Local (localStorage — preencha STANDALONE_FIREBASE_CONFIG para sincronizar na nuvem)';
-  }
-  document.getElementById('config-modal').classList.add('open');
-}
-
-function closeConfigModal() {
-  document.getElementById('config-modal').classList.remove('open');
-}
-
 /* =====================================================================
- * 11. HOOKS FIREBASE (SUBSTITUÍDOS PELO MÓDULO ES ABAIXO QUANDO ATIVO)
+ * 11. MESA COMPARTILHADA (firebase.js preenche cloudTable quando conecta)
  * ===================================================================== */
-let syncSelectionToCloud = () => {};
-let removeSelectionFromCloud = () => {};
-let handleAuthClick = () => showToast('Configure o Firebase para entrar com sua conta.');
+let cloudTable = null;
+
+function findClaimByOther(characterId) {
+  const myUid = state.currentUser?.uid || null;
+  return state.partyMembers.find(
+    (m) => m.campaignCode === state.campaignCode && m.characterId === characterId && m.uid !== myUid
+  );
+}
+
+async function syncSelectionToCloud() {
+  if (!cloudTable || !state.chosenCharacter) return true;
+  const { classId, characterId } = state.chosenCharacter;
+  const result = await cloudTable.claim(classId, characterId);
+  if (result.status === 'taken') loseLocalChoice(result.by);
+  return result.status === 'ok';
+}
+
+// Alguém reservou este personagem antes: desfaz a escolha guardada no aparelho
+function loseLocalChoice(playerName) {
+  const { classId, characterId } = state.chosenCharacter;
+  const cls = CLASSES_DATA.find((c) => c.id === classId);
+  const char = cls?.characters.find((ch) => ch.id === characterId);
+  state.chosenCharacter = null;
+  saveCharacter();
+  updateSelectedDot();
+  if (state.activeTab === 'selected') renderSelectedView();
+  refreshPartyViews(true);
+  showToast(`${char?.name || 'Este personagem'} já foi escolhido por ${playerName || 'outra pessoa'}.`);
+}
+
+// Redesenha a tela atual quando a mesa muda, sem repetir animações nem fechar fichas abertas
+let lastPartyKey = '';
+function refreshPartyViews(force = false) {
+  const key = state.partyMembers
+    .map((m) => [m.characterId, m.uid, m.playerName, m.playerNotes].join('|'))
+    .sort()
+    .join('\n');
+  if (key === lastPartyKey && !force) return;
+  lastPartyKey = key;
+
+  const view = document.getElementById(`view-${state.activeTab}`);
+  const render = { classes: renderClassesGrid, characters: renderCharactersView, party: renderPartyView }[state.activeTab];
+  if (!render) return;
+
+  const openCards = [...view.querySelectorAll('.sheet-toggle[open]')].map((d) => d.closest('.char-card').id);
+  const typing = document.activeElement?.id === 'campaign-code-input' ? document.activeElement.value : null;
+  render();
+  view.querySelectorAll('.stagger-card').forEach((el) => el.classList.remove('stagger-card'));
+  openCards.forEach((id) => document.getElementById(id)?.querySelector('.sheet-toggle')?.setAttribute('open', ''));
+  if (typing !== null) {
+    const input = document.getElementById('campaign-code-input');
+    input.value = typing;
+    input.focus();
+  }
+}
 
 function setSyncPill(mode, label) {
   const pill = document.getElementById('sync-status-pill');

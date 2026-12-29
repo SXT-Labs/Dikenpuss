@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cada personagem escolhido é um documento único dentro da mesa.
+    // Se ele já existe, só o dono consegue alterar ou liberar.
+    match /mesas/{mesa}/personagens/{personagem} {
+      function fichaValida() {
+        let d = request.resource.data;
+        return request.auth != null
+          && d.keys().hasOnly(['uid', 'classId', 'characterId', 'playerName', 'playerNotes', 'updatedAt'])
+          && d.uid == request.auth.uid
+          && d.characterId == personagem
+          && personagem.matches('^[a-z]+-[1-3]$')
+          && personagem == d.classId + '-' + personagem.split('-')[1]
+          && d.playerName is string && d.playerName.size() <= 40
+          && d.playerNotes is string && d.playerNotes.size() <= 240
+          && d.updatedAt is number;
+      }
+      allow read: if request.auth != null;
+      allow create: if fichaValida();
+      allow update: if fichaValida() && resource.data.uid == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+  }
+}

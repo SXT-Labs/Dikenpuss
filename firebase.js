@@ -1,116 +1,117 @@
+/* =====================================================================
+ * A MESA COMPARTILHADA (Firebase Auth anônimo + Cloud Firestore)
+ * Caminho: mesas/{código da mesa}/personagens/{id do personagem}
+ * O id do documento é o próprio personagem, então ele só pode ter um dono.
+ * As regras de segurança ficam em firestore.rules.
+ * ===================================================================== */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
 import {
   getAuth,
   signInAnonymously,
-  signInWithCustomToken,
-  onAuthStateChanged,
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
 import {
   getFirestore,
   doc,
-  setDoc,
   deleteDoc,
   collection,
   onSnapshot,
+  runTransaction,
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 
-const hasPlatformConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
-const hasStandaloneConfig =
-  typeof STANDALONE_FIREBASE_CONFIG !== 'undefined' &&
-  Boolean(STANDALONE_FIREBASE_CONFIG.apiKey && STANDALONE_FIREBASE_CONFIG.projectId);
-
-if (hasPlatformConfig || hasStandaloneConfig) {
-  const firebaseConfig = hasPlatformConfig
-    ? JSON.parse(__firebase_config)
-    : STANDALONE_FIREBASE_CONFIG;
-  const appId = typeof __app_id !== 'undefined' ? __app_id : 'cronicas-das-brumas';
-  state.firebaseMode = hasPlatformConfig ? 'platform' : 'standalone';
-
+if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
+  setSyncPill('syncing', 'Conectando...');
   try {
-    const app = initializeApp(firebaseConfig);
+    const app = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const campaignsCol = collection(db, 'artifacts', appId, 'public', 'data', 'campaigns');
+    const { user } = await signInAnonymously(auth);
+    state.currentUser = user;
 
-    let unsubscribeParty = null;
+    const heroRef = (table, characterId) => doc(db, 'mesas', table, 'personagens', characterId);
+    let stopListening = null;
 
-    const initAuth = async () => {
-      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-        await signInWithCustomToken(auth, __initial_auth_token);
-      } else {
-        await signInAnonymously(auth);
-      }
-    };
+    // Escuta uma mesa e só termina quando a primeira lista chega
+    const listenTable = (table) =>
+      new Promise((resolve, reject) => {
+        stopListening?.();
+        stopListening = onSnapshot(
+          collection(db, 'mesas', table, 'personagens'),
+          (snap) => {
+            state.partyMembers = snap.docs.map((d) => ({ ...d.data(), campaignCode: table }));
+            setSyncPill('online', 'Mesa conectada');
+            refreshPartyViews();
+            resolve();
+          },
+          (err) => {
+            console.warn('Erro ao acompanhar a mesa:', err);
+            setSyncPill('local', 'Mesa fora do ar');
+            reject(err);
+          }
+        );
+      });
 
-    await initAuth();
-
-    onAuthStateChanged(auth, (user) => {
-      state.currentUser = user;
-      if (!user) {
-        setSyncPill('local', 'Modo Local');
-        return;
-      }
-      setSyncPill('online', 'Nuvem Sincronizada');
-
-      // Se já havia escolha local, sincroniza automaticamente
-      if (state.chosenCharacter) syncSelectionToCloud();
-
-      if (unsubscribeParty) unsubscribeParty();
-      unsubscribeParty = onSnapshot(
-        campaignsCol,
-        (snap) => {
-          const rows = [];
-          snap.forEach((d) => rows.push(d.data()));
-          state.partyMembers = rows;
-          if (state.activeTab === 'party') renderPartyView();
-          if (state.activeTab === 'characters') renderCharactersView();
-        },
-        (err) => {
-          console.warn('Erro no listener da mesa:', err);
-          setSyncPill('local', 'Modo Local');
-        }
+    // Reserva o personagem e libera o anterior de uma vez só: ou tudo acontece, ou nada
+    const claim = async (classId, characterId) => {
+      const table = state.campaignCode;
+      const previous = state.partyMembers.filter(
+        (m) => m.uid === user.uid && m.characterId !== characterId
       );
-    });
-
-    syncSelectionToCloud = async () => {
-      const user = auth.currentUser;
-      if (!user || !state.chosenCharacter) return;
       try {
-        setSyncPill('syncing', 'Sincronizando...');
-        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'campaigns', user.uid);
-        await setDoc(ref, {
-          uid: user.uid,
-          campaignCode: state.campaignCode || 'barovia-principal',
-          classId: state.chosenCharacter.classId,
-          characterId: state.chosenCharacter.characterId,
-          playerName: state.playerName || user.displayName || 'Aventureiro',
-          playerNotes: state.playerNotes || '',
-          updatedAt: Date.now(),
+        return await runTransaction(db, async (tx) => {
+          const ref = heroRef(table, characterId);
+          const current = await tx.get(ref);
+          if (current.exists() && current.data().uid !== user.uid) {
+            return { status: 'taken', by: current.data().playerName };
+          }
+          previous.forEach((m) => tx.delete(heroRef(table, m.characterId)));
+          tx.set(ref, {
+            uid: user.uid,
+            classId,
+            characterId,
+            playerName: (state.playerName.trim() || 'Aventureiro').slice(0, 40),
+            playerNotes: state.playerNotes.slice(0, 240),
+            updatedAt: Date.now(),
+          });
+          return { status: 'ok' };
         });
-        setSyncPill('online', 'Nuvem Sincronizada');
       } catch (e) {
-        console.warn('Falha ao sincronizar com Firestore:', e);
-        setSyncPill('local', 'Modo Local');
+        console.warn('Falha ao reservar personagem:', e);
+        return { status: 'error' };
       }
     };
 
-    removeSelectionFromCloud = async () => {
-      const user = auth.currentUser;
-      if (!user) return;
+    const release = async (table, characterId) => {
       try {
-        setSyncPill('syncing', 'Sincronizando...');
-        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'campaigns', user.uid);
-        await deleteDoc(ref);
-        setSyncPill('online', 'Nuvem Sincronizada');
+        await deleteDoc(heroRef(table, characterId));
+        return true;
       } catch (e) {
-        console.warn('Falha ao remover do Firestore:', e);
-        setSyncPill('local', 'Modo Local');
+        console.warn('Falha ao liberar personagem:', e);
+        return false;
       }
     };
+
+    // Reenvia a escolha guardada neste aparelho; se alguém já a pegou, limpa
+    const confirmLocalChoice = async () => {
+      if (!state.chosenCharacter) return;
+      const { classId, characterId } = state.chosenCharacter;
+      const result = await claim(classId, characterId);
+      if (result.status === 'taken') loseLocalChoice(result.by);
+    };
+
+    await listenTable(state.campaignCode);
+    cloudTable = {
+      claim,
+      release,
+      async changeTable(oldTable) {
+        if (state.chosenCharacter) await release(oldTable, state.chosenCharacter.characterId);
+        state.partyMembers = [];
+        await listenTable(state.campaignCode);
+        await confirmLocalChoice();
+      },
+    };
+    await confirmLocalChoice();
   } catch (e) {
-    console.warn('Firebase em fallback local:', e);
-    state.firebaseMode = 'local';
-    setSyncPill('local', 'Modo Local');
+    console.warn('Mesa compartilhada indisponível:', e);
+    setSyncPill('local', 'Mesa fora do ar');
   }
 }
-

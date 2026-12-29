@@ -25,10 +25,11 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 | Arquivo | Função |
 |---|---|
-| `index.html` | Estrutura HTML da página (~382 linhas, ~18 KB): cabeçalho, 5 abas, modal de configuração e importação de `styles.css`, `script.js` e `firebase.js`. |
-| `styles.css` | Estilos CSS completos (~2289 linhas, ~50 KB): variáveis `:root`, estética *Noite nas Brumas*, animações, selo de teste e responsividade. |
-| `script.js` | JavaScript principal (~3074 linhas, ~158 KB): `STANDALONE_FIREBASE_CONFIG`, `CHARACTER_IMAGES`, `CLASSES_DATA`, renderização das abas, `localStorage`, áudio procedural (`GothicAudio`) e partículas em `<canvas>`. |
-| `firebase.js` | Módulo ES opcional (~116 linhas, ~4 KB): integração com Firebase Auth e Cloud Firestore (carregado via `type="module"`). |
+| `index.html` | Estrutura HTML da página (~298 linhas, ~14 KB): cabeçalho, 5 abas e importação de `styles.css`, `script.js` e `firebase.js`. |
+| `styles.css` | Estilos CSS completos (~2218 linhas, ~49 KB): variáveis `:root`, estética *Noite nas Brumas*, animações, selo de teste e responsividade. |
+| `script.js` | JavaScript principal (~3129 linhas, ~160 KB): `FIREBASE_CONFIG`, `CHARACTER_IMAGES`, `CLASSES_DATA`, renderização das abas, `localStorage`, áudio procedural (`GothicAudio`) e partículas em `<canvas>`. |
+| `firebase.js` | Módulo ES da mesa compartilhada: login anônimo + Cloud Firestore, com reserva exclusiva de personagem (só conecta com `FIREBASE_CONFIG` preenchido). |
+| `firestore.rules` | Regras de segurança do Firestore. Não são aplicadas sozinhas: precisam ser coladas em Firestore → Regras, no Console do Firebase. |
 | `assets/` | Ilustrações originais em SVG: `castelo`, `floresta-longe`, `floresta-perto` e `cemiterio` (cenário de fundo e retratos provisórios). |
 | `.nojekyll` | Arquivo vazio para o GitHub Pages servir arquivos estáticos diretamente, sem processamento Jekyll. |
 | `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md` | Livro de regras usado como fonte das fichas. |
@@ -44,7 +45,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - **HTTPS:** forçado (`https_enforced: true`)
 - **URL pública:** https://luvtfpn.github.io/Site-Campe-es-RPG/
 - **Workflow:** `pages-build-deployment` (executado automaticamente a cada push em `main`).
-- O modal interno *"Vercel & Firebase (Config)"* mantém instruções para quem quiser hospedar também na Vercel com banco em nuvem.
+- Hospedagem fica só no GitHub Pages; a Vercel não é necessária. O Firebase entra apenas como banco de dados da aba *A Mesa*.
 
 ---
 
@@ -53,12 +54,13 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 ### Abas principais (`switchTab`)
 1. **Guia Rápido** (`#view-guide`) — explicação dos 6 atributos, tabela/fórmula `(Valor − 10) ÷ 2`, mini glossário (`PV`, `CA`, Proficiência, Iniciativa) e simulador de `d20` (`rollFateDie`).
 2. **Classes** (`#view-classes`) — lista as 12 classes com busca por texto e filtro por papel (*Linha de Frente*, *Conjurador*, *Suporte*, *Especialista*).
-3. **Personagens** (`#view-characters`) — 3 personagens por classe com cartões interativos, atributos e selo de reivindicação quando conectado à nuvem.
+3. **Personagens** (`#view-characters`) — 3 personagens por classe com cartões interativos, atributos e cartão cinza "Escolhido por…" quando outra pessoa já pegou.
 4. **Meu Personagem** (`#view-selected`) — ficha resumida da escolha atual, barras de atributos, dois maiores trunfos, detalhes completos da ficha (quando presentes), nome/anotações do jogador e botão de copiar resumo.
 5. **A Mesa** (`#view-party`) — visão do grupo filtrada por código de campanha (`barovia-principal` por padrão) e cópia do resumo da mesa.
 
 ### Blocos e funções-chave
-- `STANDALONE_FIREBASE_CONFIG` — configuração opcional do Firebase para deploy independente.
+- `FIREBASE_CONFIG` — chaves públicas do app web do Firebase (podem ficar no repositório; a proteção vem de `firestore.rules`). Nunca publicar chave de conta de serviço.
+- `cloudTable` / `findClaimByOther()` / `refreshPartyViews()` — reserva na nuvem, cartão cinza (`.is-claimed`) e atualização ao vivo.
 - `CHARACTER_IMAGES` — mapa de 36 chaves (`barbaro-1` .. `patrulheiro-3`) para URLs ou caminhos relativos de retratos.
 - `CLASSES_DATA` — fonte única de verdade com as 12 classes e seus 3 personagens cada.
 - `renderCharMetaPills(char)` — exibe etiquetas (`pronouns`, `race`, `subclass`, `background`), destacando `elu/delu` quando `isNeutral: true`.
@@ -72,11 +74,11 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 ### Dependências externas (CDN)
 - Google Fonts: `Grenze Gotisch` (só marca, abertura e nomes de classe) e `Grenze` (todo o resto).
-- Firebase JS SDK `11.6.1` (`firebase-app.js`, `firebase-auth.js`, `firebase-firestore.js`) via `gstatic.com` — ativado apenas quando `__firebase_config` ou `STANDALONE_FIREBASE_CONFIG` estiver preenchido.
+- Firebase JS SDK `11.6.1` (`firebase-app.js`, `firebase-auth.js`, `firebase-firestore.js`) via `gstatic.com` — ativado apenas quando `FIREBASE_CONFIG` estiver preenchido.
 
 ### Persistência
 - **Modo Local (`localStorage`):** chaves `cronicas_brumas_character_v2` e `cronicas_brumas_meta_v1`.
-- **Modo Nuvem (opcional):** Firebase Auth (anônimo ou custom token) + Firestore em `artifacts/{appId}/public/data/campaigns/{uid}`.
+- **Mesa conectada:** login anônimo + Firestore em `mesas/{código}/personagens/{characterId}`. Um documento por personagem, então só existe um dono; a troca é feita em transação. Quem limpar os dados do navegador perde a posse: o Mestre libera apagando o documento no Console.
 - **Importante:** preserve sempre os IDs das classes (`barbaro`, `clerigo`, etc.) e personagens (`clerigo-1`, `mago-3`, etc.) para não quebrar escolhas salvas em `localStorage` ou Firestore.
 
 ---
@@ -136,7 +138,8 @@ Regras usadas (fonte: `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md`):
 
 - **Selo de teste ativo:** `.test-badge` (`✦ Teste de Modificação Ativo`) ainda está visível no card inicial (`#view-guide`) e pode ser removido quando o usuário pedir.
 - **Imagens dos personagens:** todas as 36 entradas de `CHARACTER_IMAGES` estão vazias (`""`), usando a cena provisória em janela ogival com o emblema da classe.
-- **Firebase:** `STANDALONE_FIREBASE_CONFIG` está vazio; o site funciona hoje apenas em **Modo Local**.
+- **Firebase:** `FIREBASE_CONFIG` está vazio até o usuário criar o projeto; enquanto isso o site funciona em **Modo Local**.
+- **PDF editável:** o usuário vai enviar a ficha; o plano é o botão "Baixar PDF editável" em *Meu Personagem*, preenchendo `assets/ficha-editavel.pdf` com o personagem escolhido.
 - **README.md:** ainda contém apenas uma frase curta; pode ser atualizado futuramente com o link do GitHub Pages e instruções básicas.
 
 ---

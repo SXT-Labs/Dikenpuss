@@ -77,9 +77,6 @@
           <span class="sync-dot" aria-hidden="true"></span>
           <span id="sync-status-text">Modo Local</span>
         </span>
-        <button id="auth-btn" type="button" class="auth-btn" onclick="handleAuthClick()" style="display: none;">
-          <span id="auth-btn-label">Entrar</span>
-        </button>
         <button id="audio-toggle-btn" type="button" class="audio-btn" onclick="GothicAudio.toggle()" aria-pressed="false">
           <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
           <span id="audio-label">Som Ambiente</span>
@@ -289,95 +286,14 @@
   <footer>
     <div class="container footer-inner">
       <span>Crônicas das Brumas · Seletor de Personagens D&amp;D 5e inspirado em A Maldição de Strahd</span>
-      <button type="button" class="footer-config-btn" onclick="openConfigModal()">
-        Vercel &amp; Firebase (Config)
-      </button>
     </div>
   </footer>
-
-  <!-- Modal Discreto: Vercel & Firebase (Config) -->
-  <div id="config-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="config-modal-title" onclick="if(event.target===this) closeConfigModal()">
-    <div class="tome-card modal-panel">
-      <div class="modal-head">
-        <h2 id="config-modal-title" style="font-size: 1.35rem;">Vercel &amp; Firebase (Configuração)</h2>
-        <button type="button" class="btn btn-ghost" onclick="closeConfigModal()">Fechar ✕</button>
-      </div>
-
-      <p style="font-size: 0.94rem; color: var(--ink-secondary); margin-bottom: 14px;">
-        <strong>Status atual:</strong> <span id="modal-firebase-status" style="color: var(--moon);">Modo Local</span>
-      </p>
-
-      <h3 style="font-size: 1rem; color: var(--moon); margin: 12px 0 6px;">1. Estrutura de Pastas (Vercel)</h3>
-      <div class="code-box">
-        <pre>/
-├── index.html          (estrutura da página)
-├── styles.css          (estilos visuais e animações)
-├── assets/             (ilustrações do cenário)
-├── script.js           (lógica, dados e áudio)
-├── firebase.js         (módulo opcional Firebase)
-├── vercel.json         (cache de imagens e segurança)
-├── firestore.rules     (regras do banco em tempo real)
-└── images/             (ex.: barbaro-1.png, mago-2.png...)</pre>
-      </div>
-
-      <h3 style="font-size: 1rem; color: var(--moon); margin: 12px 0 4px;">2. vercel.json</h3>
-      <div class="code-box">
-        <button type="button" class="btn btn-ghost copy-mini-btn" onclick="copyTextSnippet('vercel-json-code', 'vercel.json copiado!')">Copiar</button>
-        <pre id="vercel-json-code">{
-  "cleanUrls": true,
-  "headers": [
-    {
-      "source": "/images/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    },
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
-    }
-  ]
-}</pre>
-      </div>
-
-      <h3 style="font-size: 1rem; color: var(--moon); margin: 12px 0 4px;">3. firestore.rules</h3>
-      <div class="code-box">
-        <button type="button" class="btn btn-ghost copy-mini-btn" onclick="copyTextSnippet('firestore-rules-code', 'firestore.rules copiado!')">Copiar</button>
-        <pre id="firestore-rules-code">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /artifacts/{appId}/public/data/campaigns/{docId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null
-        &amp;&amp; request.resource.data.uid == request.auth.uid;
-      allow delete: if request.auth != null
-        &amp;&amp; resource.data.uid == request.auth.uid;
-    }
-  }
-}</pre>
-      </div>
-
-      <h3 style="font-size: 1rem; color: var(--moon); margin: 12px 0 6px;">4. Checklist para Publicar</h3>
-      <ol style="padding-left: 20px; font-size: 0.92rem; color: var(--ink-secondary); display: flex; flex-direction: column; gap: 6px;">
-        <li>No <strong>Firebase Console</strong>, ative <em>Authentication</em> (Anônimo ou Google) e <em>Cloud Firestore</em>.</li>
-        <li>Copie as chaves do app web para o bloco <code>STANDALONE_FIREBASE_CONFIG</code> no topo de <code>script.js</code>.</li>
-        <li>Cole as regras acima na aba <em>Regras</em> do Firestore e publique.</li>
-        <li>Suba a pasta com <code>index.html</code>, <code>styles.css</code>, <code>script.js</code>, <code>firebase.js</code>, <code>vercel.json</code>, <code>assets/</code> e <code>images/</code> na <strong>Vercel</strong> (deploy estático direto).</li>
-      </ol>
-    </div>
-  </div>
 
   <div id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 
-  <!-- =====================================================================
-       MÓDULO FIREBASE (AUTH + CLOUD FIRESTORE EM TEMPO REAL)
-       Carrega apenas se houver config da plataforma ou STANDALONE_FIREBASE_CONFIG.
-       ===================================================================== -->
+  <!-- Mesa compartilhada: só conecta quando FIREBASE_CONFIG (script.js) está preenchido -->
   <script type="module" src="firebase.js"></script>
 </body>
 </html>
