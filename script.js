@@ -20,19 +20,19 @@ const FIREBASE_CONFIG = {
  * ===================================================================== */
 const CHARACTER_IMAGES = {
   // Bárbaro
-  "barbaro-1": "", // Dvorak — O Lenhador do Brejo (ele/dele)
-  "barbaro-2": "", // Olga — Quebra-Geada (ela/dela)
-  "barbaro-3": "", // Sasha — Cinza-de-Ferro (elu/delu)
+  "barbaro-1": "", // Dvorak Elo-Partido — O Lenhador do Brejo (ele/dele)
+  "barbaro-2": "", // Olga Neveterna — Quebra-Geada (ela/dela)
+  "barbaro-3": "", // Sasha Nonaguarda — Cinza-de-Ferro (elu/delu)
 
   // Bardo
-  "bardo-1": "", // Milena — Voz-de-Veludo (ela/dela)
-  "bardo-2": "", // Teodor — Viola-Sombria (ele/dele)
-  "bardo-3": "", // Jari — Da Taverna Queimada (elu/delu)
+  "bardo-1": "", // Milena Florabril — Voz-de-Veludo (ela/dela)
+  "bardo-2": "", // Teodor Cordanegra — Violinista do Diabo (ele/dele)
+  "bardo-3": "", // Jari Bomcaneco — Da Taverna Queimada (elu/delu)
 
   // Bruxo
-  "bruxo-1": "", // Morian — Do Poço Seco (ele/dele)
-  "bruxo-2": "", // Catarina — Pacto-de-Cinzas (ela/dela)
-  "bruxo-3": "", // Vesper — Mão-de-Corvo (elu/delu)
+  "bruxo-1": "", // Morian Novenoites — Do Poço Seco (ele/dele)
+  "bruxo-2": "", // Catarina Cinzamar — Pacto-de-Cinzas (ela/dela)
+  "bruxo-3": "", // Vesper Semninho — Mão-de-Corvo (elu/delu)
 
   // Clérigo
   "clerigo-1": "", // Euphemia Greenbottle — Mãos-de-Mel (ela/dela)
@@ -40,14 +40,14 @@ const CHARACTER_IMAGES = {
   "clerigo-3": "", // Enialis Meliamne — Luz-da-Aurora (elu/delu)
 
   // Druida
-  "druida-1": "", // Bóris — Raiz-Torta (ele/dele)
-  "druida-2": "", // Nadja — Da Serra Fria (ela/dela)
-  "druida-3": "", // Cedro — Musgo-Velho (elu/delu)
+  "druida-1": "", // Bóris Micélio — Raiz-Torta (ele/dele)
+  "druida-2": "", // Nadja Presa-Mansa — Da Serra Fria (ela/dela)
+  "druida-3": "", // Cedro Sete-Estrelo — Musgo-Velho (elu/delu)
 
   // Feiticeiro
-  "feiticeiro-1": "", // Ignácio — Sangue-de-Brasa (ele/dele)
-  "feiticeiro-2": "", // Sofia — Neblina-Alva (ela/dela)
-  "feiticeiro-3": "", // Ariel — Tempestade-Muda (elu/delu)
+  "feiticeiro-1": "", // Ignácio Rubravalle — Sangue-de-Brasa (ele/dele)
+  "feiticeiro-2": "", // Sofia Veio-de-Prata — Neblina-Alva (ela/dela)
+  "feiticeiro-3": "", // Ariel Calatrovão — Tempestade-Muda (elu/delu)
 
   // Guerreiro
   "guerreiro-1": "", // Seraphina Falone — Lâmina-de-Segredos (ela/dela)
@@ -65,19 +65,19 @@ const CHARACTER_IMAGES = {
   "mago-3": "", // Dagnal Brushgather — Runa-Viva (elu/delu)
 
   // Monge
-  "monge-1": "", // Tadeu — Punho-Mudo (ele/dele)
-  "monge-2": "", // Zofia — Do Claustro Alto (ela/dela)
-  "monge-3": "", // Noa — Pedra-Fria (elu/delu)
+  "monge-1": "", // Tadeu Maré-Mansa — Punho-Mudo (ele/dele)
+  "monge-2": "", // Zofia Penanoite — Do Claustro Alto (ela/dela)
+  "monge-3": "", // Noa Lascapedra — Passo-de-Poeira (elu/delu)
 
   // Paladino
-  "paladino-1": "", // Dama Isolda — Da Aurora (ela/dela)
-  "paladino-2": "", // Godfrey — Juramento-Pálido (ele/dele)
-  "paladino-3": "", // Auren — Cruz-de-Ferro (elu/delu)
+  "paladino-1": "", // Dama Isolda Claraval — Da Aurora (ela/dela)
+  "paladino-2": "", // Godfrey Macieira — Juramento-Pálido (ele/dele)
+  "paladino-3": "", // Auren Espinheiro — Cruz-de-Ferro (elu/delu)
 
   // Patrulheiro
-  "patrulheiro-1": "", // Lúcia — Rastro-de-Lobo (ela/dela)
-  "patrulheiro-2": "", // Gregor — Do Pinhal Negro (ele/dele)
-  "patrulheiro-3": "", // Yael — Arco-de-Teixo (elu/delu)
+  "patrulheiro-1": "", // Lúcia Pegadaleve — Rastro-de-Lobo (ela/dela)
+  "patrulheiro-2": "", // Gregor Fundofalso — Do Pinhal Negro (ele/dele)
+  "patrulheiro-3": "", // Yael Tardeflor — Arco-de-Teixo (elu/delu)
 };
 
 /* =====================================================================
@@ -92,18 +92,22 @@ const CLASSES_DATA = [
     characters: [
       {
         id: 'barbaro-1',
-        name: 'Dvorak',
+        name: 'Dvorak Elo-Partido',
         epithet: 'O Lenhador do Brejo',
         pronouns: 'ele/dele',
         isNeutral: false,
         level: 3,
         subclass: 'Trilha do Berserker',
-        race: 'Humano',
+        race: 'Anão Cinzento (Duergar)',
         background: 'Fazendeiro',
-        hp: 38,
+        hp: 41,
         ac: 13,
         quote: 'A névoa engole o som do aço, mas nunca o peso do meu machado.',
         personality: 'Calado e teimoso, resolve quase tudo com trabalho duro e poucas palavras. Divide o último pedaço de pão sem pensar duas vezes, mas perde a cabeça quando alguém ameaça gente simples. No fundo, teme gostar demais da própria fúria.',
+        story: [
+          'Dvorak nasceu devendo. Em Gracklstugh, a cidade duergar onde a forja nunca apaga, o pai penhorou o nome do clã em troca de carvão, e o filho herdou a dívida junto com a corrente no tornozelo. Aos seis anos ele puxava vagonetes. Aos doze, descobriu que o corpo crescia quando a raiva vinha, até o teto do túnel ficar baixo demais.',
+          'Na noite em que um capataz ergueu o chicote contra uma criança, Dvorak cresceu e não parou. Quebrou a corrente, abriu o portão dos cativos e subiu com trinta deles até a superfície. Virou lenhador no Brejo dos Homens Mortos e ergueu cabanas para cada um. Quando caçadores de escravos levaram sete dos seus para dentro de uma névoa estranha, ele pegou o machado e entrou atrás.',
+        ],
         stats: { FOR: 17, DES: 13, CON: 15, INT: 8, SAB: 12, CAR: 10 },
         gear: {
           classKit: '4 machadinhas, machado grande, Kit de Aventureiro',
@@ -117,10 +121,10 @@ const CLASSES_DATA = [
           bareAcNote: 'Defesa sem Armadura',
         },
         details: {
-          combat: 'PV 38 · CA 13 (Defesa sem Armadura) · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d12 · Bônus de Proficiência +2',
+          combat: 'PV 41 · CA 13 (Defesa sem Armadura) · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 11 · Dados de Vida 3d12 · Bônus de Proficiência +2',
           saves: 'FOR +5, DES +1, CON +4, INT −1, SAB +1, CAR +0 (treinadas: FOR e CON)',
           attacks: 'Machado Grande +5 (1d12+3 cortante, Duas Mãos); Machadinha +5 (1d6+3 cortante, arremesso 6/18 m).',
-          skills: 'Atletismo +5, Intimidação +2, Lidar com Animais +3, Natureza +1, Percepção +3, Sobrevivência +3',
+          skills: 'Atletismo +5, Intimidação +2, Lidar com Animais +3, Natureza +1, Sobrevivência +3',
           features: [
             'Fúria 3/Descanso Longo (recupera 1 no Curto): resistência a dano físico, +2 de dano e Vantagem em testes de Força.',
             'Ataque Imprudente: Vantagem para atacar com Força, mas os inimigos também a têm contra você.',
@@ -131,17 +135,17 @@ const CLASSES_DATA = [
           ],
           feats: [
             'Vigoroso: +6 PV máximos (já incluídos).',
-            'Atacante Selvagem: 1 vez por turno, joga o dano da arma duas vezes e escolhe o melhor.',
           ],
-          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          traits: 'Visão no Escuro 36 m; Resistência a dano Venenoso e Vantagem contra a condição Envenenado; Tenacidade Anã (+3 PV, já incluídos); Conhecimento de Pedras (sentir vibrações na pedra, 2/Descanso Longo); Vantagem contra ilusões e contra as condições Enfeitiçado e Paralisado; Magia Duergar (cresce com Aumentar/Reduzir, 1/Descanso Longo); Sensibilidade à Luz Solar (Desvantagem em ataques e Percepção sob sol direto, raro em Baróvia).',
+          spells: 'Traço de duergar (INT): Aumentar/Reduzir (1 vez grátis por Descanso Longo), só para aumentar a si mesmo.',
           tools: 'Ferramentas de Carpinteiro.',
-          languages: 'Comum, Anão, Orc.',
+          languages: 'Comum, Anão, Orc, Subcomum.',
           equipment: '4 machadinhas, machado grande, Kit de Aventureiro; foice, Ferramentas de Carpinteiro, Kit de Curandeiro, balde de ferro, pá; 45 PO.',
         },
       },
       {
         id: 'barbaro-2',
-        name: 'Olga',
+        name: 'Olga Neveterna',
         epithet: 'Quebra-Geada',
         pronouns: 'ela/dela',
         isNeutral: false,
@@ -153,6 +157,10 @@ const CLASSES_DATA = [
         ac: 13,
         quote: 'Passei sete invernos sob o vento uivante; não temo o silêncio daqui.',
         personality: 'Paciente como a neve e direta como uma avalanche. Vigia o sono do grupo sem que ninguém peça, conversa com os bichos como se fossem parentes e ri alto nas piores horas. Desconfia de portas fechadas e de quem fala baixo demais.',
+        story: [
+          'Num clã golias da Espinha do Mundo, quem não carrega o próprio peso fica para trás. Olga tinha oito anos quando ficou, com a perna quebrada numa fenda de gelo. Quem a encontrou foi uma ursa-branca velha, sem filhotes naquele ano. Ela passou o inverno contra aquele pelo quente, aprendendo a pescar, a rosnar e a dormir com um ouvido aberto.',
+          'Voltou andando na primavera e recusou o lugar que o clã lhe ofereceu. Preferiu guardar sozinha o farol da passagem de Dez Burgos: sete invernos acendendo o fogo para caravanas que nem sabiam seu nome. No oitavo, uma caravana inteira sumiu entre um facho de luz e o seguinte, sem deixar uma pegada na neve. Olga trancou o farol, assobiou para o vento e foi buscar quem era dela.',
+        ],
         stats: { FOR: 17, DES: 13, CON: 14, INT: 8, SAB: 13, CAR: 10 },
         gear: {
           classKit: '4 machadinhas, machado grande, Kit de Aventureiro',
@@ -190,7 +198,7 @@ const CLASSES_DATA = [
       },
       {
         id: 'barbaro-3',
-        name: 'Sasha',
+        name: 'Sasha Nonaguarda',
         epithet: 'Cinza-de-Ferro',
         pronouns: 'elu/delu',
         isNeutral: true,
@@ -202,6 +210,10 @@ const CLASSES_DATA = [
         ac: 13,
         quote: 'Quando o sangue ferve, nem os mortos ousam ficar no caminho.',
         personality: 'Sobreviveu a uma batalha que matou todo o seu batalhão e acredita que isso não foi por acaso. Fala dos que caíram como se ainda marchassem ao seu lado. É leal até o absurdo, tem humor ácido e não sabe pedir ajuda.',
+        story: [
+          'Sasha cresceu no acampamento da Nona Guarda, uma companhia mercenária que aceitava orcs, órfãos e gente sem passado. A cozinheira lhe ensinou as letras, o coveiro ensinou as rezas e quarenta soldados ensinaram palavrões em seis línguas. Quando perguntavam seu sobrenome, apontava para o estandarte. Ninguém achava graça. Era verdade.',
+          'Aos dezenove, na defesa de uma ponte perto de Triboar, a Nona segurou três dias sem reforço. Sasha caiu no primeiro, levantou no segundo e, no terceiro, percebeu que lutava ao lado de quem já tinha morrido. Enterrou os quarenta sem ajuda e ficou com a voz deles nos ouvidos. Agora os mortos marcham à sua frente, sempre na mesma direção. Sasha seguiu o estandarte até Baróvia.',
+        ],
         stats: { FOR: 17, DES: 13, CON: 15, INT: 8, SAB: 12, CAR: 10 },
         gear: {
           classKit: '4 machadinhas, machado grande, Kit de Aventureiro',
@@ -246,18 +258,22 @@ const CLASSES_DATA = [
     characters: [
       {
         id: 'bardo-1',
-        name: 'Milena',
+        name: 'Milena Florabril',
         epithet: 'Voz-de-Veludo',
         pronouns: 'ela/dela',
         isNeutral: false,
         level: 3,
         subclass: 'Colégio do Glamour',
-        race: 'Humana',
+        race: 'Eladrin (Primavera)',
         background: 'Artista',
         hp: 21,
         ac: 13,
         quote: 'Enquanto houver uma canção inteira, a noite ainda não venceu.',
         personality: 'Calorosa, vaidosa e atenta a cada rosto da plateia. Usa o charme para acalmar brigas e descobrir segredos, sempre com um sorriso ensaiado. Só quem a conhece bem percebe que ela canta mais alto quando está com medo.',
+        story: [
+          'Milena nasceu na Corte da Primavera, em Faéria, onde se aplaude até o amanhecer. Era a voz preferida da rainha, até que cantou uma balada humana sobre a morte. Ninguém ali tinha chorado antes. A corte achou a sensação tão deliciosa que mandou trancá-la numa gaiola de roseira, para repetir a canção toda noite, para sempre.',
+          'Fugiu aos dezesseis pelo único portão que as fadas não vigiam: o palco de um teatro mortal, em Águas Profundas. Virou estrela em um inverno. Entre um bis e outro, passava aos Harpistas os segredos que nobres cochichavam no camarim. Então chegou um convite em papel negro, com lacre vermelho, pedindo uma única apresentação num castelo sem nome. Ela reconheceu a letra da canção no verso. Era a sua, e tinha uma estrofe a mais.',
+        ],
         stats: { FOR: 8, DES: 15, CON: 13, INT: 12, SAB: 10, CAR: 17 },
         gear: {
           classKit: 'Armadura de couro, 2 adagas, flauta, Kit de Artista',
@@ -281,9 +297,8 @@ const CLASSES_DATA = [
           ],
           feats: [
             'Músico: após um descanso, uma canção dá Inspiração Heroica a 2 aliados.',
-            'Sortudo: 2 Pontos de Sorte por Descanso Longo para ter Vantagem ou impor Desvantagem.',
           ],
-          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          traits: 'Visão no Escuro 18 m; Vantagem contra a condição Enfeitiçado; Transe (Descanso Longo em 4 horas); Passo Feérico da Primavera (Ação Bônus: teletransporta você, ou uma criatura que você toque, até 9 m; 1/Descanso Curto ou Longo).',
           spells: 'CD 13 · ataque mágico +5 (CAR) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Zombaria Perversa, Luzes Dançantes. Preparadas: Palavra Curativa, Sono, Heroísmo, Sussurros Dissonantes, Sugestão, Paralisar Pessoa. Sempre preparadas: Enfeitiçar Pessoa, Reflexos.',
           tools: 'Lira, Flauta, Alaúde, Violino, Tambor, Oboé, Flauta de Pan.',
           languages: 'Comum, Élfico, Anão.',
@@ -292,18 +307,22 @@ const CLASSES_DATA = [
       },
       {
         id: 'bardo-2',
-        name: 'Teodor',
-        epithet: 'Viola-Sombria',
+        name: 'Teodor Cordanegra',
+        epithet: 'Violinista do Diabo',
         pronouns: 'ele/dele',
         isNeutral: false,
         level: 3,
         subclass: 'Colégio do Conhecimento',
-        race: 'Alto Elfo',
+        race: 'Tiferino (Linhagem de Mefistófeles)',
         background: 'Acólito',
         hp: 21,
         ac: 13,
         quote: 'Minhas cordas lembram os nomes que Baróvia tentou apagar.',
         personality: 'Melancólico, culto e incapaz de deixar uma história pela metade. Anota nomes de mortos em um caderno e os toca em voz baixa antes de dormir. Corrige os outros mais do que deveria, mas guarda segredos como ninguém.',
+        story: [
+          'Deixaram Teodor na porta de um mosteiro de Oghma, em Berdusk, com chifres de dois dedos e nenhum bilhete. Os monges o criaram entre livros e sinos. O menino copiava nomes de mortos no obituário e, à noite, tocava violino na cripta, porque os mortos eram a única plateia que não se benzia ao vê-lo entrar.',
+          'Aos dezessete tocava tão bem que espalharam um boato: as cordas pretas seriam feitas de alma, presente de Mefistófeles. Teodor negou, depois se cansou e adotou o insulto como sobrenome. Lotou teatros de gente que vinha ver o Diabo e saía chorando. Uma noite, abriu o velho obituário e achou uma página em branco onde antes havia nomes, todos de um lugar chamado Baróvia. Alguém estava apagando os mortos. Ele levou o caderno, o violino e foi reescrevê-los.',
+        ],
         stats: { FOR: 8, DES: 14, CON: 12, INT: 14, SAB: 10, CAR: 17 },
         gear: {
           classKit: 'Armadura de couro, 2 adagas, violino, Kit de Artista',
@@ -315,10 +334,10 @@ const CLASSES_DATA = [
           bareAc: 12,
         },
         details: {
-          combat: 'PV 21 · CA 13 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          combat: 'PV 21 · CA 13 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 11 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +4, CON +1, INT +2, SAB +0, CAR +5 (treinadas: DES e CAR)',
           attacks: 'Adaga +4 (1d4+2 perfurante, arremesso 6/18 m).',
-          skills: 'Arcanismo +4, Atuação +7 ★, História +6 ★, Intuição +2, Investigação +4, Medicina +2, Percepção +2, Persuasão +5, Religião +4 (★ = Especialização)',
+          skills: 'Arcanismo +4, Atuação +7 ★, História +6 ★, Intuição +2, Investigação +4, Medicina +2, Persuasão +5, Religião +4 (★ = Especialização)',
           features: [
             'Inspiração de Bardo: d6, 3/Descanso Longo.',
             'Pau pra Toda Obra: +1 em testes de perícias sem proficiência.',
@@ -327,8 +346,8 @@ const CLASSES_DATA = [
           feats: [
             'Iniciado em Magia (Clérigo): dois truques e uma magia de 1º círculo (já incluídos).',
           ],
-          traits: 'Visão no Escuro 18 m; Vantagem contra a condição Enfeitiçado; Transe (Descanso Longo em 4 horas).',
-          spells: 'CD 13 · ataque mágico +5 (CAR) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Zombaria Perversa, Ilusão Menor. Preparadas: Palavra Curativa, Sussurros Dissonantes, Fogo das Fadas, Identificar, Silêncio, Despedaçar. Pelo talento Iniciado em Magia (Clérigo, CAR): Orientação, Chama Sagrada; Bênção (1 vez grátis por Descanso Longo). Linhagem élfica (CAR): Prestidigitação Arcana; Detectar Magia (1 vez grátis por Descanso Longo).',
+          traits: 'Visão no Escuro 18 m; Resistência a dano Ígneo; Legado de Cânia (Mãos Flamejantes sai como magia de 2º círculo).',
+          spells: 'CD 13 · ataque mágico +5 (CAR) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Zombaria Perversa, Ilusão Menor. Preparadas: Palavra Curativa, Sussurros Dissonantes, Fogo das Fadas, Identificar, Silêncio, Despedaçar. Pelo talento Iniciado em Magia (Clérigo, CAR): Orientação, Chama Sagrada; Bênção (1 vez grátis por Descanso Longo). Legado de Mefistófeles (CAR): Mãos Mágicas; Mãos Flamejantes (1 vez grátis por Descanso Longo).',
           tools: 'Suprimentos de Calígrafo, Violino, Alaúde, Lira.',
           languages: 'Comum, Élfico, Dracônico.',
           equipment: 'Armadura de couro, 2 adagas, violino, Kit de Artista; Suprimentos de Calígrafo, livro de orações, símbolo sagrado, 10 folhas de pergaminho, túnica; 27 PO.',
@@ -336,7 +355,7 @@ const CLASSES_DATA = [
       },
       {
         id: 'bardo-3',
-        name: 'Jari',
+        name: 'Jari Bomcaneco',
         epithet: 'Da Taverna Queimada',
         pronouns: 'elu/delu',
         isNeutral: true,
@@ -348,6 +367,10 @@ const CLASSES_DATA = [
         ac: 16,
         quote: 'A melhor saída de uma cripta ainda é uma boa mentira.',
         personality: 'Agitade, brincalhone e sempre com três versões da mesma história. Jura que não teve culpa no incêndio da taverna, mas muda de assunto rápido demais. Mente para estranhos sem piscar e nunca para os amigos.',
+        story: [
+          'O Bom Caneco era a taverna mais barulhenta do Portal de Baldur, e Jari nasceu debaixo do balcão, literalmente. Aprendeu a andar desviando de canecas, a dançar em cima das mesas e a contar moedas ouvindo o som delas. Pequenine numa cidade de gente grande, descobriu cedo que ninguém bate em quem faz rir.',
+          'Na adolescência, o riso virou ofício: três nomes falsos, dois bigodes postiços e uma dança que esvaziava bolsos. Até que enganou um cobrador da Guilda, e a Guilda respondeu com óleo e tochas. Jari tirou todo mundo do Bom Caneco, menos o avô. Diz que foi um candeeiro. Diz que foi um raio. Entre os escombros havia uma moeda com um lobo e um castelo que não existem em mapa algum. Jari segue o dono dela desde então, dançando para não parar e pensar.',
+        ],
         stats: { FOR: 8, DES: 16, CON: 13, INT: 10, SAB: 12, CAR: 16 },
         gear: {
           classKit: 'Armadura de couro, 2 adagas, tambor, Kit de Artista',
@@ -389,7 +412,7 @@ const CLASSES_DATA = [
     characters: [
       {
         id: 'bruxo-1',
-        name: 'Morian',
+        name: 'Morian Novenoites',
         epithet: 'Do Poço Seco',
         pronouns: 'ele/dele',
         isNeutral: false,
@@ -401,6 +424,10 @@ const CLASSES_DATA = [
         ac: 13,
         quote: 'Sussurrei minha dívida ao abismo, e ele me emprestou a própria sombra.',
         personality: 'Educado, distante e um pouco fora do ritmo das conversas, como quem escuta outra voz ao mesmo tempo. Coleciona perguntas sem resposta e cuida dos doentes com uma delicadeza inesperada. Tem pavor de poços e não explica por quê.',
+        story: [
+          'Quando a seca chegou à aldeia, perto de Nunca Inverno, culparam o menino de chifres. Morian tinha sete anos quando o desceram num poço vazio e puseram a tampa. Chamou pela mãe no primeiro dia. No segundo, alguma coisa muito antiga e muito funda respondeu com a voz dela. Conversaram por nove noites. Na décima, choveu, e o poço devolveu o menino.',
+          'Ele não se vingou. Isso assustou a aldeia mais do que qualquer praga. Partiu e virou curandeiro eremita, anotando num livro tudo o que a voz perguntava e que ele não sabia responder. Aprendeu a tratar febre, medo e delírio. Aos trinta anos, a voz fez silêncio pela primeira vez. Em seguida disse uma palavra só, com pressa, quase com medo: Baróvia. Morian ficou curioso para saber o que assusta um abismo.',
+        ],
         stats: { FOR: 8, DES: 14, CON: 14, INT: 12, SAB: 10, CAR: 17 },
         gear: {
           classKit: 'Armadura de couro, foice, 2 adagas, foco arcano (orbe), livro de conhecimento oculto, Kit de Erudito',
@@ -435,7 +462,7 @@ const CLASSES_DATA = [
       },
       {
         id: 'bruxo-2',
-        name: 'Catarina',
+        name: 'Catarina Cinzamar',
         epithet: 'Pacto-de-Cinzas',
         pronouns: 'ela/dela',
         isNeutral: false,
@@ -447,6 +474,10 @@ const CLASSES_DATA = [
         ac: 13,
         quote: 'Não escolhi a voz que me responde à noite, mas sei quando chamá-la.',
         personality: 'Herdeira de uma casa em ruínas, manteve a postura e perdeu a paciência. É irônica, estratégica e detesta dever favores, justamente por já dever o maior de todos. Protege os mais novos com uma ternura que nega até o fim.',
+        story: [
+          'Os Cinzamar tinham navios em Águas Profundas, retratos a óleo e nenhum herdeiro homem. O pai ensinou a Catarina o xadrez e a esgrima, como quem ensina um cachorro a dar a pata, para divertir visitas. Aos catorze ela já vencia os dois jogos. Aos dezesseis casaram-na com um aliado. Aos vinte e três, viúva, assumiu a casa e governou por três décadas.',
+          'Aos cinquenta e oito, os rivais cercaram a mansão e exigiram as chaves em troca dos netos. Das ameias, Catarina riu na cara deles. À meia-noite, sozinha na biblioteca em chamas, disse sim a uma voz que esperava aquela resposta havia gerações. De manhã, os inimigos eram cinza, os netos estavam vivos e a assinatura dela ardia num contrato. O credor mandou a primeira cobrança: um endereço em Baróvia. Ela foi com sua melhor roupa e pretende ler as letras miúdas.',
+        ],
         stats: { FOR: 8, DES: 14, CON: 13, INT: 13, SAB: 10, CAR: 17 },
         gear: {
           classKit: 'Armadura de couro, foice, 2 adagas, foco arcano (orbe), livro de conhecimento oculto, Kit de Erudito',
@@ -481,7 +512,7 @@ const CLASSES_DATA = [
       },
       {
         id: 'bruxo-3',
-        name: 'Vesper',
+        name: 'Vesper Semninho',
         epithet: 'Mão-de-Corvo',
         pronouns: 'elu/delu',
         isNeutral: true,
@@ -493,6 +524,10 @@ const CLASSES_DATA = [
         ac: 13,
         quote: 'Toda vela acesa projeta uma sombra mais velha do que a chama.',
         personality: 'Fala por enigmas, ri nas horas erradas e trata seu corvo como conselheiro. Cresceu na rua, então divide comida antes de dividir confiança. Adora barganhas e nunca, jamais, diz “obrigade” a uma fada.',
+        story: [
+          'Vesper apareceu uma manhã na praça de Luskan, uns cinco anos de idade, pele de drow, um corvo no ombro e três palavras em élfico: "ainda não acabou". Ninguém descobriu de onde veio. Dormia em telhados, comia o que o corvo trazia e dividia metade. As outras crianças de rua juravam que Vesper pagava dívidas para gente que ninguém via.',
+          'Pagava mesmo. Na adolescência, começou a recolher favores pequenos para uma dama de vestido de folhas: uma vela acesa num beiral, um nome sussurrado numa fechadura. Em troca, a dama lhe devolvia lembranças, uma por vez. Um berço. Uma canção. Uma torre de janelas estreitas, sob um céu sem sol. A última lembrança veio com preço: Vesper teria de ir buscá-la pessoalmente. O corvo já conhecia o caminho, e isso explica muita coisa.',
+        ],
         stats: { FOR: 8, DES: 15, CON: 13, INT: 12, SAB: 10, CAR: 17 },
         gear: {
           classKit: 'Armadura de couro, foice, 2 adagas, foco arcano (orbe), livro de conhecimento oculto, Kit de Erudito',
@@ -544,6 +579,10 @@ const CLASSES_DATA = [
         ac: 16,
         quote: 'Primeiro a sopa, depois a reza, e ninguém fica para trás.',
         personality: 'Otimista, maternal e mandona na medida certa. Acredita que ninguém enfrenta a escuridão de barriga vazia e faz amizade com qualquer pessoa em cinco minutos. Quando julga alguém, demora a mudar de ideia.',
+        story: [
+          'Os Greenbottle criam abelhas nas colinas de Vau da Adaga há sete gerações, e Euphemia era a mais mandona das onze crianças. Aos nove anos, organizou o parto de uma vaca, de uma vizinha e de uma cabra na mesma noite, dando ordens a adultos com o dobro do seu tamanho. Os três recém-nascidos receberam o nome dela. Um era bezerro.',
+          'A febre chegou quando ela tinha quinze. O curandeiro fugiu e Euphemia abriu o celeiro: lavou lençóis, ferveu tudo o que cabia numa panela e proibiu a morte de entrar sem bater. Perdeu quatro pessoas em cem e até hoje sabe os nomes. Yondalla, dizem, achou aquilo digno de um milagre. Quando um andarilho contou de uma terra onde as crianças não riem, ela pôs mel, ataduras e o caldeirão na carroça. Alguém precisava ir lá fazer uma sopa.',
+        ],
         stats: { FOR: 13, DES: 12, CON: 15, INT: 8, SAB: 17, CAR: 10 },
         gear: {
           classKit: 'Cota de malha parcial, escudo, maça, símbolo sagrado, Kit de Sacerdote',
@@ -590,6 +629,10 @@ const CLASSES_DATA = [
         ac: 18,
         quote: 'Não julgo promessas, julgo ações, e protejo este livro com o meu martelo.',
         personality: 'Antigo guarda de uma biblioteca sagrada, leva regras e juramentos muito a sério. Resmunga de tudo, menos do trabalho. Escuta com atenção antes de decidir, e quando decide é mais fácil mover a montanha.',
+        story: [
+          'O clã Holderhek guarda livros como outros anões guardam ouro. Barendd cresceu nos corredores do arquivo de Moradin, em Mirabar, e queria ser escriba, mas tinha mãos de quebrar penas. Deram-lhe então um martelo e uma porta. Ele se plantou diante dela com oito anos, muito sério, e praticamente não saiu mais.',
+          'Tinha noventa, idade de rapaz entre anões, quando orcs e zelotes atacaram na mesma semana, uns querendo o ouro, outros querendo queimar as páginas. Barendd escondeu os livros um por um, em barris, sacos de farinha e caixões. Segurou a porta durante a noite inteira para dar tempo. Salvou todos, menos um: o tomo que registrava os juramentos de uma família nobre chamada Zarovich. O ladrão seguiu para a névoa. Anão nenhum abandona um livro emprestado sem devolução.',
+        ],
         stats: { FOR: 15, DES: 8, CON: 13, INT: 10, SAB: 17, CAR: 12 },
         gear: {
           classKit: 'Cota de malha, escudo, martelo de guerra, símbolo sagrado (emblema no escudo), Kit de Aventureiro',
@@ -636,6 +679,10 @@ const CLASSES_DATA = [
         ac: 17,
         quote: 'Mantenho a fé na lógica e na aurora: enquanto eu estiver de pé, não abandono ninguém.',
         personality: 'Sereno por fora, inquiete por dentro: precisa entender por que a luz falha em Baróvia. Usa palavras compridas quando fica nervose e acorda antes de todos para saudar um sol que quase nunca aparece. Não sabe desistir das pessoas.',
+        story: [
+          'Na torre dos Meliamne, em Evereska, o sol era assunto de família: mapas, lentes, cálculos de eclipse. Enialis aprendeu a somar medindo sombras e a rezar corrigindo as rezas. Aos vinte, idade em que elfes ainda brincam, perguntou aos sacerdotes por que a aurora atrasava alguns segundos a cada ano. Pediram que não repetisse a pergunta.',
+          'Enialis repetiu, com gráficos. Foi afastade do templo e passou a adolescência inteira, que entre elfes dura décadas, ensinando astronomia de graça em praças. Uma multidão quebrou suas lentes. No dia seguinte, a luz de Lathander atendeu ao seu chamado, coisa que nunca fizera por quem atirou as pedras. As contas enfim fecharam: a luz que faltava estava sendo engolida por um lugar que não constava nos mapas. Enialis arrumou a bolsa e foi conferir o resultado.',
+        ],
         stats: { FOR: 10, DES: 14, CON: 13, INT: 13, SAB: 17, CAR: 8 },
         gear: {
           classKit: 'Cota de malha parcial, escudo, maça, símbolo sagrado, Kit de Sacerdote',
@@ -676,7 +723,7 @@ const CLASSES_DATA = [
     characters: [
       {
         id: 'druida-1',
-        name: 'Bóris',
+        name: 'Bóris Micélio',
         epithet: 'Raiz-Torta',
         pronouns: 'ele/dele',
         isNeutral: false,
@@ -688,6 +735,10 @@ const CLASSES_DATA = [
         ac: 14,
         quote: 'Até os pinheiros mortos de Svalich ainda guardam memória.',
         personality: 'Rabugento com gente e carinhoso com cogumelos. Viveu tanto tempo sozinho que ainda responde às próprias perguntas em voz alta. Conhece remédio para tudo, menos para a saudade que finge não sentir.',
+        story: [
+          'Bóris foi o único gnomo da Floresta Alta a ser expulso de um piquenique. Tinha onze anos e explicou, com detalhes, o que os fungos fariam com cada convidado depois de mortos. Achava aquilo lindo. A família mudou de assunto. Só a irmã mais nova, Mila, pediu que ele contasse de novo, e os dois passaram a infância com a cara enfiada na terra.',
+          'Mila adoeceu quando ele era rapaz. Bóris a deitou no musgo, cobriu com raízes e pediu ajuda à floresta, que atendeu do jeito dela: a irmã floresceu. Hoje é um bosque pequeno, muito teimoso, e ele morou ali por quarenta anos, respondendo às próprias perguntas na voz dela. Num outono, a rede de raízes trouxe um grito de outra mata, os pinheiros de Svalich, morrendo sem apodrecer. Isso é contra todas as regras. Mila sussurrou que ele fosse. Ele resmungou e foi.',
+        ],
         stats: { FOR: 8, DES: 13, CON: 15, INT: 12, SAB: 17, CAR: 10 },
         gear: {
           classKit: 'Armadura de couro, escudo, foice, foco druídico (cajado), Kit de Explorador, Kit de Herbalismo',
@@ -723,18 +774,22 @@ const CLASSES_DATA = [
       },
       {
         id: 'druida-2',
-        name: 'Nadja',
+        name: 'Nadja Presa-Mansa',
         epithet: 'Da Serra Fria',
         pronouns: 'ela/dela',
         isNeutral: false,
         level: 3,
         subclass: 'Círculo da Lua',
-        race: 'Humana',
+        race: 'Orc',
         background: 'Fazendeira',
         hp: 30,
         ac: 14,
         quote: 'Quando o caminho fecha, a pele do lobo me leva além da serra.',
         personality: 'Prática, protetora e pouco paciente com conversa fiada. Fareja mentira com o mesmo instinto com que fareja chuva. Sente-se mais ela mesma na pele do lobo, e isso a preocupa um pouco mais a cada lua cheia.',
+        story: [
+          'Na tribo orc da Serra Fria, cada criança cria um lobo para um dia sacrificá-lo e provar que é forte. Nadja batizou a dela de Neve. No dia da prova, com dez anos e a faca na mão, olhou para a tribo inteira, cortou a corda e disse que forte era quem voltava com os dois. Chamaram-na de Presa-Mansa. Era para ofender.',
+          'Cresceu na borda do território, plantando cevada e acordando com pelos na cama que nem sempre eram de Neve. Na primeira lua cheia em que virou loba, passou três dias sem lembrar o próprio nome e gostou. Voltou por causa das ovelhas. Quando os lobos da serra começaram a obedecer a um uivo que não era de lobo e a descer para o leste com olhos mortos, Neve foi junto. Nadja farejou a trilha até a névoa. Pretende trazer as duas de volta.',
+        ],
         stats: { FOR: 12, DES: 13, CON: 15, INT: 8, SAB: 17, CAR: 10 },
         gear: {
           classKit: 'Armadura de couro, escudo, foice, foco druídico (cajado), Kit de Explorador, Kit de Herbalismo',
@@ -746,10 +801,10 @@ const CLASSES_DATA = [
           bareAc: 11,
         },
         details: {
-          combat: 'PV 30 · CA 14 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 15 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          combat: 'PV 30 · CA 14 · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 15 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR +1, DES +1, CON +2, INT +1, SAB +5, CAR +0 (treinadas: INT e SAB)',
           attacks: 'Foice +3 (1d4+1 cortante).',
-          skills: 'Atletismo +3, Lidar com Animais +5, Natureza +1, Percepção +5, Sobrevivência +5',
+          skills: 'Lidar com Animais +5, Natureza +1, Percepção +5, Sobrevivência +5',
           features: [
             'Ordem Primal: Protetora (armas Marciais e armadura Média).',
             'Forma Selvagem 2 usos (recupera 1 no Descanso Curto).',
@@ -759,18 +814,17 @@ const CLASSES_DATA = [
           ],
           feats: [
             'Vigoroso: +6 PV máximos (já incluídos).',
-            'Alerta: soma +2 na Iniciativa e pode trocá-la com a de um aliado.',
           ],
-          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          traits: 'Visão no Escuro 36 m; Pico de Adrenalina (Correr como Ação Bônus e 2 PV Temporários, 2/Descanso Curto ou Longo); Vigor Implacável (fica com 1 PV em vez de cair a 0, 1/Descanso Longo).',
           spells: 'CD 13 · ataque mágico +5 (SAB) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Criar Chamas, Bordão Místico. Preparadas: Palavra Curativa, Emaranhar, Névoa Obscurecente, Salto, Pele-casca, Sentido Feral. Sempre preparadas: Curar Ferimentos, Fagulha Estelar, Raio Lunar, Falar com Animais.',
           tools: 'Ferramentas de Carpinteiro, Kit de Herbalismo.',
-          languages: 'Comum, Élfico, Gigante, Druídico.',
+          languages: 'Comum, Orc, Gigante, Druídico.',
           equipment: 'Armadura de couro, escudo, foice, foco druídico (cajado), Kit de Explorador, Kit de Herbalismo; foice, Ferramentas de Carpinteiro, Kit de Curandeiro, balde de ferro, pá; 39 PO.',
         },
       },
       {
         id: 'druida-3',
-        name: 'Cedro',
+        name: 'Cedro Sete-Estrelo',
         epithet: 'Musgo-Velho',
         pronouns: 'elu/delu',
         isNeutral: true,
@@ -782,6 +836,10 @@ const CLASSES_DATA = [
         ac: 15,
         quote: 'O nevoeiro mente, mas a terra sob as botas nunca engana.',
         personality: 'Contemplative e gentil, some por horas para olhar um céu que a névoa esconde. Tem memória de elefante para constelações e nenhuma para compromissos. Acredita que todo desvio do caminho já estava desenhado nas estrelas.',
+        story: [
+          'Cedro caiu do céu, segundo os pastores que acharam o bebê numa cratera morna sob o Sete-Estrelo. Os sábios de Lua Argêntea preferiam a versão do parto comum com um anjo na família. Cresceu varrendo o observatório deles e, com sete anos, corrigiu um mapa de quinhentos anos. Faltava uma estrela. Cedro sabia porque sentia falta dela.',
+          'Passou a juventude em duas metades: de dia, copiava livros; de noite, deitava na grama e conversava com a luz. A floresta em volta passou a responder também, e um druida velho lhe explicou que semente e estrela são a mesma teimosia. Então as constelações começaram a apontar, todas, para um pedaço de céu fechado por nuvens. Atrás delas, alguém tinha posto uma estrela de castigo. Cedro perdeu a hora do jantar, a data da partida e o caminho duas vezes. Chegou assim mesmo.',
+        ],
         stats: { FOR: 8, DES: 14, CON: 14, INT: 12, SAB: 17, CAR: 10 },
         gear: {
           classKit: 'Armadura de couro, escudo, foice, foco druídico (cajado), Kit de Explorador, Kit de Herbalismo',
@@ -825,7 +883,7 @@ const CLASSES_DATA = [
     characters: [
       {
         id: 'feiticeiro-1',
-        name: 'Ignácio',
+        name: 'Ignácio Rubravalle',
         epithet: 'Sangue-de-Brasa',
         pronouns: 'ele/dele',
         isNeutral: false,
@@ -837,6 +895,10 @@ const CLASSES_DATA = [
         ac: 15,
         quote: 'Não preciso de pergaminhos para lembrar que meu sangue queima.',
         personality: 'Orgulhoso, generoso e dramático como um pôr do sol. Faz questão de entrar por último e falar primeiro. Esconde de todos que já perdeu o controle do fogo uma vez, e que ainda sonha com as cinzas.',
+        story: [
+          'A Casa Rubravalle, de draconatos do Portal de Baldur, esperava há um século por um herdeiro com o sopro dos antigos. Ignácio espirrou fogo no próprio batizado e ganhou uma festa de três dias. Cresceu ouvindo que era um milagre. Nunca lhe perguntaram se conseguia parar.',
+          'Descobriu a resposta aos dezesseis. O irmão, Benício, zombou dele no baile de verão, e a raiva saiu antes da palavra. O salão queimou. Benício sobreviveu, sem o rosto que tinha, e contou a todos que foi um lustre. Ignácio não suportou ser perdoado. Trocou o quarto pela estrada, com o anel da família e um baú de roupas absurdamente finas, jurando voltar só quando soubesse apagar um incêndio, e não apenas começá-lo. Um mapa roubado prometia, em Baróvia, um templo onde se aprende a guardar o poder. Ele não perguntou de quem.',
+        ],
         stats: { FOR: 8, DES: 14, CON: 13, INT: 11, SAB: 12, CAR: 17 },
         gear: {
           classKit: 'Lança, 2 adagas, foco arcano (cristal), Kit de Explorador de Masmorras',
@@ -871,18 +933,22 @@ const CLASSES_DATA = [
       },
       {
         id: 'feiticeiro-2',
-        name: 'Sofia',
+        name: 'Sofia Veio-de-Prata',
         epithet: 'Neblina-Alva',
         pronouns: 'ela/dela',
         isNeutral: false,
         level: 3,
         subclass: 'Feitiçaria Aberrante',
-        race: 'Humana',
+        race: 'Gnoma das Profundezas',
         background: 'Mercadora',
         hp: 20,
         ac: 12,
         quote: 'A bruma tenta me prender, mas ela obedece quando eu ordeno.',
         personality: 'Voz baixa, olhar firme e um talento incômodo para terminar a frase dos outros. Cresceu em caravanas e negocia até com o destino. Precisa de silêncio para não ouvir pensamentos demais, por isso ama a neve.',
+        story: [
+          'As caravanas de Blingdenstone cruzam o Subterrâneo sem lanterna e sem conversa, e foi nesse silêncio que Sofia nasceu. Gnoma das profundezas, filha de mercadores de sal e prata, sabia o preço de tudo aos seis anos. Aos nove, devoradores de mentes tomaram a caravana. Ela passou onze dias num casulo, com um girino a um palmo do olho.',
+          'O resgate chegou antes do girino, mas a porta tinha ficado aberta. Sofia passou a ouvir pensamentos: primeiro os do pai, com medo dela, depois os da cidade inteira. Subiu à superfície aos dezessete, sozinha, e viu neve pela primeira vez. Era o único silêncio que conhecia. Montou banca, fechou bons negócios, quase foi feliz. Até ouvir, no fundo da própria cabeça, uma mente enorme e educada oferecendo hospedagem. Ela sempre visita o cliente antes de recusar.',
+        ],
         stats: { FOR: 8, DES: 14, CON: 14, INT: 12, SAB: 10, CAR: 17 },
         gear: {
           classKit: 'Lança, 2 adagas, foco arcano (cristal), Kit de Explorador de Masmorras',
@@ -895,10 +961,10 @@ const CLASSES_DATA = [
           bareAcNote: '15 com Armadura Arcana',
         },
         details: {
-          combat: 'PV 20 · CA 12 (15 com Armadura Arcana) · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d6 · Bônus de Proficiência +2',
+          combat: 'PV 20 · CA 12 (15 com Armadura Arcana) · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 10 · Dados de Vida 3d6 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +2, CON +4, INT +1, SAB +0, CAR +5 (treinadas: CON e CAR)',
           attacks: 'Adaga +4 (1d4+2 perfurante, arremesso 6/18 m).',
-          skills: 'Arcanismo +3, Furtividade +4, Intuição +2, Investigação +3, Lidar com Animais +2, Percepção +2, Persuasão +5',
+          skills: 'Arcanismo +3, Intuição +2, Lidar com Animais +2, Persuasão +5',
           features: [
             'Feitiçaria Inata 2/Descanso Longo: por 1 minuto, CD +1 e Vantagem em ataques mágicos.',
             '3 Pontos de Feitiçaria por Descanso Longo.',
@@ -907,18 +973,17 @@ const CLASSES_DATA = [
           ],
           feats: [
             'Sortudo: 2 Pontos de Sorte por Descanso Longo para ter Vantagem ou impor Desvantagem.',
-            'Habilidoso: três proficiências extras (já incluídas na ficha).',
           ],
-          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          traits: 'Visão no Escuro 18 m; Vantagem em salvaguardas de INT, SAB e CAR; Visão no Escuro Superior (alcance sobe para 36 m); Camuflagem de Pedra (Vantagem em Furtividade em terreno rochoso ou subterrâneo).',
           spells: 'CD 13 · ataque mágico +5 (CAR) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Raio de Gelo, Ilusão Menor, Mensagem, Luzes Dançantes. Preparadas: Névoa Obscurecente, Armadura Arcana, Escudo Arcano, Sono, Passo Nebuloso, Invisibilidade. Sempre preparadas: Acalmar Emoções, Braços de Hadar, Detectar Pensamentos, Sussurros Dissonantes, Talho Mental.',
-          tools: 'Ferramentas de Navegador, Kit de Disfarce.',
-          languages: 'Comum, Élfico, Pequenino.',
+          tools: 'Ferramentas de Navegador.',
+          languages: 'Comum, Gnômico, Élfico, Subcomum.',
           equipment: 'Lança, 2 adagas, foco arcano (cristal), Kit de Explorador de Masmorras; Ferramentas de Navegador, 2 algibeiras, roupas de viagem; 50 PO.',
         },
       },
       {
         id: 'feiticeiro-3',
-        name: 'Ariel',
+        name: 'Ariel Calatrovão',
         epithet: 'Tempestade-Muda',
         pronouns: 'elu/delu',
         isNeutral: true,
@@ -930,6 +995,10 @@ const CLASSES_DATA = [
         ac: 12,
         quote: 'Antes que o trovão chegue, o estrago já foi feito.',
         personality: 'Enorme, tímide e cercade de pequenos desastres elétricos. Prefere sinais e tambor a palavras, e pede desculpas aos móveis que quebra. Quando enfim levanta a voz, até a chuva faz silêncio.',
+        story: [
+          'No clã de Ariel, golias que descendem dos gigantes da tempestade, o primeiro choro de um bebê é celebrado com tambores. O de Ariel partiu o tambor, a tenda e uma encosta. Ninguém morreu, por sorte. A avó, surda de nascença, pegou no colo a criança apavorada e lhe ensinou outra língua, feita com as mãos.',
+          'Cresceu demais, falou de menos e quebrou quase tudo. Aos quinze, juntou-se a uma trupe de circo na estrada de Triboar, onde relâmpago em hora errada rende aplauso. Tocava tambor sem ouvir a própria força e, pela primeira vez, alguém pediu bis. Numa noite, uma menina da plateia foi levada por um homem de capa que não fazia sombra. Ariel gritou. O raio abriu o céu, e do outro lado do clarão havia uma floresta que não estava ali antes. Ariel entrou, pedindo desculpas em sinais a uma árvore.',
+        ],
         stats: { FOR: 8, DES: 15, CON: 13, INT: 10, SAB: 12, CAR: 17 },
         gear: {
           classKit: 'Lança, 2 adagas, foco arcano (cristal), Kit de Explorador de Masmorras',
@@ -978,12 +1047,16 @@ const CLASSES_DATA = [
         isNeutral: false,
         level: 3,
         subclass: 'Cavaleiro Místico',
-        race: 'Humana',
+        race: 'Githyanki',
         background: 'Nobre',
         hp: 25,
         ac: 17,
         quote: 'Guardo segredos melhores que tesouros, e minha espada cobra o preço de cada erro.',
         personality: 'Elegante, curiosa e reservada, trocou os salões da família por ruínas e livros proibidos. Estuda o inimigo antes de sacar a espada e raramente perde uma aposta. Distrai-se com inscrições antigas nos piores momentos.',
+        story: [
+          'Os Falone, de Águas Profundas, encontraram a filha dentro de uma casca prateada, no porão de uma torre em ruínas. Criaram a menina de pele amarelada e pintas escuras como nobre: dança, xadrez, talheres. Disseram às visitas que era uma doença rara. Aos oito, ela desenhou de memória uma cidade flutuando no crânio de um deus morto.',
+          'Passou a adolescência em bibliotecas, procurando a própria palavra. Encontrou-a aos dezessete, num tomo trancado: githyanki, povo guerreiro do Plano Astral. Naquela mesma semana, eles também a encontraram. Cinco cavaleiros vieram buscar o que era deles. Seraphina ouviu a proposta, agradeceu e desarmou o primeiro com a espada decorativa da sala. A família Falone fugiu para o interior, e ela partiu para afastar os caçadores. Dizem que nenhum portal astral se abre em Baróvia. Pareceu-lhe um ótimo lugar para estudar.',
+        ],
         stats: { FOR: 17, DES: 12, CON: 13, INT: 15, SAB: 10, CAR: 8 },
         gear: {
           classKit: 'Cota de malha, espada grande, mangual, 8 azagaias, Kit de Explorador de Masmorras',
@@ -995,7 +1068,7 @@ const CLASSES_DATA = [
           bareAc: 11,
         },
         details: {
-          combat: 'PV 25 · CA 17 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d10 · Bônus de Proficiência +2',
+          combat: 'PV 25 · CA 17 · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d10 · Bônus de Proficiência +2',
           saves: 'FOR +5, DES +1, CON +3, INT +2, SAB +0, CAR −1 (treinadas: FOR e CON)',
           attacks: 'Espada Grande +5 (2d6+3 cortante, Duas Mãos); Azagaia +5 (1d6+3 perfurante, arremesso 9/36 m).',
           skills: 'Arcanismo +4, Atletismo +5, História +4, Intimidação +1, Intuição +2, Investigação +4, Percepção +2, Persuasão +1',
@@ -1009,12 +1082,11 @@ const CLASSES_DATA = [
           ],
           feats: [
             'Habilidoso: três proficiências extras (já incluídas na ficha).',
-            'Alerta: soma +2 na Iniciativa e pode trocá-la com a de um aliado.',
           ],
-          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
-          spells: 'CD 12 · ataque mágico +4 (INT) · espaços: 1º círculo ×2. Truques: Toque Chocante, Raio de Gelo. Preparadas: Escudo Arcano, Mísseis Mágicos, Detectar Magia.',
+          traits: 'Maestria Decadente (uma perícia e um idioma extras, já incluídos); Prodígio Marcial (treino com armaduras leves e médias e com espadas); Psionismo Githyanki (a Mão Mágica é invisível).',
+          spells: 'CD 12 · ataque mágico +4 (INT) · espaços: 1º círculo ×2. Truques: Toque Chocante, Raio de Gelo. Preparadas: Escudo Arcano, Mísseis Mágicos, Detectar Magia. Traço de githyanki (INT): Mãos Mágicas; Salto (1 vez grátis por Descanso Longo).',
           tools: 'Xadrez-do-Dragão.',
-          languages: 'Comum, Élfico, Dracônico.',
+          languages: 'Comum, Élfico, Dracônico, Gith, Gigante.',
           equipment: 'Cota de malha, espada grande, mangual, 8 azagaias, Kit de Explorador de Masmorras; xadrez-do-Dragão, perfume, roupas finas; 33 PO.',
         },
       },
@@ -1032,6 +1104,10 @@ const CLASSES_DATA = [
         ac: 15,
         quote: 'Viva e deixe viver. Mas encoste em quem não pode se defender e conhecerá minhas duas lâminas.',
         personality: 'Orc criado pela família Evenwood, é irmão de coração de Rowan e se apresenta com o sobrenome cheio de orgulho. Bem-humorado, disciplinado e coruja com crianças. Não suporta valentões e nunca recusa um duelo justo.',
+        story: [
+          'Milo e Berta Evenwood, pequeninos criadores de patos em Vau da Adaga, acharam um bebê orc no milharal depois de uma batalha. Berta disse que era só até domingo. Evendur batia a cabeça no teto desde os nove anos, dormia com os pés para fora da casa e chorou no enterro de cada pato. Anos depois, a casa ganhou também Rowan, uma criança vinda do mar.',
+          'Aos dezesseis, defendeu a feira de um bando de saqueadores com um facão em cada mão, sem matar ninguém. O capitão da milícia ofereceu um uniforme. O menino serviu seis anos e, numa noite de inverno, atravessou a linha para dividir pão com soldados orcs do outro lado. Ninguém lutou no dia seguinte. Foi dispensado por isso, com orgulho. Quando Rowan parou de responder às cartas, Evendur seguiu o último carimbo até uma estrada coberta de bruma. Levou bolo da mãe.',
+        ],
         stats: { FOR: 13, DES: 17, CON: 15, INT: 8, SAB: 12, CAR: 10 },
         gear: {
           classKit: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, Kit de Explorador de Masmorras',
@@ -1074,12 +1150,16 @@ const CLASSES_DATA = [
         isNeutral: true,
         level: 3,
         subclass: 'Mestre da Batalha',
-        race: 'Elfe Silvestre',
+        race: 'Githzerai',
         background: 'Criminose',
         hp: 28,
         ac: 15,
         quote: 'Julgo pelas ações e não erro uma flecha quando a liberdade está em jogo.',
         personality: 'Observadore e econômique com as palavras, conta as saídas de todo lugar em que entra. Roubou por fome, depois por hábito, e agora tenta equilibrar a balança. Tem um fraco por moedas brilhantes e causas perdidas.',
+        story: [
+          'Num mosteiro githzerai que flutua no caos do Limbo, tudo o que existe é mantido no lugar pela força do pensamento. Geth era a criança que se distraía. Uma parede sumiu, depois um corredor, depois três noviços. Foram salvos, mas os mestres nunca mais lhe dirigiram a palavra. Aos doze, saiu pela porta que tinha esquecido de imaginar.',
+          'Caiu na Floresta do Manto, com fome e sem idioma. Lia Galanodel, elfa e ladra de estrada, dividiu um coelho e lhe ensinou o arco: na hora do tiro, só existe a flecha. Pela primeira vez, a mente de Geth ficou quieta. Roubaram coletores de impostos por seis anos e devolviam quase tudo. Lia foi capturada no lugar de Geth e vendida a um conde que coleciona gente. Geth ficou com o sobrenome dela, o arco dela e um mapa da rota do conde.',
+        ],
         stats: { FOR: 10, DES: 17, CON: 15, INT: 12, SAB: 13, CAR: 8 },
         gear: {
           classKit: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, Kit de Explorador de Masmorras',
@@ -1092,10 +1172,10 @@ const CLASSES_DATA = [
           bareAc: 13,
         },
         details: {
-          combat: 'PV 28 · CA 15 · Iniciativa +5 · Deslocamento 10,5 m · Percepção Passiva 13 · Dados de Vida 3d10 · Bônus de Proficiência +2',
+          combat: 'PV 28 · CA 15 · Iniciativa +5 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d10 · Bônus de Proficiência +2',
           saves: 'FOR +2, DES +3, CON +4, INT +1, SAB +1, CAR −1 (treinadas: FOR e CON)',
           attacks: 'Arco Longo +7 (1d8+3 perfurante, 45/180 m); Espada Curta +5 (1d6+3 perfurante); Cimitarra +5 (1d6+3 cortante).',
-          skills: 'Acrobacia +5, Furtividade +5, Intuição +3, Percepção +3, Prestidigitação +5, Sobrevivência +3',
+          skills: 'Acrobacia +5, Furtividade +5, Percepção +3, Prestidigitação +5, Sobrevivência +3',
           features: [
             'Estilo de Luta: Arquearia (+2 para acertar com arcos, já incluído).',
             'Recuperar Fôlego 2 usos: cura 1d10+3 com Ação Bônus.',
@@ -1108,10 +1188,10 @@ const CLASSES_DATA = [
           feats: [
             'Alerta: soma +2 na Iniciativa e pode trocá-la com a de um aliado.',
           ],
-          traits: 'Visão no Escuro 18 m; Vantagem contra a condição Enfeitiçado; Transe (Descanso Longo em 4 horas).',
-          spells: 'Linhagem élfica (SAB): Arte Druídica; Passos Largos (1 vez grátis por Descanso Longo).',
+          traits: 'Disciplina Mental (Vantagem contra as condições Enfeitiçado e Amedrontado); Psionismo Githzerai (a Mão Mágica é invisível).',
+          spells: 'Traço de githzerai (SAB): Mãos Mágicas; Escudo Arcano (1 vez grátis por Descanso Longo).',
           tools: 'Ferramentas de Ladrão, Ferramentas de Coureiro.',
-          languages: 'Comum, Élfico, Goblin.',
+          languages: 'Comum, Élfico, Goblin, Gith.',
           equipment: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, Kit de Explorador de Masmorras; 2 adagas, Ferramentas de Ladrão, 2 algibeiras, pé de cabra, roupas de viagem; 27 PO.',
         },
       },
@@ -1136,6 +1216,10 @@ const CLASSES_DATA = [
         ac: 14,
         quote: 'Silêncio nos corredores, olhos nos pergaminhos e ferramentas sempre prontas.',
         personality: 'Metódica, irônica e apaixonada por bibliotecas alheias. Só rouba o que merece ser lido e devolve o que não presta. Carrega a culpa de um inocente condenado em seu lugar, e guarda o nome dele costurado na luva.',
+        story: [
+          'Meriele aprendeu a ler sozinha, aos quatro anos, roubando um livro da mãe. Os Amastacia eram arquivistas em Lua Argêntea e trancavam as estantes por princípio. A menina abria por esporte. Lia de noite, devolvia de manhã e deixava bilhetes com correções de gramática. Ninguém descobriu quem era o fantasma da biblioteca.',
+          'Já moça, passou a visitar coleções particulares: duques, magos, bispos. Só levava livros que os donos tinham comprado para que ninguém mais lesse. Então sumiu um grimório proibido, e a guarda enforcou por engano Tobias, o faxineiro que a acobertava sem nunca dizer nada. Meriele costurou o nome dele na luva. O grimório ainda está na sua bolsa, e metade está escrita em sangue. Explica como trazer alguém de volta e cita, no rodapé, o único exemplar completo: castelo Ravenloft, terceira estante.',
+        ],
         stats: { FOR: 8, DES: 17, CON: 13, INT: 15, SAB: 12, CAR: 10 },
         gear: {
           classKit: 'Armadura de couro, 2 adagas, espada curta, arco curto, 20 flechas, aljava, Ferramentas de Ladrão, Kit de Assaltante',
@@ -1182,6 +1266,10 @@ const CLASSES_DATA = [
         ac: 14,
         quote: 'A justiça não pede licença ao tirano: às vezes ela entra pela janela.',
         personality: 'Serralheiro de mão cheia que cansou de fazer trancas para tiranos e passou a abri-las. Fala alto, trabalha em silêncio e avalia portas como outros avaliam vinho. Não perdoa quem lucra com o medo dos outros.',
+        story: [
+          'O avô de Thoradin fazia fechaduras, o pai fazia fechaduras, e ele montou a primeira aos sete anos, para trancar o irmão na despensa. Em Mirabar, dizia-se que uma tranca Ungart só abre para o dono e para a morte. O garoto passava as tardes tentando desmentir o anúncio, com um grampo e muita paciência.',
+          'Ficou rico jovem. Vendia cadeados, cofres e, por fim, uma encomenda grande e muito bem paga para um lorde do norte. Foi entregar em pessoa e ouviu, do outro lado das portas que ele mesmo tinha feito, gente chorando. Eram celas. Thoradin voltou de madrugada, abriu todas e queimou a oficina com os moldes dentro. Desde então caça as próprias obras, uma por uma. O livro-caixa do pai registra a última, a maior de todas, sem nome de comprador: "portões do castelo, Baróvia, pagos adiantado".',
+        ],
         stats: { FOR: 13, DES: 17, CON: 14, INT: 13, SAB: 10, CAR: 8 },
         gear: {
           classKit: 'Armadura de couro, 2 adagas, espada curta, arco curto, 20 flechas, aljava, Ferramentas de Ladrão, Kit de Assaltante',
@@ -1222,12 +1310,16 @@ const CLASSES_DATA = [
         isNeutral: true,
         level: 3,
         subclass: 'Adaga Espiritual',
-        race: 'Humane',
+        race: 'Elfe do Mar',
         background: 'Marinheire',
         hp: 21,
         ac: 14,
         quote: 'Faço amigos com facilidade e enfrento tiranos sem hesitar, mesmo desconfiando até da própria sombra.',
         personality: 'Simpátique com todo mundo e desconfiade de quase todos. Fugiu de um navio-prisão com a força da mente e ainda não sabe explicar como. Sente falta do mar e do irmão Evendur, com quem troca cartas cheias de piadas ruins.',
+        story: [
+          'Rowan veio numa rede de pesca, com quatro anos, guelras no pescoço e uma mordida para cada marinheiro. Sahuagins tinham destruído seu recife no Mar das Espadas. Os Evenwood, que já criavam um orc, disseram que onde dormem dois dormem três. Cresceu no lago dos patos, contando a Evendur como é o som do fundo do mar.',
+          'Aos quinze, a água chamou. Embarcou como marinheire e descobriu tarde demais que o porão levava gente acorrentada. Fez um motim, perdeu e foi parar no navio-prisão de Luskan, onde passou dois anos no escuro, sem uma gota de sal na pele. Uma noite, imaginou uma faca com tanta força que ela cortou. As algemas caíram, o casco também. A corrente levou Rowan por um rio que não corre para mar nenhum. Baróvia prende todos os que chegam. Rowan já fugiu de prisões melhores.',
+        ],
         stats: { FOR: 10, DES: 17, CON: 13, INT: 12, SAB: 15, CAR: 8 },
         gear: {
           classKit: 'Armadura de couro, 2 adagas, espada curta, arco curto, 20 flechas, aljava, Ferramentas de Ladrão, Kit de Assaltante',
@@ -1254,11 +1346,10 @@ const CLASSES_DATA = [
           ],
           feats: [
             'Valentão de Taverna: soco de 1d4 que rejoga resultados 1 e empurra 1,5 m; proficiência com armas improvisadas.',
-            'Sortudo: 2 Pontos de Sorte por Descanso Longo para ter Vantagem ou impor Desvantagem.',
           ],
-          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          traits: 'Visão no Escuro 18 m; Vantagem contra a condição Enfeitiçado; Transe (Descanso Longo em 4 horas); Criança do Mar (nada 9 m e respira ar e água); Amigo do Mar (troca ideias simples com animais que nadam); treino com lança, tridente, besta leve e rede.',
           tools: 'Ferramentas de Navegador, Ferramentas de Ladrão.',
-          languages: 'Comum, Pequenino, Orc, Goblin, Gíria dos Ladrões.',
+          languages: 'Comum, Pequenino, Orc, Goblin, Aquático, Gíria dos Ladrões.',
           equipment: 'Armadura de couro, 2 adagas, espada curta, arco curto, 20 flechas, aljava, Ferramentas de Ladrão, Kit de Assaltante; adaga, Ferramentas de Navegador, corda, roupas de viagem; 28 PO.',
         },
       },
@@ -1283,6 +1374,10 @@ const CLASSES_DATA = [
         ac: 12,
         quote: 'A academia me expulsou por ler o que temia. Agora só eu sei como fechar essas portas.',
         personality: 'Brilhante, impaciente e com três planos para cada problema, o terceiro sempre envolvendo fogo. Finge que não se importa com a expulsão, mas ainda usa o broche da academia. Respeita quem admite que não sabe.',
+        story: [
+          'Jhessail explodiu a cozinha aos seis anos e perguntou à mãe se podia repetir, porque não tinha anotado a cor. Filha de um acendedor de lampiões de Nunca Inverno, sem dinheiro para tutores, aprendeu magia lendo o lixo da academia: rascunhos, provas corrigidas, metade de um tratado sobre fogo. Entrou por concurso, em primeiro lugar.',
+          'Aos vinte e um, provou que uma porta selada no porão da escola não prendia nada do lado de dentro. Segurava algo do lado de fora. O reitor confiscou a tese; ela abriu a porta para demonstrar. Fechou de novo em onze segundos, com uma parede a menos e uma mecha branca a mais. Foi expulsa, com razão e sem agradecimento. Dos onze segundos, guardou o broche derretido e uma imagem: montanhas, neblina, um castelo. As outras portas dão para o mesmo lugar. Alguém tem de fechá-las.',
+        ],
         stats: { FOR: 8, DES: 14, CON: 14, INT: 17, SAB: 12, CAR: 10 },
         gear: {
           classKit: '2 adagas, foco arcano (cajado), Kit de Erudito, livro de magias, túnica',
@@ -1331,6 +1426,10 @@ const CLASSES_DATA = [
         ac: 12,
         quote: 'Já vi como esta noite termina. Por isso trouxe uma segunda corda.',
         personality: 'Calmo, gentil e péssimo mentiroso: quando prevê algo ruim, o rosto entrega. Registra sonhos em um diário e anda pela mata como se lesse um livro. Tem medo do dia em que olhar para o futuro e não ver nada.',
+        story: [
+          'Ander sonhou com a chuva antes da chuva, com o cervo antes do cervo e, aos dez anos, com o funeral do melhor amigo. Avisou todo mundo da aldeia na Floresta de Nunca Inverno. Ninguém acreditou. Depois do enterro, passaram a acreditar demais: vinham na porta perguntar a data da própria morte, e ele nunca soube mentir.',
+          'Foi embora jovem, para onde não o conhecessem, e virou escriba em Forte da Vela. Entre pilhas de profecias, aprendeu a separar o que vai acontecer do que só parece. Salvou um navio, uma ponte e um casamento. Um dia abriu o diário e viu que tinha escrito, dormindo, trinta noites seguidas da mesma frase: "eles entram na névoa e você não está lá". Eram rostos que não conhecia, desenhados na margem. Ander comprou cordas extras e saiu para encontrar os amigos que ainda não tinha.',
+        ],
         stats: { FOR: 8, DES: 15, CON: 13, INT: 17, SAB: 12, CAR: 10 },
         gear: {
           classKit: '2 adagas, foco arcano (cajado), Kit de Erudito, livro de magias, túnica',
@@ -1377,6 +1476,10 @@ const CLASSES_DATA = [
         ac: 12,
         quote: 'Entalhei seu nome na minha muralha. Agora é problema meu manter você vivo.',
         personality: 'Pacífique e metódique, conversa com pedras enquanto grava runas. Mostra afeto consertando as coisas dos outros sem avisar. Esquece o plano no meio da luta, mas nunca esquece de proteger quem está ao lado.',
+        story: [
+          'Dagnal falava com pedras antes de falar com gente, e as pedras respondiam primeiro. Na oficina dos Brushgather, em Salão de Mitral, moldava bonecos de argila e escrevia nomes na testa deles. Aos oito, um piscou. Era do tamanho de um pão, chamava-se Tijolo e seguiu Dagnal pela casa durante três anos, consertando tudo o que rangia.',
+          'No desabamento da galeria leste, Tijolo segurou o teto até o último mineiro sair e virou pó com as mãozinhas ainda erguidas. Dagnal tinha dezenove anos e parou de fazer bonecos. Aprendeu abjuração, para ser a parede da próxima vez. Entalha runas de proteção na casa de quem precisa e vai embora antes do “obrigado”. Um viajante lhe trouxe a lasca de uma muralha que sangrava à noite, vinda de Baróvia. A pedra não falava. Chorava. Dagnal guardou o pó de Tijolo num saquinho e partiu.',
+        ],
         stats: { FOR: 8, DES: 14, CON: 14, INT: 17, SAB: 12, CAR: 10 },
         gear: {
           classKit: '2 adagas, foco arcano (cajado), Kit de Erudito, livro de magias, túnica',
@@ -1418,7 +1521,7 @@ const CLASSES_DATA = [
     characters: [
       {
         id: 'monge-1',
-        name: 'Tadeu',
+        name: 'Tadeu Maré-Mansa',
         epithet: 'Punho-Mudo',
         pronouns: 'ele/dele',
         isNeutral: false,
@@ -1430,6 +1533,10 @@ const CLASSES_DATA = [
         ac: 15,
         quote: 'O medo agita o pulso; a quietude encontra a brecha.',
         personality: 'Fez voto de falar só quando for indispensável, e conversa por sinais e pela flauta. Já foi o marinheiro mais briguento do porto, e a calma de hoje é treino diário. Seu silêncio consola mais do que muito discurso.',
+        story: [
+          'Tadeu chocou no convés de um baleeiro, porque a mãe não quis desembarcar em Luskan. O menino draconato aprendeu a nadar entre blocos de gelo e a brigar antes de aprender a remar. Aos catorze, com escamas de prata e um vozeirão, era dono de todas as apostas do porto. Bastava dizer uma ofensa. Sempre sabia qual.',
+          'Aos vinte, disse a pior delas ao irmão, em alto-mar, e a última coisa que Davi ouviu antes de a onda levá-lo foi essa. Tadeu parou de falar naquele dia. Um mosteiro numa ilha das Moonshae o recolheu, e ele aprendeu que a mão aberta também segura gente. Passaram-se nove anos de silêncio e flauta. Então o mar jogou na praia uma garrafa com a letra de Davi e areia escura de um lago desconhecido. Tadeu tem uma frase guardada. Vai entregá-la.',
+        ],
         stats: { FOR: 12, DES: 17, CON: 13, INT: 10, SAB: 15, CAR: 8 },
         gear: {
           classKit: 'Lança, 5 adagas, flauta, Kit de Aventureiro',
@@ -1464,18 +1571,22 @@ const CLASSES_DATA = [
       },
       {
         id: 'monge-2',
-        name: 'Zofia',
+        name: 'Zofia Penanoite',
         epithet: 'Do Claustro Alto',
         pronouns: 'ela/dela',
         isNeutral: false,
         level: 3,
         subclass: 'Combatente da Misericórdia',
-        race: 'Humana',
+        race: 'Shadar-kai',
         background: 'Guia',
         hp: 21,
         ac: 15,
         quote: 'Nem a pedra fria nem a noite longa dobram uma mente firme.',
         personality: 'Firme, compassiva e sem nenhuma ilusão sobre a morte. Usa uma máscara branca ao lutar e a tira para curar, até mesmo inimigos rendidos. É perfeccionista e trata o próprio cansaço como falha de caráter.',
+        story: [
+          'No Pendor das Sombras, os shadar-kai nascem cansados. Zofia foi criada no Claustro Alto, um mosteiro da Rainha Corvo, onde crianças aprendem a acompanhar os moribundos até o último suspiro e a não chorar. Ela era ótima em tudo, menos na segunda parte. Chorou por um pardal aos sete anos e copiou o regulamento por um mês.',
+          'Aos dezoito foi mandada ao mundo dos vivos, com uma máscara branca, para recolher uma aldeia condenada pela peste. Tirou a máscara, arregaçou as mangas e, em quarenta dias, salvou vinte e nove pessoas que já constavam da lista. A Rainha não a puniu. Disse apenas que existe um lugar onde as almas não chegam até ela, porque alguém as segura há séculos. Zofia considera aquilo uma falta de respeito com os mortos e, sobretudo, um péssimo atendimento.',
+        ],
         stats: { FOR: 10, DES: 17, CON: 13, INT: 12, SAB: 15, CAR: 8 },
         gear: {
           classKit: 'Lança, 5 adagas, Suprimentos de Calígrafo, Kit de Aventureiro',
@@ -1503,9 +1614,8 @@ const CLASSES_DATA = [
           ],
           feats: [
             'Iniciado em Magia (Druida): dois truques e uma magia de 1º círculo (já incluídos).',
-            'Curandeiro: com um Kit de Curandeiro, trata feridas em combate; rejoga resultados 1 em dados de cura.',
           ],
-          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          traits: 'Visão no Escuro 18 m; Vantagem contra a condição Enfeitiçado; Transe (Descanso Longo em 4 horas); Resistência a dano Necrótico; Bênção da Rainha Corvo (Ação Bônus: teletransporta até 9 m e ganha resistência a todo dano até o próximo turno; 1/Descanso Longo).',
           spells: 'Pelo talento Iniciado em Magia (Druida, SAB): Orientação, Acudir os Moribundos; Curar Ferimentos (1 vez grátis por Descanso Longo).',
           tools: 'Ferramentas de Cartógrafo, Suprimentos de Calígrafo, Kit de Herbalismo.',
           languages: 'Comum, Élfico, Anão.',
@@ -1514,8 +1624,8 @@ const CLASSES_DATA = [
       },
       {
         id: 'monge-3',
-        name: 'Noa',
-        epithet: 'Pedra-Fria',
+        name: 'Noa Lascapedra',
+        epithet: 'Passo-de-Poeira',
         pronouns: 'elu/delu',
         isNeutral: true,
         level: 3,
@@ -1526,6 +1636,10 @@ const CLASSES_DATA = [
         ac: 15,
         quote: 'Meu corpo é o único templo que não pode ser saqueado.',
         personality: 'Pequene, imóvel e fácil de esquecer em um canto, exatamente como prefere. Entalha bichinhos de madeira e os deixa nos bolsos de quem parece triste. Não aceita ordens, só pedidos, e guarda rancor com notável organização.',
+        story: [
+          'O mestre comprava crianças pequenas porque cabem em lugares pequenos. Noa, gnome das rochas, foi treinade desde os cinco para passar por chaminés, andar sem som e nunca perguntar de quem era a casa. Não lhe ensinaram a ler, a brincar nem a dizer não. Noa entalhava bichinhos em lascas de madeira e os escondia sob o assoalho.',
+          'Aos treze, recebeu uma faca e um endereço. O alvo era um velho monge de Portal de Baldur que, sem se virar, ofereceu chá e perguntou o nome do coelho de madeira no bolso de Noa. Ninguém nunca tinha perguntado. Foi a primeira ordem que não cumpriu. O monge lhe deu um lar, um alfabeto e dez anos. Depois o antigo mestre o encontrou e fugiu para Baróvia, onde a sombra não tem dono. Noa mantém uma lista de rancores em ordem alfabética. Nela só resta um nome.',
+        ],
         stats: { FOR: 10, DES: 17, CON: 13, INT: 12, SAB: 15, CAR: 8 },
         gear: {
           classKit: 'Lança, 5 adagas, Ferramentas de Entalhador, Kit de Aventureiro',
@@ -1568,7 +1682,7 @@ const CLASSES_DATA = [
     characters: [
       {
         id: 'paladino-1',
-        name: 'Dama Isolda',
+        name: 'Dama Isolda Claraval',
         epithet: 'Da Aurora',
         pronouns: 'ela/dela',
         isNeutral: false,
@@ -1580,6 +1694,10 @@ const CLASSES_DATA = [
         ac: 18,
         quote: 'Se eu cair aqui, que seja de frente e com o juramento intacto.',
         personality: 'Nobre no berço e no trato, cumpre a palavra dada mesmo quando custa caro. Inspira confiança imediata, embora seja dura demais consigo mesma. Canta baixinho ao polir a armadura e fica vermelha se alguém escuta.',
+        story: [
+          'Na noite em que Isolda nasceu, os sinos de Elturel tocaram sozinhos, e a família Claraval teve certeza de que a menina era deles e do céu. Cresceu cercada de vitrais e expectativas. Aos oito, uma voz de luz lhe disse para proteger um portão que ninguém usava. Ela ficou lá, de pijama e espada de madeira, por três noites. Na quarta, atacaram por ali.',
+          'Aos dezesseis já comandava homens com o dobro da idade, que a seguiam sem saber explicar por quê. Venceu cinco batalhas. Na sexta, os próprios nobres que ela defendia a venderam ao inimigo por um tratado. Esperou o resgate na cela durante um ano. Ninguém veio. Saiu com as próprias mãos, sem rancor e com uma pergunta para a voz, que só respondeu: "há outro portão". Isolda ainda usa o título de Dama. Agora é ela quem decide a quem ele serve.',
+        ],
         stats: { FOR: 17, DES: 10, CON: 13, INT: 8, SAB: 12, CAR: 15 },
         gear: {
           classKit: 'Cota de malha, escudo, espada longa, 6 azagaias, símbolo sagrado, Kit de Sacerdote',
@@ -1615,7 +1733,7 @@ const CLASSES_DATA = [
       },
       {
         id: 'paladino-2',
-        name: 'Godfrey',
+        name: 'Godfrey Macieira',
         epithet: 'Juramento-Pálido',
         pronouns: 'ele/dele',
         isNeutral: false,
@@ -1627,6 +1745,10 @@ const CLASSES_DATA = [
         ac: 18,
         quote: 'Prometi guardar este caminho, mesmo que o sol nunca mais volte.',
         personality: 'Veterano cansado que segue em pé por pura promessa. Fala pouco do passado, dorme mal e acorda pronto. É severo com os cruéis, paciente com os assustados e secretamente louco por torta de maçã.',
+        story: [
+          'Godfrey era o quarto filho de um pomar de maçãs perto de Vau da Adaga, e o plano era morrer ali, velho e com farinha no avental. Conheceu Alda aos quinze, discutindo o ponto certo da torta. Ela tinha razão. Serviu na milícia porque todos serviam, aprendeu a espada sem gosto nenhum e voltou para casa assim que deixaram.',
+          'Teve vinte e dois anos de paz, o que é mais do que muito rei. Numa noite de névoa fora de época, desconhecidos pálidos pediram para entrar, e Alda, educada, convidou. Godfrey chegou da feira ao amanhecer. Enterrou a mulher e os dois filhos sob a macieira mais antiga e prometeu, em voz alta, sem deus nenhum por perto. Alguma coisa aceitou a promessa. O cabelo embranqueceu em uma semana. Ele segue aquela névoa há onze anos, com o sobrenome do pomar e uma semente no bolso.',
+        ],
         stats: { FOR: 17, DES: 10, CON: 14, INT: 8, SAB: 12, CAR: 14 },
         gear: {
           classKit: 'Cota de malha, escudo, espada longa, 6 azagaias, símbolo sagrado, Kit de Sacerdote',
@@ -1664,7 +1786,7 @@ const CLASSES_DATA = [
       },
       {
         id: 'paladino-3',
-        name: 'Auren',
+        name: 'Auren Espinheiro',
         epithet: 'Cruz-de-Ferro',
         pronouns: 'elu/delu',
         isNeutral: true,
@@ -1676,6 +1798,10 @@ const CLASSES_DATA = [
         ac: 18,
         quote: 'Dizem que nasci das trevas. Por isso aprendi a acender velas.',
         personality: 'Radiante e teimose, decidiu que sua origem não escreve seu destino. Planta flores nos chifres da armadura e toca alaúde nas noites ruins. Perdoa rápido demais, menos a si mesme.',
+        story: [
+          'Uma seita de Portal de Baldur esperava que Auren abrisse as portas do Inferno. Tinham profecia, altar e bolo de aniversário com velas pretas. No dia marcado, aos sete anos, a criança de chifres vermelhos soprou as velas, fez um desejo e pediu para brincar lá fora. No quintal só havia um espinheiro seco. Floriu. A profecia não previa isso.',
+          'Uma jardineira druida roubou Auren naquela noite e criou em segredo, entre estufas e cantigas. A adolescência foi de alaúde em feiras, com metade do público jogando moedas e a outra metade, água benta. Auren decidiu que cada pedra atirada viraria um canteiro. Jurou proteger tudo que insiste em nascer. Então as flores começaram a murchar, todas viradas para o mesmo lado, e a voz da antiga seita sussurrou em sonho que a porta ainda espera, em Baróvia. Auren foi lá plantar alguma coisa na fechadura.',
+        ],
         stats: { FOR: 17, DES: 10, CON: 13, INT: 8, SAB: 12, CAR: 15 },
         gear: {
           classKit: 'Cota de malha, escudo, espada longa, 6 azagaias, símbolo sagrado, Kit de Sacerdote',
@@ -1718,7 +1844,7 @@ const CLASSES_DATA = [
     characters: [
       {
         id: 'patrulheiro-1',
-        name: 'Lúcia',
+        name: 'Lúcia Pegadaleve',
         epithet: 'Rastro-de-Lobo',
         pronouns: 'ela/dela',
         isNeutral: false,
@@ -1730,6 +1856,10 @@ const CLASSES_DATA = [
         ac: 15,
         quote: 'O sangue na neve seca devagar, e sempre aponta o covil.',
         personality: 'Miúda, destemida e inseparável de Cinza, a loba que monta como se fosse um pônei. Fala com animais em tom normal e com nobres em tom de bronca. Tem riso fácil, faro excelente e zero senso de perigo.',
+        story: [
+          'Nas colinas de Phandalin, Lúcia era a pequenina que sumia. Aos cinco foi achada dormindo numa toca de texugo. Aos sete, trouxe para jantar um lobinho cinzento que tinha tirado de uma armadilha, e que a mãe confundiu com um cachorro muito feio. Cinza comeu o ensopado, as botas do pai e nunca mais foi embora.',
+          'Aos doze, menina e loba eram uma coisa só, com seis patas e nenhum juízo. Lúcia virou guia, a melhor da Estrada Alta: levou expedições por passagens que os mapas chamavam de impossíveis e desenhou mapas novos com piadas nas margens. Os nobres recebiam a glória; ela recebia por dia. Um deles a contratou para achar um vale, pagou em ouro velho e desapareceu na neblina com o grupo inteiro. Cinza fincou as patas e rosnou para a bruma. Lúcia devia ter escutado, mas nunca perdeu um cliente. Subiu no lombo da loba, e as duas entraram juntas.',
+        ],
         stats: { FOR: 12, DES: 17, CON: 13, INT: 8, SAB: 15, CAR: 10 },
         gear: {
           classKit: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, foco druídico (ramo de visco), Kit de Aventureiro',
@@ -1765,7 +1895,7 @@ const CLASSES_DATA = [
       },
       {
         id: 'patrulheiro-2',
-        name: 'Gregor',
+        name: 'Gregor Fundofalso',
         epithet: 'Do Pinhal Negro',
         pronouns: 'ele/dele',
         isNeutral: false,
@@ -1777,6 +1907,10 @@ const CLASSES_DATA = [
         ac: 15,
         quote: 'Não acenda fogueira à noite se quiser ver o próximo dia.',
         personality: 'Ex-contrabandista paranoico que transformou a paranoia em profissão. Dorme sentado, come frio e conhece cada trilha do pinhal pelo cheiro. Reclama do grupo o tempo inteiro e é sempre o último a recuar.',
+        story: [
+          'A família de Gregor fazia barris com fundo falso, e ele cresceu dentro deles. Aos seis anos, cruzava os postos da Estrada do Comércio encolhido entre garrafas de conhaque, contando as batidas do coração para saber a distância. O pai dizia que um bom contrabandista confia em três coisas: escuro, silêncio e mais ninguém.',
+          'Quando moço, abriu um barril de outro bando e encontrou gente. Eram fugitivos do Subterrâneo, escondidos como mercadoria. Gregor xingou por uma hora, trocou o conhaque por cobertores e fez dezenove viagens pela mata, só à noite, sem perder ninguém. Na vigésima, um passageiro sorriu para ele no escuro com dentes compridos demais. Gregor entregou aquele em Baróvia sem saber. É o único frete da vida de que se arrepende e, desde então, dorme sentado. Voltou para cancelar a entrega.',
+        ],
         stats: { FOR: 12, DES: 17, CON: 14, INT: 8, SAB: 14, CAR: 10 },
         gear: {
           classKit: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, foco druídico (ramo de visco), Kit de Aventureiro',
@@ -1813,7 +1947,7 @@ const CLASSES_DATA = [
       },
       {
         id: 'patrulheiro-3',
-        name: 'Yael',
+        name: 'Yael Tardeflor',
         epithet: 'Arco-de-Teixo',
         pronouns: 'elu/delu',
         isNeutral: true,
@@ -1825,6 +1959,10 @@ const CLASSES_DATA = [
         ac: 15,
         quote: 'Uma flecha bem posta poupa dez golpes no escuro.',
         personality: 'Voltou de um passeio de uma tarde em Faéria e descobriu que dez anos tinham passado. Desde então vive sem pressa, com um encanto meio triste e uma mira assustadora. Guarda promessas como quem guarda relíquias.',
+        story: [
+          'Yael tinha dezesseis anos, escamas verdes novinhas e um piquenique marcado às quatro. No caminho, perto da Floresta Alta, ouviu música atrás de um teixo e parou para dançar uma canção. Só uma. Comeu um figo, elogiou a orquestra e prometeu voltar no outro dia, porque já estava atrasade.',
+          'Saiu do bosque na mesma tarde, com flores na cabeça. O irmão caçula tinha virado um homem de barba. A mãe tinha morrido, deixando a toalha do piquenique passada na gaveta. Dez anos se foram numa dança. Yael arrancou um galho do teixo, fez um arco e aprendeu a caçar tudo o que rouba tempo dos outros. Flores ainda nascem em sua cabeça ao amanhecer, por mais que arranque. Contaram-lhe de uma terra onde o relógio inteiro parou, preso a um homem só. Yael marcou com ele, às quatro.',
+        ],
         stats: { FOR: 12, DES: 17, CON: 13, INT: 8, SAB: 15, CAR: 10 },
         gear: {
           classKit: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, foco druídico (ramo de visco), Kit de Aventureiro',
@@ -2240,13 +2378,15 @@ function getWaxSealSvg(stampNow = false) {
 /* =====================================================================
  * 6. ESTADO, PARTÍCULAS (COM PULSO NA TROCA) E UTILITÁRIOS
  * ===================================================================== */
-const TAB_ORDER = ['guide', 'classes', 'characters', 'selected', 'party'];
+const TAB_ORDER = ['guide', 'classes', 'characters', 'story', 'selected', 'party'];
 const STORAGE_KEY = 'cronicas_brumas_character_v2';
 const META_STORAGE_KEY = 'cronicas_brumas_meta_v1';
 
 const state = {
   activeTab: 'guide',
   isTransitioning: false,
+  storyCharacterId: null,
+  storyFrom: 'characters',
   roleFilter: 'Todas',
   searchQuery: '',
   activeClassId: null,
@@ -2326,8 +2466,13 @@ function showToast(msg) {
 /* =====================================================================
  * 7. INDICADOR DESLIZANTE DA BARRA DE NAVEGAÇÃO
  * ===================================================================== */
+// A história não tem botão próprio no menu: fica destacada a aba de onde a pessoa veio
+function navTabOf(tabName) {
+  return tabName === 'story' ? state.storyFrom : tabName;
+}
+
 function updateTabIndicator(tabName) {
-  const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+  const activeBtn = document.getElementById(`tab-btn-${navTabOf(tabName)}`);
   const indicator = document.getElementById('tab-indicator');
   if (!activeBtn || !indicator) return;
   const wrap = activeBtn.closest('.nav-wrapper');
@@ -2375,6 +2520,7 @@ function switchTab(targetTab, options = {}) {
     guide: document.getElementById('view-guide'),
     classes: document.getElementById('view-classes'),
     characters: document.getElementById('view-characters'),
+    story: document.getElementById('view-story'),
     selected: document.getElementById('view-selected'),
     party: document.getElementById('view-party'),
   };
@@ -2382,13 +2528,14 @@ function switchTab(targetTab, options = {}) {
   const renderTarget = () => {
     if (targetTab === 'classes') renderClassesGrid();
     if (targetTab === 'characters') renderCharactersView();
+    if (targetTab === 'story') renderStoryView();
     if (targetTab === 'selected') renderSelectedView();
     if (targetTab === 'party') renderPartyView();
   };
 
   // Atualiza estado da navegação e indicador deslizante imediatamente
   document.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.remove('active'));
-  document.getElementById(`tab-btn-${targetTab}`)?.classList.add('active');
+  document.getElementById(`tab-btn-${navTabOf(targetTab)}`)?.classList.add('active');
   updateTabIndicator(targetTab);
 
   if (reduced || prevTab === targetTab) {
@@ -2819,6 +2966,11 @@ function renderCharactersView() {
               ` : ''}
 
               <div class="card-actions">
+                ${char.story ? `
+                  <button type="button" class="btn story-btn" onclick="openStory('${char.id}')" aria-label="Ler a história de ${escapeHtml(char.name)}">
+                    História
+                  </button>
+                ` : ''}
                 <button
                   type="button"
                   class="btn ${isSelected || claimedByOther ? '' : 'btn-crimson'}"
@@ -2842,6 +2994,92 @@ function renderCharactersView() {
   `;
 
   animateStatBars(container);
+}
+
+/* Página com a história de cada personagem */
+function openStory(characterId, from = 'characters') {
+  if (state.isTransitioning) return;
+  state.storyCharacterId = characterId;
+  state.storyFrom = from;
+  switchTab('story', { direction: 'forward' });
+}
+
+function closeStory() {
+  if (state.isTransitioning) return;
+  const { storyFrom, storyCharacterId } = state;
+  state.activeClassId = storyCharacterId.split('-')[0];
+  switchTab(storyFrom, { direction: 'back' });
+  // Volta para o mesmo cartão, em vez do topo da lista
+  if (storyFrom === 'characters') {
+    setTimeout(() => document.getElementById(`card-${storyCharacterId}`)?.scrollIntoView({ block: 'start' }), 300);
+  }
+}
+
+// Vai para a história de outro personagem da mesma classe
+function readStoryOf(characterId) {
+  state.storyCharacterId = characterId;
+  state.storyFrom = 'characters';
+  switchTab('story', { force: true });
+}
+
+function renderStoryView() {
+  const id = state.storyCharacterId;
+  const cls = CLASSES_DATA.find((c) => c.id === id?.split('-')[0]);
+  const char = cls?.characters.find((ch) => ch.id === id);
+  if (!char?.story) return;
+  const isSelected = state.chosenCharacter?.characterId === id;
+  const claimedByOther = findClaimByOther(id);
+  const others = cls.characters.filter((ch) => ch.id !== id && ch.story);
+
+  document.getElementById('view-story').innerHTML = `
+    <div class="char-nav-bar">
+      <button type="button" class="btn btn-ghost" onclick="closeStory()">
+        ← ${state.storyFrom === 'selected' ? 'Voltar ao Meu Personagem' : 'Voltar aos Personagens'}
+      </button>
+    </div>
+
+    <article class="story-page">
+      <div class="story-portrait">${renderCharacterPortrait(char, cls)}</div>
+
+      <div class="story-body">
+        <header class="story-head">
+          <h2>${char.name}</h2>
+          <p>${char.epithet} · ${cls.name}</p>
+          ${renderCharMetaPills(char)}
+        </header>
+
+        <div class="story-text">
+          ${char.story.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+        </div>
+
+        <blockquote class="char-quote">“${char.quote}”</blockquote>
+
+        <div class="story-actions">
+          ${isSelected ? `
+            <button type="button" class="btn btn-crimson" onclick="switchTab('selected')">Abrir em Meu Personagem →</button>
+          ` : `
+            <button type="button" class="btn btn-crimson" ${claimedByOther ? 'disabled' : ''} onclick="openGearDialog('${cls.id}', '${char.id}')">
+              ${claimedByOther ? `Escolhido por ${escapeHtml(claimedByOther.playerName || 'outra pessoa')}` : 'Escolher Personagem'}
+            </button>
+          `}
+        </div>
+      </div>
+    </article>
+
+    ${others.length ? `
+      <nav class="story-others" aria-label="Outras histórias desta classe">
+        <h3>Outras histórias de ${cls.name}</h3>
+        <div>
+          ${others.map((ch) => `
+            <button type="button" class="story-other" onclick="readStoryOf('${ch.id}')">
+              <strong>${ch.name}</strong>
+              <span>${ch.epithet} · ${ch.race}</span>
+            </button>
+          `).join('')}
+        </div>
+      </nav>
+    ` : ''}
+  `;
 }
 
 /* Equipamento inicial: pacote pronto ("kit") ou dinheiro ("gold"), separadamente
@@ -3171,6 +3409,11 @@ function renderSelectedView() {
                 Trocar Equipamento
               </button>
             ` : ''}
+            ${char.story ? `
+              <button type="button" class="btn" onclick="openStory('${char.id}', 'selected')">
+                História
+              </button>
+            ` : ''}
             <button type="button" class="btn" onclick="copyCharacterSummary()">
               Copiar Resumo
             </button>
@@ -3457,7 +3700,7 @@ function refreshPartyViews(force = false) {
   lastPartyKey = key;
 
   const view = document.getElementById(`view-${state.activeTab}`);
-  const render = { classes: renderClassesGrid, characters: renderCharactersView, party: renderPartyView }[state.activeTab];
+  const render = { classes: renderClassesGrid, characters: renderCharactersView, story: renderStoryView, party: renderPartyView }[state.activeTab];
   if (!render) return;
 
   const openCards = [...view.querySelectorAll('.sheet-toggle[open]')].map((d) => d.closest('.char-card').id);

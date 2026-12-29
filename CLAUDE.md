@@ -36,6 +36,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 | `assets/pdf-lib.esm.min.js` | Biblioteca `pdf-lib` 1.17.1 (licença MIT em `pdf-lib.LICENSE.md`). |
 | `.nojekyll` | Arquivo vazio para o GitHub Pages servir arquivos estáticos diretamente, sem processamento Jekyll. |
 | `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md` | Livro de regras usado como fonte das fichas. |
+| `RETRATOS.md` | Descrição visual de cada personagem, pronta para colar numa IA de imagens, com o estilo escolhido pelo usuário. |
 | `README.md` | Descrição curta do projeto (ainda mínima). |
 | `CLAUDE.md` | Este arquivo de contexto e instruções para agentes de IA. |
 
@@ -69,6 +70,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - `renderCharMetaPills(char)` — exibe etiquetas (`pronouns`, `race`, `subclass`, `background`), destacando `elu/delu` quando `isNeutral: true`.
 - `renderCharVitals(char)` — medidores separados e animados: Nível (d20), Pontos de Vida (coração) e Classe de Armadura (escudo).
 - `initScene()` / `updateSceneDim()` — paralaxe do cenário, escurecimento ao rolar ou trocar de aba e efeito de clique nos botões.
+- `openStory(id, from)` / `renderStoryView()` — página da história (`#view-story`), aberta pelo botão *"História"* dos cartões e de *Meu Personagem*. Usa `char.story` (dois parágrafos: infância; juventude e motivo de ir a Baróvia).
 - `renderCharPersonality(char)` — exibe a breve descrição de personalidade no cartão e em *Meu Personagem*.
 - `renderCharSheetDetails(char)` — exibe a *"Ficha Completa"* a partir de `char.details` (combate, salvaguardas, ataques, perícias, características, magias, talentos, traços, ferramentas, idiomas e equipamento), em *Meu Personagem* e no botão *"Ver ficha completa"* de cada cartão.
 - `openGearDialog()` / `applyGear(char, gear)` — escolha entre material básico e dinheiro, separada para classe e antecedente. `char.gear` guarda pacotes, PO e a CA sem a armadura do pacote; `applyGear` devolve o personagem com CA, ataques e equipamento ajustados.
@@ -97,54 +99,55 @@ Total: **12 classes × 3 personagens = 36 personagens, todos de nível 3**. Cada
 Regras usadas (fonte: `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md`):
 - Conjunto Padrão (15, 14, 13, 12, 10, 8) + ajuste do antecedente; PV pelos valores fixos por nível; Bônus de Proficiência +2.
 - Equipamento inicial normal de classe e antecedente (opção A; Barendd usa a opção B do Clérigo para comprar a cota de malha). O item mágico Comum sugerido para níveis 2–4 fica a critério do Mestre.
+- Raças de `barbaro-1`, `bardo-1`, `bardo-2`, `feiticeiro-2`, `guerreiro-1`, `guerreiro-3`, `ladino-3` e `monge-2` vêm do *Tomo do Mordenkainen sobre Inimigos* (PDF do usuário, não publicado). Conforme a regra "Espécies de Livros Antigos", os aumentos de atributo da raça são ignorados.
 - A classe `patrulheiro` do site é o "Guardião" do livro.
 - Os números de `details` são texto já calculado: ao mudar atributo, talento ou equipamento, recalcule PV, CA, perícias, ataques e CD (e o bloco `gear`).
 
 | ID | Nome | Pronomes | Espécie | Antecedente | Subclasse | PV | CA |
 |---|---|---|---|---|---|---|---|
-| `barbaro-1` | Dvorak | `ele/dele` | Humano | Fazendeiro | Trilha do Berserker | 38 | 13 |
-| `barbaro-2` | Olga | `ela/dela` | Golias (Gigante do Gelo) | Guarda | Trilha do Coração Selvagem | 32 | 13 |
-| `barbaro-3` | Sasha | `elu/delu` | Orc | Soldado | Trilha do Fanático | 32 | 13 |
-| `bardo-1` | Milena | `ela/dela` | Humana | Artista | Colégio do Glamour | 21 | 13 |
-| `bardo-2` | Teodor | `ele/dele` | Alto Elfo | Acólito | Colégio do Conhecimento | 21 | 13 |
-| `bardo-3` | Jari | `elu/delu` | Pequenine | Charlatão | Colégio da Dança | 21 | 16 |
-| `bruxo-1` | Morian | `ele/dele` | Tiferino (Legado Ctônico) | Eremita | Patrono O Grande Antigo | 24 | 13 |
-| `bruxo-2` | Catarina | `ela/dela` | Humana | Nobre | Patrono Ínfero | 21 | 13 |
-| `bruxo-3` | Vesper | `elu/delu` | Elfe (Drow) | Andarilho | Patrono Arquifada | 21 | 13 |
+| `barbaro-1` | Dvorak Elo-Partido | `ele/dele` | Anão Cinzento (Duergar) | Fazendeiro | Trilha do Berserker | 41 | 13 |
+| `barbaro-2` | Olga Neveterna | `ela/dela` | Golias (Gigante do Gelo) | Guarda | Trilha do Coração Selvagem | 32 | 13 |
+| `barbaro-3` | Sasha Nonaguarda | `elu/delu` | Orc | Soldado | Trilha do Fanático | 32 | 13 |
+| `bardo-1` | Milena Florabril | `ela/dela` | Eladrin (Primavera) | Artista | Colégio do Glamour | 21 | 13 |
+| `bardo-2` | Teodor Cordanegra | `ele/dele` | Tiferino (Linhagem de Mefistófeles) | Acólito | Colégio do Conhecimento | 21 | 13 |
+| `bardo-3` | Jari Bomcaneco | `elu/delu` | Pequenine | Charlatão | Colégio da Dança | 21 | 16 |
+| `bruxo-1` | Morian Novenoites | `ele/dele` | Tiferino (Legado Ctônico) | Eremita | Patrono O Grande Antigo | 24 | 13 |
+| `bruxo-2` | Catarina Cinzamar | `ela/dela` | Humana | Nobre | Patrono Ínfero | 21 | 13 |
+| `bruxo-3` | Vesper Semninho | `elu/delu` | Elfe (Drow) | Andarilho | Patrono Arquifada | 21 | 13 |
 | `clerigo-1` | Euphemia Greenbottle | `ela/dela` | Pequenina | Fazendeira | Domínio da Vida | 30 | 16 |
 | `clerigo-2` | Barendd Holderhek | `ele/dele` | Anão | Guarda | Domínio da Guerra | 24 | 18 |
 | `clerigo-3` | Enialis Meliamne | `elu/delu` | Alte Elfe | Acólite | Domínio da Luz | 21 | 17 |
-| `druida-1` | Bóris | `ele/dele` | Gnomo do Bosque | Eremita | Círculo da Terra | 24 | 14 |
-| `druida-2` | Nadja | `ela/dela` | Humana | Fazendeira | Círculo da Lua | 30 | 14 |
-| `druida-3` | Cedro | `elu/delu` | Aasimar | Sábie | Círculo das Estrelas | 24 | 15 |
-| `feiticeiro-1` | Ignácio | `ele/dele` | Draconato (Vermelho) | Nobre | Feitiçaria Dracônica | 20 | 15 |
-| `feiticeiro-2` | Sofia | `ela/dela` | Humana | Mercadora | Feitiçaria Aberrante | 20 | 12 |
-| `feiticeiro-3` | Ariel | `elu/delu` | Golias (Gigante da Tempestade) | Artista | Feitiçaria Selvagem | 17 | 12 |
-| `guerreiro-1` | Seraphina Falone | `ela/dela` | Humana | Nobre | Cavaleiro Místico | 25 | 17 |
+| `druida-1` | Bóris Micélio | `ele/dele` | Gnomo do Bosque | Eremita | Círculo da Terra | 24 | 14 |
+| `druida-2` | Nadja Presa-Mansa | `ela/dela` | Orc | Fazendeira | Círculo da Lua | 30 | 14 |
+| `druida-3` | Cedro Sete-Estrelo | `elu/delu` | Aasimar | Sábie | Círculo das Estrelas | 24 | 15 |
+| `feiticeiro-1` | Ignácio Rubravalle | `ele/dele` | Draconato (Vermelho) | Nobre | Feitiçaria Dracônica | 20 | 15 |
+| `feiticeiro-2` | Sofia Veio-de-Prata | `ela/dela` | Gnoma das Profundezas | Mercadora | Feitiçaria Aberrante | 20 | 12 |
+| `feiticeiro-3` | Ariel Calatrovão | `elu/delu` | Golias (Gigante da Tempestade) | Artista | Feitiçaria Selvagem | 17 | 12 |
+| `guerreiro-1` | Seraphina Falone | `ela/dela` | Githyanki | Nobre | Cavaleiro Místico | 25 | 17 |
 | `guerreiro-2` | Evendur Evenwood | `ele/dele` | Orc | Soldado | Campeão | 28 | 15 |
-| `guerreiro-3` | Geth Galanodel | `elu/delu` | Elfe Silvestre | Criminose | Mestre da Batalha | 28 | 15 |
+| `guerreiro-3` | Geth Galanodel | `elu/delu` | Githzerai | Criminose | Mestre da Batalha | 28 | 15 |
 | `ladino-1` | Meriele Amastacia | `ela/dela` | Alta Elfa | Escriba | Trapaceiro Arcano | 21 | 14 |
 | `ladino-2` | Thoradin Ungart | `ele/dele` | Anão | Artesão | Ladrão | 27 | 14 |
-| `ladino-3` | Rowan Evenwood | `elu/delu` | Humane | Marinheire | Adaga Espiritual | 21 | 14 |
+| `ladino-3` | Rowan Evenwood | `elu/delu` | Elfe do Mar | Marinheire | Adaga Espiritual | 21 | 14 |
 | `mago-1` | Jhessail Greycastle | `ela/dela` | Humana | Sábia | Evocador | 20 | 12 |
 | `mago-2` | Ander Liadon | `ele/dele` | Elfo Silvestre | Escriba | Adivinhador | 17 | 12 |
 | `mago-3` | Dagnal Brushgather | `elu/delu` | Anãe | Artesãe | Abjurador | 23 | 12 |
-| `monge-1` | Tadeu | `ele/dele` | Draconato (Prata) | Marinheiro | Combatente da Mão Espalmada | 21 | 15 |
-| `monge-2` | Zofia | `ela/dela` | Humana | Guia | Combatente da Misericórdia | 21 | 15 |
-| `monge-3` | Noa | `elu/delu` | Gnome das Rochas | Andarilho | Combatente das Sombras | 21 | 15 |
-| `paladino-1` | Dama Isolda | `ela/dela` | Aasimar | Nobre | Juramento da Devoção | 25 | 18 |
-| `paladino-2` | Godfrey | `ele/dele` | Humano | Soldado | Juramento da Vingança | 34 | 18 |
-| `paladino-3` | Auren | `elu/delu` | Tiferine (Legado Infernal) | Artista | Juramento dos Anciões | 25 | 18 |
-| `patrulheiro-1` | Lúcia | `ela/dela` | Pequenina | Guia | Senhor das Feras | 25 | 15 |
-| `patrulheiro-2` | Gregor | `ele/dele` | Anão | Criminoso | Vigilante das Sombras | 31 | 15 |
-| `patrulheiro-3` | Yael | `elu/delu` | Draconate (Verde) | Andarilho | Andarilho Feérico | 25 | 15 |
+| `monge-1` | Tadeu Maré-Mansa | `ele/dele` | Draconato (Prata) | Marinheiro | Combatente da Mão Espalmada | 21 | 15 |
+| `monge-2` | Zofia Penanoite | `ela/dela` | Shadar-kai | Guia | Combatente da Misericórdia | 21 | 15 |
+| `monge-3` | Noa Lascapedra | `elu/delu` | Gnome das Rochas | Andarilho | Combatente das Sombras | 21 | 15 |
+| `paladino-1` | Dama Isolda Claraval | `ela/dela` | Aasimar | Nobre | Juramento da Devoção | 25 | 18 |
+| `paladino-2` | Godfrey Macieira | `ele/dele` | Humano | Soldado | Juramento da Vingança | 34 | 18 |
+| `paladino-3` | Auren Espinheiro | `elu/delu` | Tiferine (Legado Infernal) | Artista | Juramento dos Anciões | 25 | 18 |
+| `patrulheiro-1` | Lúcia Pegadaleve | `ela/dela` | Pequenina | Guia | Senhor das Feras | 25 | 15 |
+| `patrulheiro-2` | Gregor Fundofalso | `ele/dele` | Anão | Criminoso | Vigilante das Sombras | 31 | 15 |
+| `patrulheiro-3` | Yael Tardeflor | `elu/delu` | Draconate (Verde) | Andarilho | Andarilho Feérico | 25 | 15 |
 
 ---
 
 ## 7. Pendências e Pontos de Atenção
 
 - **Selo de teste ativo:** `.test-badge` (`✦ Teste de Modificação Ativo`) ainda está visível no card inicial (`#view-guide`) e pode ser removido quando o usuário pedir.
-- **Imagens dos personagens:** todas as 36 entradas de `CHARACTER_IMAGES` estão vazias (`""`), usando a cena provisória em janela ogival com o emblema da classe.
+- **Imagens dos personagens:** todas as 36 entradas de `CHARACTER_IMAGES` estão vazias (`""`), usando a cena provisória. O usuário vai gerar os retratos com `RETRATOS.md` e enviar; ao receber, recortar em 3:4, comprimir e salvar em `assets/`.
 - **Firebase:** ligado ao projeto `maldicaodestrahd` (plano grátis Spark), com login anônimo, Firestore e regras publicadas e testadas. Se `firestore.rules` mudar, o usuário precisa colar de novo no Console. Para testes, use outro código de mesa (ex.: `teste-tecnico`) e apague o que criar.
 - **Ficha em PDF:** ao trocar magias, ataques ou textos das fichas, confira se `ficha.js` ainda reconhece tudo (magia nova precisa entrar em `SPELLS`; `fillSheet` devolve em `overflow` os campos onde o texto não coube). Aparência e alinhamento ficam em branco para o jogador.
 - **README.md:** ainda contém apenas uma frase curta; pode ser atualizado futuramente com o link do GitHub Pages e instruções básicas.
