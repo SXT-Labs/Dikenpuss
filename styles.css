@@ -106,84 +106,60 @@ body {
 }
 
 /* =========================================================================
- * 3. CORTINA DUPLA DE BRUMA (TRANSIÇÃO CINEMATOGRÁFICA)
+ * 3. TRANSIÇÃO ENTRE PÁGINAS: VÉU DE BRUMA E REVOADA DE MORCEGOS
  * ========================================================================= */
-.mist-transition {
+.mist-transition,
+.bat-flock {
   position: fixed;
   inset: 0;
-  z-index: 95;
+  z-index: 45; /* abaixo do menu, que fica sempre legível */
   pointer-events: none;
   overflow: hidden;
-  visibility: hidden;
 }
-
-.mist-transition.active {
-  visibility: visible;
-}
+.mist-transition { visibility: hidden; }
+.mist-transition.active { visibility: visible; }
 
 .mist-curtain {
   position: absolute;
-  top: -8%;
-  bottom: -8%;
-  width: 135%;
-  will-change: transform, opacity;
+  inset: -8% -20%;
   opacity: 0;
-}
-
-.mist-curtain.wave-a {
+  will-change: transform, opacity;
   background:
-    linear-gradient(90deg,
-      transparent 0%,
-      rgba(12, 18, 25, 0.72) 18%,
-      rgba(30, 42, 54, 0.94) 50%,
-      rgba(163, 24, 42, 0.24) 84%,
-      rgba(183, 201, 217, 0.14) 90%,
-      transparent 100%);
+    radial-gradient(ellipse 46% 55% at 34% 42%, rgba(150, 172, 191, 0.13), transparent 74%),
+    radial-gradient(ellipse 50% 60% at 68% 60%, rgba(120, 143, 163, 0.11), transparent 76%),
+    linear-gradient(90deg, transparent 0%, rgba(9, 13, 19, 0.5) 30%, rgba(9, 13, 19, 0.5) 70%, transparent 100%);
+}
+.mist-transition.dir-forward .mist-curtain { animation: mistDrift 0.64s ease-in-out both; }
+.mist-transition.dir-back .mist-curtain { animation: mistDrift 0.64s ease-in-out reverse both; }
+
+@keyframes mistDrift {
+  0% { transform: translateX(14%); opacity: 0; }
+  45%, 55% { opacity: 1; }
+  100% { transform: translateX(-14%); opacity: 0; }
 }
 
-.mist-curtain.wave-b {
-  background:
-    radial-gradient(ellipse 40% 60% at 35% 40%, rgba(176, 195, 211, 0.22), transparent 72%),
-    radial-gradient(ellipse 45% 65% at 70% 62%, rgba(9, 13, 19, 0.9), transparent 75%),
-    linear-gradient(90deg, transparent 0%, rgba(8, 12, 17, 0.85) 35%, rgba(8, 12, 17, 0.88) 65%, transparent 100%);
-  filter: blur(10px);
+/* Posição, tamanho e tempo de cada morcego são sorteados em releaseBats() */
+.flock-bat {
+  position: absolute;
+  left: 0;
+  top: var(--y);
+  width: var(--size);
+  color: #54687a;
+  animation: flockFly var(--time) cubic-bezier(0.4, 0.1, 0.6, 0.9) var(--wait) both;
+}
+.flock-bat.to-right { animation-direction: reverse; }
+.flock-bat svg {
+  display: block;
+  width: 100%;
+  animation: batFlap 0.13s ease-in-out infinite alternate;
 }
 
-/* Direção AVANÇAR: direita -> esquerda */
-.mist-transition.dir-forward .wave-a {
-  animation: curtainFwdA 0.58s cubic-bezier(0.38, 0, 0.22, 1) forwards;
-}
-.mist-transition.dir-forward .wave-b {
-  animation: curtainFwdB 0.62s cubic-bezier(0.32, 0, 0.2, 1) forwards;
-}
-
-/* Direção VOLTAR: esquerda -> direita */
-.mist-transition.dir-back .wave-a {
-  animation: curtainBackA 0.58s cubic-bezier(0.38, 0, 0.22, 1) forwards;
-}
-.mist-transition.dir-back .wave-b {
-  animation: curtainBackB 0.62s cubic-bezier(0.32, 0, 0.2, 1) forwards;
-}
-
-@keyframes curtainFwdA {
-  0%   { transform: translateX(100%); opacity: 0.2; }
-  45%  { transform: translateX(-16%); opacity: 1; }
-  100% { transform: translateX(-125%); opacity: 0; }
-}
-@keyframes curtainFwdB {
-  0%   { transform: translateX(115%); opacity: 0; }
-  48%  { transform: translateX(-14%); opacity: 0.92; }
-  100% { transform: translateX(-130%); opacity: 0; }
-}
-@keyframes curtainBackA {
-  0%   { transform: translateX(-125%); opacity: 0.2; }
-  45%  { transform: translateX(-16%); opacity: 1; }
-  100% { transform: translateX(100%); opacity: 0; }
-}
-@keyframes curtainBackB {
-  0%   { transform: translateX(-130%); opacity: 0; }
-  48%  { transform: translateX(-14%); opacity: 0.92; }
-  100% { transform: translateX(115%); opacity: 0; }
+@keyframes flockFly {
+  0% { transform: translate(104vw, var(--drift)) rotate(-8deg); opacity: 0; }
+  18% { opacity: 0.75; }
+  50% { transform: translate(48vw, 0) rotate(5deg); }
+  82% { opacity: 0.75; }
+  100% { transform: translate(-12vw, var(--drift)) rotate(-6deg); opacity: 0; }
 }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -432,17 +408,17 @@ main.container {
 }
 
 @keyframes pageExitFwd {
-  to { opacity: 0; transform: translateX(-44px) scale(0.97); filter: blur(2px); }
+  to { opacity: 0; transform: translateX(-20px) scale(0.99); filter: blur(2px); }
 }
 @keyframes pageExitBack {
-  to { opacity: 0; transform: translateX(44px) scale(0.97); filter: blur(2px); }
+  to { opacity: 0; transform: translateX(20px) scale(0.99); filter: blur(2px); }
 }
 @keyframes pageEnterFwd {
-  from { opacity: 0; transform: translateX(52px) scale(0.975); filter: blur(2px); }
+  from { opacity: 0; transform: translateX(24px) scale(0.99); filter: blur(2px); }
   to   { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
 }
 @keyframes pageEnterBack {
-  from { opacity: 0; transform: translateX(-52px) scale(0.975); filter: blur(2px); }
+  from { opacity: 0; transform: translateX(-24px) scale(0.99); filter: blur(2px); }
   to   { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
 }
 

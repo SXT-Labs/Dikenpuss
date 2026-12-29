@@ -75,6 +75,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - `downloadOfficialSheet()` — botão *"Baixar Ficha Oficial (PDF)"* em *Meu Personagem*.
 - `copyCharacterSummary()` / `copyPartySummary()` — copiam resumos formatados para a área de transferência.
 - `GothicAudio` — síntese procedural de ambiente e efeitos sonoros via Web Audio API.
+- `switchTab()` / `releaseBats()` — troca de página com véu de bruma sutil e revoada de morcegos no sentido da navegação.
 - `initAshParticles()` — partículas de cinza/brasa em `<canvas>`.
 
 ### Dependências externas (CDN)

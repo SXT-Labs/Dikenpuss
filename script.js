@@ -2339,6 +2339,27 @@ function updateTabIndicator(tabName) {
 /* =====================================================================
  * 8. GERENCIADOR DE TRANSIÇÕES DIRECIONAIS (COREOGRAFIA)
  * ===================================================================== */
+// Pequena revoada que cruza a tela no sentido da navegação
+function releaseBats(isForward) {
+  const flock = document.getElementById('bat-flock');
+  const shape = document.querySelector('.bat svg');
+  if (!flock || !shape) return;
+  const count = window.innerWidth < 700 ? 4 : 6;
+  const rand = (min, max) => min + Math.random() * (max - min);
+  for (let i = 0; i < count; i++) {
+    const bat = document.createElement('span');
+    bat.className = `flock-bat${isForward ? '' : ' to-right'}`;
+    bat.style.setProperty('--y', `${14 + ((i + Math.random()) / count) * 58}vh`);
+    bat.style.setProperty('--size', `${rand(20, 46)}px`);
+    bat.style.setProperty('--time', `${rand(0.9, 1.35)}s`);
+    bat.style.setProperty('--wait', `${rand(0, 0.22)}s`);
+    bat.style.setProperty('--drift', `${rand(-9, 9)}vh`);
+    bat.appendChild(shape.cloneNode(true));
+    bat.addEventListener('animationend', () => bat.remove());
+    flock.appendChild(bat);
+  }
+}
+
 function switchTab(targetTab, options = {}) {
   if (state.isTransitioning) return;
   if (state.activeTab === targetTab && !options.force) return;
@@ -2386,7 +2407,8 @@ function switchTab(targetTab, options = {}) {
   GothicAudio.playPageSwoosh(isForward);
   ashSystem.triggerPulse(direction);
 
-  // Dispara cortina dupla de bruma
+  // Véu de bruma e morcegos
+  releaseBats(isForward);
   const mist = document.getElementById('mist-transition');
   mist.className = 'mist-transition';
   void mist.offsetWidth;
@@ -2397,7 +2419,7 @@ function switchTab(targetTab, options = {}) {
   outEl.classList.remove('enter-forward', 'enter-back', 'active');
   outEl.classList.add(isForward ? 'exit-forward' : 'exit-back');
 
-  // No pico opaco da cortina (~260ms), troca o conteúdo e faz scroll instantâneo
+  // Quando a página atual já sumiu, troca o conteúdo e faz scroll instantâneo
   setTimeout(() => {
     outEl.className = 'view-section';
     state.activeTab = targetTab;
@@ -2411,7 +2433,7 @@ function switchTab(targetTab, options = {}) {
     inEl.classList.add(isForward ? 'enter-forward' : 'enter-back');
   }, 250);
 
-  // Libera trava ao fim da cortina
+  // Libera trava ao fim da bruma (os morcegos terminam o voo sozinhos)
   setTimeout(() => {
     mist.className = 'mist-transition';
     const inEl = views[targetTab];
