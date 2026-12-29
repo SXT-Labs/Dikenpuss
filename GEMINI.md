@@ -8,7 +8,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 - **Projeto:** `Site-Campe-es-RPG` — seletor de personagens de **D&D 5e** com estética gótica inspirada em *A Maldição de Strahd* (Baróvia), intitulado **Crônicas das Brumas**.
 - **Idioma:** Português do Brasil (interface, conteúdo, commits e respostas ao usuário).
-- **Stack:** HTML5, CSS3, SVG, Web Audio API e JavaScript vanilla em **arquivo único** ([`index.html`](index.html)), sem bundler, framework, `package.json` ou etapa de build.
+- **Stack:** HTML5, CSS3, SVG, Web Audio API e JavaScript vanilla em **arquivos separados** ([`index.html`](index.html), [`styles.css`](styles.css), [`script.js`](script.js) e [`firebase.js`](firebase.js)), sem bundler, framework, `package.json` ou etapa de build.
 - **Site publicado:** https://luvtfpn.github.io/Site-Campe-es-RPG/
 
 ---
@@ -25,7 +25,10 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 | Arquivo | Função |
 |---|---|
-| `index.html` | Aplicação completa (~4.393 linhas, ~160 KB): estilos, marcação, 5 abas, áudio procedural, partículas em `<canvas>`, dados das 12 classes / 36 personagens e integração opcional com Firebase. |
+| `index.html` | Estrutura HTML da página (~398 linhas, ~19 KB): cabeçalho, 5 abas, modal de configuração e importação de `styles.css`, `script.js` e `firebase.js`. |
+| `styles.css` | Estilos CSS completos (~1.998 linhas, ~42 KB): variáveis `:root`, estética *Tomo Sombrio de Baróvia*, animações, selo de teste e responsividade. |
+| `script.js` | JavaScript principal (~1.885 linhas, ~81 KB): `STANDALONE_FIREBASE_CONFIG`, `CHARACTER_IMAGES`, `CLASSES_DATA`, renderização das abas, `localStorage`, áudio procedural (`GothicAudio`) e partículas em `<canvas>`. |
+| `firebase.js` | Módulo ES opcional (~116 linhas, ~4 KB): integração com Firebase Auth e Cloud Firestore (carregado via `type="module"`). |
 | `.nojekyll` | Arquivo vazio para o GitHub Pages servir arquivos estáticos diretamente, sem processamento Jekyll. |
 | `README.md` | Descrição curta do projeto (ainda mínima). |
 | `GEMINI.md` | Este arquivo de contexto e instruções para agentes de IA. |
@@ -43,7 +46,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 ---
 
-## 5. Arquitetura de `index.html`
+## 5. Arquitetura da Aplicação
 
 ### Abas principais (`switchTab`)
 1. **Guia Rápido** (`#view-guide`) — explicação dos 6 atributos, tabela/fórmula `(Valor − 10) ÷ 2`, mini glossário (`PV`, `CA`, Proficiência, Iniciativa) e simulador de `d20` (`rollFateDie`).
@@ -114,8 +117,8 @@ Total: **12 classes × 3 personagens = 36 personagens**.
 
 - Mantenha a estética **Tomo Sombrio de Baróvia** usando as variáveis CSS em `:root` (`--bg-void`, `--ink-primary`, `--crimson`, `--brass`, `--font-display`, `--font-body`, `--font-ui`).
 - Preserve a funcionalidade opcional (campos novos em personagens devem ser tratados com fallback para não quebrar as 8 classes originais).
-- Antes de publicar alterações em `index.html`:
-  1. Validar a sintaxe do `<script>` principal com `node --check`.
-  2. Conferir a integridade de `CLASSES_DATA` (IDs únicos, contagens esperadas).
+- Antes de publicar alterações no site:
+  1. Validar a sintaxe de `script.js` e `firebase.js` com `node --check`.
+  2. Conferir a integridade de `CLASSES_DATA` em `script.js` (IDs únicos, contagens esperadas).
   3. Fazer commit descritivo em português e `git push origin main`.
   4. Acompanhar o workflow `pages-build-deployment` até concluir e confirmar `HTTP 200` em https://luvtfpn.github.io/Site-Campe-es-RPG/.
