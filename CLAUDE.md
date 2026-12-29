@@ -26,10 +26,11 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 | Arquivo | Função |
 |---|---|
 | `index.html` | Estrutura HTML da página (~398 linhas, ~19 KB): cabeçalho, 5 abas, modal de configuração e importação de `styles.css`, `script.js` e `firebase.js`. |
-| `styles.css` | Estilos CSS completos (~1.998 linhas, ~42 KB): variáveis `:root`, estética *Tomo Sombrio de Baróvia*, animações, selo de teste e responsividade. |
-| `script.js` | JavaScript principal (~1.885 linhas, ~81 KB): `STANDALONE_FIREBASE_CONFIG`, `CHARACTER_IMAGES`, `CLASSES_DATA`, renderização das abas, `localStorage`, áudio procedural (`GothicAudio`) e partículas em `<canvas>`. |
+| `styles.css` | Estilos CSS completos (~2041 linhas, ~42 KB): variáveis `:root`, estética *Tomo Sombrio de Baróvia*, animações, selo de teste e responsividade. |
+| `script.js` | JavaScript principal (~2992 linhas, ~154 KB): `STANDALONE_FIREBASE_CONFIG`, `CHARACTER_IMAGES`, `CLASSES_DATA`, renderização das abas, `localStorage`, áudio procedural (`GothicAudio`) e partículas em `<canvas>`. |
 | `firebase.js` | Módulo ES opcional (~116 linhas, ~4 KB): integração com Firebase Auth e Cloud Firestore (carregado via `type="module"`). |
 | `.nojekyll` | Arquivo vazio para o GitHub Pages servir arquivos estáticos diretamente, sem processamento Jekyll. |
+| `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md` | Livro de regras usado como fonte das fichas. |
 | `README.md` | Descrição curta do projeto (ainda mínima). |
 | `CLAUDE.md` | Este arquivo de contexto e instruções para agentes de IA. |
 
@@ -59,8 +60,9 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - `STANDALONE_FIREBASE_CONFIG` — configuração opcional do Firebase para deploy independente.
 - `CHARACTER_IMAGES` — mapa de 36 chaves (`barbaro-1` .. `patrulheiro-3`) para URLs ou caminhos relativos de retratos.
 - `CLASSES_DATA` — fonte única de verdade com as 12 classes e seus 3 personagens cada.
-- `renderCharMetaPills(char)` — exibe etiquetas opcionais (`pronouns`, `race`, `hp`, `sheetRef`), destacando `elu/delu` quando `isNeutral: true`.
-- `renderCharSheetDetails(char)` — exibe o painel *"Detalhes da Ficha (Nível 1)"* (`skills`, `tools`, `languages`, `spells`, `equipment`, `personality`) na aba *Meu Personagem* quando `char.details` existe.
+- `renderCharMetaPills(char)` — exibe etiquetas (`pronouns`, `level`, `race`, `hp`, `ac`, `subclass`, `background`), destacando `elu/delu` quando `isNeutral: true`.
+- `renderCharPersonality(char)` — exibe a breve descrição de personalidade no cartão e em *Meu Personagem*.
+- `renderCharSheetDetails(char)` — exibe a *"Ficha Completa"* a partir de `char.details` (combate, salvaguardas, ataques, perícias, características, magias, talentos, traços, ferramentas, idiomas e equipamento), em *Meu Personagem* e no botão *"Ver ficha completa"* de cada cartão.
 - `copyCharacterSummary()` / `copyPartySummary()` — copiam resumos formatados para a área de transferência.
 - `GothicAudio` — síntese procedural de ambiente e efeitos sonoros via Web Audio API.
 - `initAshParticles()` — partículas de cinza/brasa em `<canvas>`.
@@ -78,28 +80,52 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 ## 6. Estado Atual das Fichas (`CLASSES_DATA`)
 
-Total: **12 classes × 3 personagens = 36 personagens**.
+Total: **12 classes × 3 personagens = 36 personagens, todos de nível 3**. Cada classe tem 1 mulher (`ela/dela`), 1 homem (`ele/dele`) e 1 personagem agênero (`elu/delu`).
 
-### 4 classes atualizadas com o PDF *Mil Fichas Prontas — Taverna Caneca Furada*
-*(O PDF contém apenas as 4 classes das Regras Básicas do D&D 5e. Foram escolhidas fichas equilibradas do meio do documento, `#452` a `#515`: 1 mulher `ela/dela`, 1 homem `ele/dele` e 1 adaptade para gênero neutro `elu/delu` por classe.)*
+Regras usadas (fonte: `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md`):
+- Conjunto Padrão (15, 14, 13, 12, 10, 8) + ajuste do antecedente; PV pelos valores fixos por nível; Bônus de Proficiência +2.
+- Equipamento inicial normal de classe e antecedente (opção A; Barendd usa a opção B do Clérigo para comprar a cota de malha). O item mágico Comum sugerido para níveis 2–4 fica a critério do Mestre.
+- A classe `patrulheiro` do site é o "Guardião" do livro.
+- Os números de `details` são texto já calculado: ao mudar atributo, talento ou equipamento, recalcule PV, CA, perícias, ataques e CD.
 
-| Classe | ID | Ficha PDF | Nome | Pronomes | Raça | PV |
-|---|---|---|---|---|---|---|
-| Clérigo | `clerigo-1` | `#489` | Euphemia Greenbottle | `ela/dela` | Halfling (Robusto) | 10 |
-| Clérigo | `clerigo-2` | `#515` | Barendd Holderhek | `ele/dele` | Anão (Montanha) | 10 |
-| Clérigo | `clerigo-3` | `#463` | Enialis Meliamne | `elu/delu` | Elfe (Floresta) | 10 |
-| Guerreiro | `guerreiro-1` | `#469` | Seraphina Falone | `ela/dela` | Humana (Turami) | 12 |
-| Guerreiro | `guerreiro-2` | `#480` | Evendur Evenwood | `ele/dele` | Humano (Tethyrian) | 12 |
-| Guerreiro | `guerreiro-3` | `#465` | Geth Galanodel | `elu/delu` | Elfe (Floresta) | 12 |
-| Ladino | `ladino-1` | `#501` | Meriele Amastacia | `ela/dela` | Elfa (Alto) | 8 |
-| Ladino | `ladino-2` | `#492` | Thoradin Ungart | `ele/dele` | Anão (Colina) | 11 |
-| Ladino | `ladino-3` | `#452` | Rowan Evenwood | `elu/delu` | Humane (Tethyrian) | 7 |
-| Mago | `mago-1` | `#488` | Jhessail Greycastle | `ela/dela` | Humana (Tethyrian) | 7 |
-| Mago | `mago-2` | `#478` | Ander Liadon | `ele/dele` | Elfo (Floresta) | 8 |
-| Mago | `mago-3` | `#494` | Dagnal Brushgather | `elu/delu` | Anãe (Montanha) | 8 |
-
-### 8 classes ainda com personagens originais
-`Bárbaro`, `Bardo`, `Bruxo`, `Druida`, `Feiticeiro`, `Monge`, `Paladino` e `Patrulheiro` ainda não foram atualizadas com o PDF (pois não existem nele) e aguardam decisão do usuário: manter como estão + adaptar 1 para gênero neutro e adicionar detalhes de nível 1, remover/ocultar para deixar só as 4 classes do PDF, ou receber outro PDF com essas classes.
+| ID | Nome | Pronomes | Espécie | Antecedente | Subclasse | PV | CA |
+|---|---|---|---|---|---|---|---|
+| `barbaro-1` | Dvorak | `ele/dele` | Humano | Fazendeiro | Trilha do Berserker | 38 | 13 |
+| `barbaro-2` | Olga | `ela/dela` | Golias (Gigante do Gelo) | Guarda | Trilha do Coração Selvagem | 32 | 13 |
+| `barbaro-3` | Sasha | `elu/delu` | Orc | Soldado | Trilha do Fanático | 32 | 13 |
+| `bardo-1` | Milena | `ela/dela` | Humana | Artista | Colégio do Glamour | 21 | 13 |
+| `bardo-2` | Teodor | `ele/dele` | Alto Elfo | Acólito | Colégio do Conhecimento | 21 | 13 |
+| `bardo-3` | Jari | `elu/delu` | Pequenine | Charlatão | Colégio da Dança | 21 | 16 |
+| `bruxo-1` | Morian | `ele/dele` | Tiferino (Legado Ctônico) | Eremita | Patrono O Grande Antigo | 24 | 13 |
+| `bruxo-2` | Catarina | `ela/dela` | Humana | Nobre | Patrono Ínfero | 21 | 13 |
+| `bruxo-3` | Vesper | `elu/delu` | Elfe (Drow) | Andarilho | Patrono Arquifada | 21 | 13 |
+| `clerigo-1` | Euphemia Greenbottle | `ela/dela` | Pequenina | Fazendeira | Domínio da Vida | 30 | 16 |
+| `clerigo-2` | Barendd Holderhek | `ele/dele` | Anão | Guarda | Domínio da Guerra | 24 | 18 |
+| `clerigo-3` | Enialis Meliamne | `elu/delu` | Alte Elfe | Acólite | Domínio da Luz | 21 | 17 |
+| `druida-1` | Bóris | `ele/dele` | Gnomo do Bosque | Eremita | Círculo da Terra | 24 | 14 |
+| `druida-2` | Nadja | `ela/dela` | Humana | Fazendeira | Círculo da Lua | 30 | 14 |
+| `druida-3` | Cedro | `elu/delu` | Aasimar | Sábie | Círculo das Estrelas | 24 | 15 |
+| `feiticeiro-1` | Ignácio | `ele/dele` | Draconato (Vermelho) | Nobre | Feitiçaria Dracônica | 20 | 15 |
+| `feiticeiro-2` | Sofia | `ela/dela` | Humana | Mercadora | Feitiçaria Aberrante | 20 | 12 |
+| `feiticeiro-3` | Ariel | `elu/delu` | Golias (Gigante da Tempestade) | Artista | Feitiçaria Selvagem | 17 | 12 |
+| `guerreiro-1` | Seraphina Falone | `ela/dela` | Humana | Nobre | Cavaleiro Místico | 25 | 17 |
+| `guerreiro-2` | Evendur Evenwood | `ele/dele` | Orc | Soldado | Campeão | 28 | 15 |
+| `guerreiro-3` | Geth Galanodel | `elu/delu` | Elfe Silvestre | Criminose | Mestre da Batalha | 28 | 15 |
+| `ladino-1` | Meriele Amastacia | `ela/dela` | Alta Elfa | Escriba | Trapaceiro Arcano | 21 | 14 |
+| `ladino-2` | Thoradin Ungart | `ele/dele` | Anão | Artesão | Ladrão | 27 | 14 |
+| `ladino-3` | Rowan Evenwood | `elu/delu` | Humane | Marinheire | Adaga Espiritual | 21 | 14 |
+| `mago-1` | Jhessail Greycastle | `ela/dela` | Humana | Sábia | Evocador | 20 | 12 |
+| `mago-2` | Ander Liadon | `ele/dele` | Elfo Silvestre | Escriba | Adivinhador | 17 | 12 |
+| `mago-3` | Dagnal Brushgather | `elu/delu` | Anãe | Artesãe | Abjurador | 23 | 12 |
+| `monge-1` | Tadeu | `ele/dele` | Draconato (Prata) | Marinheiro | Combatente da Mão Espalmada | 21 | 15 |
+| `monge-2` | Zofia | `ela/dela` | Humana | Guia | Combatente da Misericórdia | 21 | 15 |
+| `monge-3` | Noa | `elu/delu` | Gnome das Rochas | Andarilho | Combatente das Sombras | 21 | 15 |
+| `paladino-1` | Dama Isolda | `ela/dela` | Aasimar | Nobre | Juramento da Devoção | 25 | 18 |
+| `paladino-2` | Godfrey | `ele/dele` | Humano | Soldado | Juramento da Vingança | 34 | 18 |
+| `paladino-3` | Auren | `elu/delu` | Tiferine (Legado Infernal) | Artista | Juramento dos Anciões | 25 | 18 |
+| `patrulheiro-1` | Lúcia | `ela/dela` | Pequenina | Guia | Senhor das Feras | 25 | 15 |
+| `patrulheiro-2` | Gregor | `ele/dele` | Anão | Criminoso | Vigilante das Sombras | 31 | 15 |
+| `patrulheiro-3` | Yael | `elu/delu` | Draconate (Verde) | Andarilho | Andarilho Feérico | 25 | 15 |
 
 ---
 
@@ -108,7 +134,6 @@ Total: **12 classes × 3 personagens = 36 personagens**.
 - **Selo de teste ativo:** `.test-badge` (`✦ Teste de Modificação Ativo`) ainda está visível no card inicial (`#view-guide`) e pode ser removido quando o usuário pedir.
 - **Imagens dos personagens:** todas as 36 entradas de `CHARACTER_IMAGES` estão vazias (`""`), usando placeholders SVG.
 - **Firebase:** `STANDALONE_FIREBASE_CONFIG` está vazio; o site funciona hoje apenas em **Modo Local**.
-- **Outras 8 classes:** decisão pendente descrita na seção 6.
 - **README.md:** ainda contém apenas uma frase curta; pode ser atualizado futuramente com o link do GitHub Pages e instruções básicas.
 
 ---
@@ -116,7 +141,7 @@ Total: **12 classes × 3 personagens = 36 personagens**.
 ## 8. Convenções e Checklist de Publicação
 
 - Mantenha a estética **Tomo Sombrio de Baróvia** usando as variáveis CSS em `:root` (`--bg-void`, `--ink-primary`, `--crimson`, `--brass`, `--font-display`, `--font-body`, `--font-ui`).
-- Preserve a funcionalidade opcional (campos novos em personagens devem ser tratados com fallback para não quebrar as 8 classes originais).
+- Preserve a funcionalidade opcional (campos novos em personagens devem ser tratados com fallback).
 - Antes de publicar alterações no site:
   1. Validar a sintaxe de `script.js` e `firebase.js` com `node --check`.
   2. Conferir a integridade de `CLASSES_DATA` em `script.js` (IDs únicos, contagens esperadas).

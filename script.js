@@ -20,68 +20,69 @@ const STANDALONE_FIREBASE_CONFIG = {
  * ===================================================================== */
 const CHARACTER_IMAGES = {
   // Bárbaro
-  "barbaro-1": "", // Dvorak — O Lenador do Brejo
-  "barbaro-2": "", // Olga — Quebra-Geada
-  "barbaro-3": "", // Branko — Cinza-de-Ferro
+  "barbaro-1": "", // Dvorak — O Lenhador do Brejo (ele/dele)
+  "barbaro-2": "", // Olga — Quebra-Geada (ela/dela)
+  "barbaro-3": "", // Sasha — Cinza-de-Ferro (elu/delu)
 
   // Bardo
-  "bardo-1": "", // Milena — Voz-de-Veludo
-  "bardo-2": "", // Teodor — Viola-Sombria
-  "bardo-3": "", // Janos — Da Taverna Queimada
+  "bardo-1": "", // Milena — Voz-de-Veludo (ela/dela)
+  "bardo-2": "", // Teodor — Viola-Sombria (ele/dele)
+  "bardo-3": "", // Jari — Da Taverna Queimada (elu/delu)
 
   // Bruxo
-  "bruxo-1": "", // Morian — Do Poço Seco
-  "bruxo-2": "", // Catarina — Pacto-de-Cinzas
-  "bruxo-3": "", // Viktor — Mão-de-Corvo
+  "bruxo-1": "", // Morian — Do Poço Seco (ele/dele)
+  "bruxo-2": "", // Catarina — Pacto-de-Cinzas (ela/dela)
+  "bruxo-3": "", // Vesper — Mão-de-Corvo (elu/delu)
 
-  // Clérigo (PDF Taverna Caneca Furada)
-  "clerigo-1": "", // Euphemia Greenbottle — Ficha #489 (ela/dela)
-  "clerigo-2": "", // Barendd Holderhek — Ficha #515 (ele/dele)
-  "clerigo-3": "", // Enialis Meliamne — Ficha #463 (elu/delu)
+  // Clérigo
+  "clerigo-1": "", // Euphemia Greenbottle — Mãos-de-Mel (ela/dela)
+  "clerigo-2": "", // Barendd Holderhek — Martelo-do-Arquivo (ele/dele)
+  "clerigo-3": "", // Enialis Meliamne — Luz-da-Aurora (elu/delu)
 
   // Druida
-  "druida-1": "", // Bóris — Raiz-Torta
-  "druida-2": "", // Nadja — Da Serra Fria
-  "druida-3": "", // Casimir — Musgo-Velho
+  "druida-1": "", // Bóris — Raiz-Torta (ele/dele)
+  "druida-2": "", // Nadja — Da Serra Fria (ela/dela)
+  "druida-3": "", // Cedro — Musgo-Velho (elu/delu)
 
   // Feiticeiro
-  "feiticeiro-1": "", // Ignácio — Sangue-de-Brasa
-  "feiticeiro-2": "", // Sofia — Neblina-Alva
-  "feiticeiro-3": "", // Emil — Tempestade-Muda
+  "feiticeiro-1": "", // Ignácio — Sangue-de-Brasa (ele/dele)
+  "feiticeiro-2": "", // Sofia — Neblina-Alva (ela/dela)
+  "feiticeiro-3": "", // Ariel — Tempestade-Muda (elu/delu)
 
-  // Guerreiro (PDF Taverna Caneca Furada)
-  "guerreiro-1": "", // Seraphina Falone — Ficha #469 (ela/dela)
-  "guerreiro-2": "", // Evendur Evenwood — Ficha #480 (ele/dele)
-  "guerreiro-3": "", // Geth Galanodel — Ficha #465 (elu/delu)
+  // Guerreiro
+  "guerreiro-1": "", // Seraphina Falone — Lâmina-de-Segredos (ela/dela)
+  "guerreiro-2": "", // Evendur Evenwood — Duas-Lâminas (ele/dele)
+  "guerreiro-3": "", // Geth Galanodel — Flecha-Certa (elu/delu)
 
-  // Ladino (PDF Taverna Caneca Furada)
-  "ladino-1": "", // Meriele Amastacia — Ficha #501 (ela/dela)
-  "ladino-2": "", // Thoradin Ungart — Ficha #492 (ele/dele)
-  "ladino-3": "", // Rowan Evenwood — Ficha #452 (elu/delu)
+  // Ladino
+  "ladino-1": "", // Meriele Amastacia — Passo-de-Pergaminho (ela/dela)
+  "ladino-2": "", // Thoradin Ungart — Quebra-Cadeado (ele/dele)
+  "ladino-3": "", // Rowan Evenwood — Sem-Algemas (elu/delu)
 
-  // Mago (PDF Taverna Caneca Furada)
-  "mago-1": "", // Jhessail Greycastle — Ficha #488 (ela/dela)
-  "mago-2": "", // Ander Liadon — Ficha #478 (ele/dele)
-  "mago-3": "", // Dagnal Brushgather — Ficha #494 (elu/delu)
+  // Mago
+  "mago-1": "", // Jhessail Greycastle — Da Academia Perdida (ela/dela)
+  "mago-2": "", // Ander Liadon — Olho-na-Névoa (ele/dele)
+  "mago-3": "", // Dagnal Brushgather — Runa-Viva (elu/delu)
 
   // Monge
-  "monge-1": "", // Tadeu — Punho-Mudo
-  "monge-2": "", // Zofia — Do Claustro Alto
-  "monge-3": "", // Marek — Pedra-Fria
+  "monge-1": "", // Tadeu — Punho-Mudo (ele/dele)
+  "monge-2": "", // Zofia — Do Claustro Alto (ela/dela)
+  "monge-3": "", // Noa — Pedra-Fria (elu/delu)
 
   // Paladino
-  "paladino-1": "", // Dama Isolda — Da Aurora
-  "paladino-2": "", // Godfrey — Juramento-Pálido
-  "paladino-3": "", // Estêvão — Cruz-de-Ferro
+  "paladino-1": "", // Dama Isolda — Da Aurora (ela/dela)
+  "paladino-2": "", // Godfrey — Juramento-Pálido (ele/dele)
+  "paladino-3": "", // Auren — Cruz-de-Ferro (elu/delu)
 
   // Patrulheiro
-  "patrulheiro-1": "", // Lúcia — Rastro-de-Lobo
-  "patrulheiro-2": "", // Gregor — Do Pinhal Negro
-  "patrulheiro-3": "", // Tomás — Arco-de-Teixo
+  "patrulheiro-1": "", // Lúcia — Rastro-de-Lobo (ela/dela)
+  "patrulheiro-2": "", // Gregor — Do Pinhal Negro (ele/dele)
+  "patrulheiro-3": "", // Yael — Arco-de-Teixo (elu/delu)
 };
 
 /* =====================================================================
- * 2. CLASSES E 36 PERSONAGENS (CENTRALIZADOS EM CLASSES_DATA)
+ * 2. CLASSES E 36 PERSONAGENS DE NÍVEL 3 (CENTRALIZADOS EM CLASSES_DATA)
+ * Fichas montadas com o Livro do Jogador 2024 (arquivo .md na raiz).
  * ===================================================================== */
 const CLASSES_DATA = [
   {
@@ -89,9 +90,120 @@ const CLASSES_DATA = [
     primaryStats: ['FOR', 'CON'],
     description: 'Combatente movido pela fúria primal. Suporta ferimentos terríveis e esmaga o inimigo antes que o pavor o alcance.',
     characters: [
-      { id: 'barbaro-1', name: 'Dvorak', epithet: 'O Lenador do Brejo', quote: 'A névoa engole o som do aço, mas nunca o peso do meu machado.', stats: { FOR: 15, DES: 12, CON: 14, INT: 8, SAB: 13, CAR: 10 } },
-      { id: 'barbaro-2', name: 'Olga', epithet: 'Quebra-Geada', quote: 'Passei sete invernos sob o vento uivante; não temo o silêncio daqui.', stats: { FOR: 14, DES: 13, CON: 15, INT: 8, SAB: 12, CAR: 10 } },
-      { id: 'barbaro-3', name: 'Branko', epithet: 'Cinza-de-Ferro', quote: 'Quando o sangue ferve, nem os mortos ousam ficar no caminho.', stats: { FOR: 15, DES: 13, CON: 14, INT: 10, SAB: 12, CAR: 8 } },
+      {
+        id: 'barbaro-1',
+        name: 'Dvorak',
+        epithet: 'O Lenhador do Brejo',
+        pronouns: 'ele/dele',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Trilha do Berserker',
+        race: 'Humano',
+        background: 'Fazendeiro',
+        hp: 38,
+        ac: 13,
+        quote: 'A névoa engole o som do aço, mas nunca o peso do meu machado.',
+        personality: 'Calado e teimoso, resolve quase tudo com trabalho duro e poucas palavras. Divide o último pedaço de pão sem pensar duas vezes, mas perde a cabeça quando alguém ameaça gente simples. No fundo, teme gostar demais da própria fúria.',
+        stats: { FOR: 17, DES: 13, CON: 15, INT: 8, SAB: 12, CAR: 10 },
+        details: {
+          combat: 'PV 38 · CA 13 (Defesa sem Armadura) · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d12 · Bônus de Proficiência +2',
+          saves: 'FOR +5, DES +1, CON +4, INT −1, SAB +1, CAR +0 (treinadas: FOR e CON)',
+          attacks: 'Machado Grande +5 (1d12+3 cortante, Duas Mãos); Machadinha +5 (1d6+3 cortante, arremesso 6/18 m).',
+          skills: 'Atletismo +5, Intimidação +2, Lidar com Animais +3, Natureza +1, Percepção +3, Sobrevivência +3',
+          features: [
+            'Fúria 3/Descanso Longo (recupera 1 no Curto): resistência a dano físico, +2 de dano e Vantagem em testes de Força.',
+            'Ataque Imprudente: Vantagem para atacar com Força, mas os inimigos também a têm contra você.',
+            'Sentido de Perigo: Vantagem em salvaguardas de Destreza.',
+            'Conhecimento Primordial: em Fúria, usa Força em Acrobacia, Furtividade, Intimidação, Percepção e Sobrevivência.',
+            'Frenesi: com Ataque Imprudente em Fúria, causa +2d6 no primeiro acerto do turno.',
+            'Maestria em Arma: Machado Grande (Trespassar), Machadinha (Afligir).',
+          ],
+          feats: [
+            'Vigoroso: +6 PV máximos (já incluídos).',
+            'Atacante Selvagem: 1 vez por turno, joga o dano da arma duas vezes e escolhe o melhor.',
+          ],
+          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          tools: 'Ferramentas de Carpinteiro.',
+          languages: 'Comum, Anão, Orc.',
+          equipment: '4 machadinhas, machado grande, Kit de Aventureiro; foice, Ferramentas de Carpinteiro, Kit de Curandeiro, balde de ferro, pá; 45 PO.',
+        },
+      },
+      {
+        id: 'barbaro-2',
+        name: 'Olga',
+        epithet: 'Quebra-Geada',
+        pronouns: 'ela/dela',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Trilha do Coração Selvagem',
+        race: 'Golias (Gigante do Gelo)',
+        background: 'Guarda',
+        hp: 32,
+        ac: 13,
+        quote: 'Passei sete invernos sob o vento uivante; não temo o silêncio daqui.',
+        personality: 'Paciente como a neve e direta como uma avalanche. Vigia o sono do grupo sem que ninguém peça, conversa com os bichos como se fossem parentes e ri alto nas piores horas. Desconfia de portas fechadas e de quem fala baixo demais.',
+        stats: { FOR: 17, DES: 13, CON: 14, INT: 8, SAB: 13, CAR: 10 },
+        details: {
+          combat: 'PV 32 · CA 13 (Defesa sem Armadura) · Iniciativa +3 · Deslocamento 10,5 m · Percepção Passiva 13 · Dados de Vida 3d12 · Bônus de Proficiência +2',
+          saves: 'FOR +5, DES +1, CON +4, INT −1, SAB +1, CAR +0 (treinadas: FOR e CON)',
+          attacks: 'Machado Grande +5 (1d12+3 cortante, Duas Mãos); Machadinha +5 (1d6+3 cortante, arremesso 6/18 m); Besta Leve +3 (1d8+1 perfurante, 24/96 m).',
+          skills: 'Atletismo +5, Lidar com Animais +3, Natureza +1, Percepção +3, Sobrevivência +3',
+          features: [
+            'Fúria 3/Descanso Longo (recupera 1 no Curto): resistência a dano físico, +2 de dano e Vantagem em testes de Força.',
+            'Ataque Imprudente: Vantagem para atacar com Força, mas os inimigos também a têm contra você.',
+            'Sentido de Perigo: Vantagem em salvaguardas de Destreza.',
+            'Conhecimento Primordial: em Fúria, usa Força em Acrobacia, Furtividade, Intimidação, Percepção e Sobrevivência.',
+            'Fúria dos Selvagens: ao entrar em Fúria, escolhe Águia (mobilidade), Lobo (Vantagem para aliados) ou Urso (resistência a quase todo dano).',
+            'Arauto da Fauna: conjura Falar com Animais e Sentido Feral como rituais.',
+            'Maestria em Arma: Machado Grande (Trespassar), Machadinha (Afligir).',
+          ],
+          feats: [
+            'Alerta: soma +2 na Iniciativa e pode trocá-la com a de um aliado.',
+          ],
+          traits: 'Porte Poderoso (Vantagem para se soltar da condição Imobilizado; carrega mais peso); Arrepio do Gelo (+1d6 de dano Gélido e −3 m de Deslocamento do alvo, 2/Descanso Longo).',
+          tools: 'Dados.',
+          languages: 'Comum, Gigante, Linguagem de Sinais Comum.',
+          equipment: '4 machadinhas, machado grande, Kit de Aventureiro; lança, besta leve, 20 virotes, dados, aljava, grilhões, lanterna coberta, roupas de viagem; 27 PO.',
+        },
+      },
+      {
+        id: 'barbaro-3',
+        name: 'Sasha',
+        epithet: 'Cinza-de-Ferro',
+        pronouns: 'elu/delu',
+        isNeutral: true,
+        level: 3,
+        subclass: 'Trilha do Fanático',
+        race: 'Orc',
+        background: 'Soldado',
+        hp: 32,
+        ac: 13,
+        quote: 'Quando o sangue ferve, nem os mortos ousam ficar no caminho.',
+        personality: 'Sobreviveu a uma batalha que matou todo o seu batalhão e acredita que isso não foi por acaso. Fala dos que caíram como se ainda marchassem ao seu lado. É leal até o absurdo, tem humor ácido e não sabe pedir ajuda.',
+        stats: { FOR: 17, DES: 13, CON: 15, INT: 8, SAB: 12, CAR: 10 },
+        details: {
+          combat: 'PV 32 · CA 13 (Defesa sem Armadura) · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d12 · Bônus de Proficiência +2',
+          saves: 'FOR +5, DES +1, CON +4, INT −1, SAB +1, CAR +0 (treinadas: FOR e CON)',
+          attacks: 'Machado Grande +5 (1d12+3 cortante, Duas Mãos); Machadinha +5 (1d6+3 cortante, arremesso 6/18 m); Arco Curto +3 (1d6+1 perfurante, 24/96 m).',
+          skills: 'Atletismo +5, Intimidação +2, Natureza +1, Percepção +3, Sobrevivência +3',
+          features: [
+            'Fúria 3/Descanso Longo (recupera 1 no Curto): resistência a dano físico, +2 de dano e Vantagem em testes de Força.',
+            'Ataque Imprudente: Vantagem para atacar com Força, mas os inimigos também a têm contra você.',
+            'Sentido de Perigo: Vantagem em salvaguardas de Destreza.',
+            'Conhecimento Primordial: em Fúria, usa Força em Acrobacia, Furtividade, Intimidação, Percepção e Sobrevivência.',
+            'Fúria Divina: em Fúria, o primeiro acerto do turno causa +1d6+1 de dano Necrótico ou Radiante.',
+            'Campeão dos Deuses: reserva de 4d12 de cura por Descanso Longo.',
+            'Maestria em Arma: Machado Grande (Trespassar), Machadinha (Afligir).',
+          ],
+          feats: [
+            'Atacante Selvagem: 1 vez por turno, joga o dano da arma duas vezes e escolhe o melhor.',
+          ],
+          traits: 'Visão no Escuro 36 m; Pico de Adrenalina (Correr como Ação Bônus e 2 PV Temporários, 2/Descanso Curto ou Longo); Vigor Implacável (fica com 1 PV em vez de cair a 0, 1/Descanso Longo).',
+          tools: 'Baralho.',
+          languages: 'Comum, Orc, Goblin.',
+          equipment: '4 machadinhas, machado grande, Kit de Aventureiro; lança, arco curto, 20 flechas, Kit de Curandeiro, baralho, aljava, roupas de viagem; 29 PO.',
+        },
+      },
     ],
   },
   {
@@ -99,9 +211,114 @@ const CLASSES_DATA = [
     primaryStats: ['CAR', 'DES'],
     description: 'Cronista e músico cuja voz mantém acesa a última chama de esperança em terras onde poucos se atrevem a cantar.',
     characters: [
-      { id: 'bardo-1', name: 'Milena', epithet: 'Voz-de-Veludo', quote: 'Enquanto houver uma canção inteira, a noite ainda não venceu.', stats: { FOR: 8, DES: 14, CON: 12, INT: 13, SAB: 10, CAR: 15 } },
-      { id: 'bardo-2', name: 'Teodor', epithet: 'Viola-Sombria', quote: 'Minhas cordas lembram os nomes que Baróvia tentou apagar.', stats: { FOR: 10, DES: 13, CON: 12, INT: 14, SAB: 8, CAR: 15 } },
-      { id: 'bardo-3', name: 'Janos', epithet: 'Da Taverna Queimada', quote: 'A melhor saída de uma cripta ainda é uma boa mentira.', stats: { FOR: 8, DES: 15, CON: 12, INT: 10, SAB: 13, CAR: 14 } },
+      {
+        id: 'bardo-1',
+        name: 'Milena',
+        epithet: 'Voz-de-Veludo',
+        pronouns: 'ela/dela',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Colégio do Glamour',
+        race: 'Humana',
+        background: 'Artista',
+        hp: 21,
+        ac: 13,
+        quote: 'Enquanto houver uma canção inteira, a noite ainda não venceu.',
+        personality: 'Calorosa, vaidosa e atenta a cada rosto da plateia. Usa o charme para acalmar brigas e descobrir segredos, sempre com um sorriso ensaiado. Só quem a conhece bem percebe que ela canta mais alto quando está com medo.',
+        stats: { FOR: 8, DES: 15, CON: 13, INT: 12, SAB: 10, CAR: 17 },
+        details: {
+          combat: 'PV 21 · CA 13 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +4, CON +1, INT +1, SAB +0, CAR +5 (treinadas: DES e CAR)',
+          attacks: 'Adaga +4 (1d4+2 perfurante, arremesso 6/18 m).',
+          skills: 'Acrobacia +4, Atuação +7 ★, Enganação +5, Intuição +2, Percepção +2, Persuasão +7 ★ (★ = Especialização)',
+          features: [
+            'Inspiração de Bardo: d6, 3/Descanso Longo.',
+            'Pau pra Toda Obra: +1 em testes de perícias sem proficiência.',
+            'Magia Fascinante: após Encantamento ou Ilusão, pode deixar uma criatura Amedrontada ou Enfeitiçada, 1/Descanso Longo.',
+            'Manto de Inspiração: gasta uma Inspiração para dar PV Temporários e movimento a até 3 aliados.',
+          ],
+          feats: [
+            'Músico: após um descanso, uma canção dá Inspiração Heroica a 2 aliados.',
+            'Sortudo: 2 Pontos de Sorte por Descanso Longo para ter Vantagem ou impor Desvantagem.',
+          ],
+          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          spells: 'CD 13 · ataque mágico +5 (CAR) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Zombaria Perversa, Luzes Dançantes. Preparadas: Palavra Curativa, Sono, Heroísmo, Sussurros Dissonantes, Sugestão, Paralisar Pessoa. Sempre preparadas: Enfeitiçar Pessoa, Reflexos.',
+          tools: 'Lira, Flauta, Alaúde, Violino, Tambor, Oboé, Flauta de Pan.',
+          languages: 'Comum, Élfico, Anão.',
+          equipment: 'Armadura de couro, 2 adagas, flauta, Kit de Artista; lira, espelho, 2 fantasias, perfume, roupas de viagem; 30 PO.',
+        },
+      },
+      {
+        id: 'bardo-2',
+        name: 'Teodor',
+        epithet: 'Viola-Sombria',
+        pronouns: 'ele/dele',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Colégio do Conhecimento',
+        race: 'Alto Elfo',
+        background: 'Acólito',
+        hp: 21,
+        ac: 13,
+        quote: 'Minhas cordas lembram os nomes que Baróvia tentou apagar.',
+        personality: 'Melancólico, culto e incapaz de deixar uma história pela metade. Anota nomes de mortos em um caderno e os toca em voz baixa antes de dormir. Corrige os outros mais do que deveria, mas guarda segredos como ninguém.',
+        stats: { FOR: 8, DES: 14, CON: 12, INT: 14, SAB: 10, CAR: 17 },
+        details: {
+          combat: 'PV 21 · CA 13 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +4, CON +1, INT +2, SAB +0, CAR +5 (treinadas: DES e CAR)',
+          attacks: 'Adaga +4 (1d4+2 perfurante, arremesso 6/18 m).',
+          skills: 'Arcanismo +4, Atuação +7 ★, História +6 ★, Intuição +2, Investigação +4, Medicina +2, Percepção +2, Persuasão +5, Religião +4 (★ = Especialização)',
+          features: [
+            'Inspiração de Bardo: d6, 3/Descanso Longo.',
+            'Pau pra Toda Obra: +1 em testes de perícias sem proficiência.',
+            'Palavras de Interrupção: Reação gasta uma Inspiração e subtrai 1d6 do teste, ataque ou dano de um inimigo.',
+          ],
+          feats: [
+            'Iniciado em Magia (Clérigo): dois truques e uma magia de 1º círculo (já incluídos).',
+          ],
+          traits: 'Visão no Escuro 18 m; Vantagem contra a condição Enfeitiçado; Transe (Descanso Longo em 4 horas).',
+          spells: 'CD 13 · ataque mágico +5 (CAR) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Zombaria Perversa, Ilusão Menor. Preparadas: Palavra Curativa, Sussurros Dissonantes, Fogo das Fadas, Identificar, Silêncio, Despedaçar. Pelo talento Iniciado em Magia (Clérigo, CAR): Orientação, Chama Sagrada; Bênção (1 vez grátis por Descanso Longo). Linhagem élfica (CAR): Prestidigitação Arcana; Detectar Magia (1 vez grátis por Descanso Longo).',
+          tools: 'Suprimentos de Calígrafo, Violino, Alaúde, Lira.',
+          languages: 'Comum, Élfico, Dracônico.',
+          equipment: 'Armadura de couro, 2 adagas, violino, Kit de Artista; Suprimentos de Calígrafo, livro de orações, símbolo sagrado, 10 folhas de pergaminho, túnica; 27 PO.',
+        },
+      },
+      {
+        id: 'bardo-3',
+        name: 'Jari',
+        epithet: 'Da Taverna Queimada',
+        pronouns: 'elu/delu',
+        isNeutral: true,
+        level: 3,
+        subclass: 'Colégio da Dança',
+        race: 'Pequenine',
+        background: 'Charlatão',
+        hp: 21,
+        ac: 16,
+        quote: 'A melhor saída de uma cripta ainda é uma boa mentira.',
+        personality: 'Agitade, brincalhone e sempre com três versões da mesma história. Jura que não teve culpa no incêndio da taverna, mas muda de assunto rápido demais. Mente para estranhos sem piscar e nunca para os amigos.',
+        stats: { FOR: 8, DES: 16, CON: 13, INT: 10, SAB: 12, CAR: 16 },
+        details: {
+          combat: 'PV 21 · CA 16 (dançando sem armadura) · Iniciativa +4 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +5, CON +1, INT +0, SAB +1, CAR +5 (treinadas: DES e CAR)',
+          attacks: 'Golpe dançante (desarmado) +5 (1d6+3 contundente); Adaga +5 (1d4+3 perfurante, arremesso 6/18 m).',
+          skills: 'Acrobacia +5, Atuação +7 ★, Enganação +7 ★, Furtividade +5, Percepção +3, Persuasão +5, Prestidigitação +5 (★ = Especialização)',
+          features: [
+            'Inspiração de Bardo: d6, 3/Descanso Longo.',
+            'Pau pra Toda Obra: +1 em testes de perícias sem proficiência.',
+            'Ginga Fascinante: sem armadura nem escudo, luta dançando com Destreza e ganha um golpe desarmado sempre que gasta uma Inspiração.',
+            'Dança Virtuosa: Vantagem em Atuação ao dançar.',
+          ],
+          feats: [
+            'Habilidoso: três proficiências extras (já incluídas na ficha).',
+          ],
+          traits: 'Sorte (joga de novo todo 1 no d20); Vantagem contra a condição Amedrontado; passa pelo espaço de criaturas maiores; Furtividade Natural (esconde-se atrás de criaturas maiores).',
+          spells: 'CD 13 · ataque mágico +5 (CAR) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Amigos, Zombaria Perversa. Preparadas: Palavra Curativa, Disfarçar-se, Gargalhada Nefasta de Tasha, Queda Suave, Invisibilidade, Sugestão.',
+          tools: 'Kit de Falsificação, Tambor, Flauta, Alaúde, Kit de Disfarce.',
+          languages: 'Comum, Pequenino, Goblin.',
+          equipment: 'Armadura de couro, 2 adagas, tambor, Kit de Artista; Kit de Falsificação, fantasia, roupas finas; 34 PO.',
+        },
+      },
     ],
   },
   {
@@ -109,9 +326,113 @@ const CLASSES_DATA = [
     primaryStats: ['CAR', 'CON'],
     description: 'Alma ligada a um pacto antigo e silencioso. Empunha poderes sombrios cobrados por entidades além das brumas.',
     characters: [
-      { id: 'bruxo-1', name: 'Morian', epithet: 'Do Poço Seco', quote: 'Sussurrei minha dívida ao abismo, e ele me emprestou a própria sombra.', stats: { FOR: 8, DES: 13, CON: 14, INT: 12, SAB: 10, CAR: 15 } },
-      { id: 'bruxo-2', name: 'Catarina', epithet: 'Pacto-de-Cinzas', quote: 'Não escolhi a voz que me responde à noite, mas sei quando chamá-la.', stats: { FOR: 8, DES: 12, CON: 15, INT: 13, SAB: 10, CAR: 14 } },
-      { id: 'bruxo-3', name: 'Viktor', epithet: 'Mão-de-Corvo', quote: 'Toda vela acesa projeta uma sombra mais velha do que a chama.', stats: { FOR: 10, DES: 13, CON: 14, INT: 12, SAB: 8, CAR: 15 } },
+      {
+        id: 'bruxo-1',
+        name: 'Morian',
+        epithet: 'Do Poço Seco',
+        pronouns: 'ele/dele',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Patrono O Grande Antigo',
+        race: 'Tiferino (Legado Ctônico)',
+        background: 'Eremita',
+        hp: 24,
+        ac: 13,
+        quote: 'Sussurrei minha dívida ao abismo, e ele me emprestou a própria sombra.',
+        personality: 'Educado, distante e um pouco fora do ritmo das conversas, como quem escuta outra voz ao mesmo tempo. Coleciona perguntas sem resposta e cuida dos doentes com uma delicadeza inesperada. Tem pavor de poços e não explica por quê.',
+        stats: { FOR: 8, DES: 14, CON: 14, INT: 12, SAB: 10, CAR: 17 },
+        details: {
+          combat: 'PV 24 · CA 13 · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 10 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +2, CON +2, INT +1, SAB +2, CAR +5 (treinadas: SAB e CAR)',
+          attacks: 'Adaga +4 (1d4+2 perfurante, arremesso 6/18 m).',
+          skills: 'Arcanismo +3, Investigação +3, Medicina +2, Religião +3',
+          features: [
+            'Astúcia Mágica: um rito de 1 minuto recupera 1 espaço de magia, 1/Descanso Longo.',
+            'Invocações: Pacto do Tomo, Explosão Agonizante (Raio Místico causa 1d10+3) e Visão Diabólica (enxerga 36 m em qualquer Escuridão).',
+            'Mente Desperta: conversa por telepatia com uma criatura por 3 minutos.',
+            'Magias Psíquicas: pode trocar o dano das magias para Psíquico e ocultar encantamentos e ilusões.',
+          ],
+          feats: [
+            'Curandeiro: com um Kit de Curandeiro, trata feridas em combate; rejoga resultados 1 em dados de cura.',
+          ],
+          traits: 'Visão no Escuro 18 m; Resistência a dano Necrótico (legado ctônico).',
+          spells: 'CD 13 · ataque mágico +5 (CAR) · espaços: 2º círculo ×2 (voltam em Descanso Curto ou Longo). Truques: Raio Místico, Ilusão Menor. Preparadas: Danação, Braços de Hadar, Escuridão, Reflexos. Sempre preparadas: Detectar Pensamentos, Força Espectral, Gargalhada Nefasta de Tasha, Sussurros Dissonantes. Livro das Sombras: Luz, Mensagem, Orientação; rituais Compreender Idiomas e Identificar. Legado ínfero (CAR): Toque Necrótico, Taumaturgia; Vitalidade Vazia (1 vez grátis por Descanso Longo).',
+          tools: 'Kit de Herbalismo.',
+          languages: 'Comum, Dracônico, Élfico.',
+          equipment: 'Armadura de couro, foice, 2 adagas, foco arcano (orbe), livro de conhecimento oculto, Kit de Erudito; cajado, Kit de Herbalismo, lâmpada, livro de filosofia, 3 frascos de óleo, roupas de viagem, saco de dormir; 31 PO.',
+        },
+      },
+      {
+        id: 'bruxo-2',
+        name: 'Catarina',
+        epithet: 'Pacto-de-Cinzas',
+        pronouns: 'ela/dela',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Patrono Ínfero',
+        race: 'Humana',
+        background: 'Nobre',
+        hp: 21,
+        ac: 13,
+        quote: 'Não escolhi a voz que me responde à noite, mas sei quando chamá-la.',
+        personality: 'Herdeira de uma casa em ruínas, manteve a postura e perdeu a paciência. É irônica, estratégica e detesta dever favores, justamente por já dever o maior de todos. Protege os mais novos com uma ternura que nega até o fim.',
+        stats: { FOR: 8, DES: 14, CON: 13, INT: 13, SAB: 10, CAR: 17 },
+        details: {
+          combat: 'PV 21 · CA 13 (15 com Armadura Arcana, sem vestir o couro) · Iniciativa +4 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +2, CON +1, INT +1, SAB +2, CAR +5 (treinadas: SAB e CAR)',
+          attacks: 'Espada Longa (arma de pacto) +5 (1d8+3 cortante); Adaga +4 (1d4+2 perfurante, arremesso 6/18 m).',
+          skills: 'Arcanismo +3, Enganação +5, História +3, Intimidação +5, Intuição +2, Percepção +2, Persuasão +5, Religião +3',
+          features: [
+            'Astúcia Mágica: um rito de 1 minuto recupera 1 espaço de magia, 1/Descanso Longo.',
+            'Invocações: Pacto da Lâmina (conjura uma arma com Ação Bônus e ataca com Carisma), Explosão Agonizante (Raio Místico causa 1d10+3) e Armadura de Sombras (Armadura Arcana em si, à vontade).',
+            'Bênção do Tenebroso: ganha 6 PV Temporários ao derrubar um inimigo.',
+          ],
+          feats: [
+            'Habilidoso: três proficiências extras (já incluídas na ficha).',
+            'Alerta: soma +2 na Iniciativa e pode trocá-la com a de um aliado.',
+          ],
+          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          spells: 'CD 13 · ataque mágico +5 (CAR) · espaços: 2º círculo ×2 (voltam em Descanso Curto ou Longo). Truques: Raio Místico, Toque Necrótico. Preparadas: Danação, Armadura de Agathys, Repreensão Diabólica, Passo Nebuloso. Sempre preparadas: Comando, Mãos Flamejantes, Raio Ardente, Sugestão.',
+          tools: 'Xadrez-do-Dragão.',
+          languages: 'Comum, Dracônico, Élfico.',
+          equipment: 'Armadura de couro, foice, 2 adagas, foco arcano (orbe), livro de conhecimento oculto, Kit de Erudito; xadrez-do-Dragão, perfume, roupas finas; 44 PO.',
+        },
+      },
+      {
+        id: 'bruxo-3',
+        name: 'Vesper',
+        epithet: 'Mão-de-Corvo',
+        pronouns: 'elu/delu',
+        isNeutral: true,
+        level: 3,
+        subclass: 'Patrono Arquifada',
+        race: 'Elfe (Drow)',
+        background: 'Andarilho',
+        hp: 21,
+        ac: 13,
+        quote: 'Toda vela acesa projeta uma sombra mais velha do que a chama.',
+        personality: 'Fala por enigmas, ri nas horas erradas e trata seu corvo como conselheiro. Cresceu na rua, então divide comida antes de dividir confiança. Adora barganhas e nunca, jamais, diz “obrigade” a uma fada.',
+        stats: { FOR: 8, DES: 15, CON: 13, INT: 12, SAB: 10, CAR: 17 },
+        details: {
+          combat: 'PV 21 · CA 13 · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +2, CON +1, INT +1, SAB +2, CAR +5 (treinadas: SAB e CAR)',
+          attacks: 'Adaga +4 (1d4+2 perfurante, arremesso 6/18 m).',
+          skills: 'Arcanismo +3, Enganação +5, Furtividade +4, Intuição +2, Percepção +2',
+          features: [
+            'Astúcia Mágica: um rito de 1 minuto recupera 1 espaço de magia, 1/Descanso Longo.',
+            'Invocações: Pacto da Corrente (familiar em forma de corvo), Explosão Agonizante (Raio Místico causa 1d10+3) e Máscara das Muitas Faces.',
+            'Passos Feéricos: Passo Nebuloso grátis 3/Descanso Longo, que também provoca inimigos ou dá 1d10 PV Temporários.',
+          ],
+          feats: [
+            'Sortudo: 2 Pontos de Sorte por Descanso Longo para ter Vantagem ou impor Desvantagem.',
+          ],
+          traits: 'Visão no Escuro 18 m; Vantagem contra a condição Enfeitiçado; Transe (Descanso Longo em 4 horas); linhagem drow (alcance da Visão no Escuro sobe para 36 m).',
+          spells: 'CD 13 · ataque mágico +5 (CAR) · espaços: 2º círculo ×2 (voltam em Descanso Curto ou Longo). Truques: Raio Místico, Mãos Mágicas. Preparadas: Danação, Enfeitiçar Pessoa, Invisibilidade, Reflexos. Sempre preparadas: Acalmar Emoções, Fogo das Fadas, Força Espectral, Passo Nebuloso, Sono. Linhagem élfica (CAR): Luzes Dançantes; Fogo das Fadas (1 vez grátis por Descanso Longo). Pelas invocações, à vontade: Convocar Familiar e Disfarçar-se.',
+          tools: 'Ferramentas de Ladrão.',
+          languages: 'Comum, Élfico, Goblin.',
+          equipment: 'Armadura de couro, foice, 2 adagas, foco arcano (orbe), livro de conhecimento oculto, Kit de Erudito; 2 adagas, Ferramentas de Ladrão, baralho, 2 algibeiras, roupas de viagem, saco de dormir; 31 PO.',
+        },
+      },
     ],
   },
   {
@@ -122,64 +443,109 @@ const CLASSES_DATA = [
       {
         id: 'clerigo-1',
         name: 'Euphemia Greenbottle',
-        epithet: 'Clériga de Chauntea · ex-Soldado (Oficial)',
+        epithet: 'Mãos-de-Mel',
         pronouns: 'ela/dela',
         isNeutral: false,
-        sheetRef: 'Ficha #489',
-        race: 'Halfling (Robusto)',
-        hp: 10,
-        background: 'ex-Soldado (Oficial)',
-        quote: 'Pelo bem maior e pelos meus irmãos de armas, ninguém fica para trás.',
-        stats: { FOR: 14, DES: 8, CON: 14, INT: 13, SAB: 16, CAR: 13 },
+        level: 3,
+        subclass: 'Domínio da Vida',
+        race: 'Pequenina',
+        background: 'Fazendeira',
+        hp: 30,
+        ac: 16,
+        quote: 'Primeiro a sopa, depois a reza, e ninguém fica para trás.',
+        personality: 'Otimista, maternal e mandona na medida certa. Acredita que ninguém enfrenta a escuridão de barriga vazia e faz amizade com qualquer pessoa em cinco minutos. Quando julga alguém, demora a mudar de ideia.',
+        stats: { FOR: 13, DES: 12, CON: 15, INT: 8, SAB: 17, CAR: 10 },
         details: {
-          skills: 'Atletismo, História, Intuição, Intimidação',
-          tools: 'Jogo dos três dragões, Veículos (Terrestres)',
-          languages: 'Comum, Halfling',
-          spells: 'Truques: luz, resistência, chama sagrada. Preparadas: bênção, curar ferimentos, detectar magia, palavra curativa, infligir ferimentos, escudo da fé.',
-          equipment: 'Maça, cota de malhas, lança, pacote do sacerdote, escudo, símbolo sagrado (amuleto), insígnia de patente, troféu de inimigo caído, baralho de cartas, roupas comuns, algibeira, t44, 10 po.',
-          personality: 'Traços: otimista, reservada · Ideal: bem maior · Vínculo: irmãos de armas · Defeito: julgadora.',
+          combat: 'PV 30 · CA 16 · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR +1, DES +1, CON +2, INT −1, SAB +5, CAR +2 (treinadas: SAB e CAR)',
+          attacks: 'Maça +3 (1d6+1 contundente).',
+          skills: 'Arcanismo +2, Lidar com Animais +5, Medicina +5, Natureza +1, Persuasão +2, Religião +2',
+          features: [
+            'Ordem Divina: Taumaturga (um truque extra e +3 em Arcanismo e Religião, já incluído).',
+            'Canalizar Divindade 2 usos (recupera 1 no Descanso Curto): Centelha Divina (1d8+3 de cura ou dano) ou Expulsar Mortos-Vivos.',
+            'Discípula da Vida: magias de cura restauram 2 + o círculo do espaço em PV extras.',
+            'Preservar a Vida: Canalizar Divindade distribui 15 PV entre aliados feridos.',
+          ],
+          feats: [
+            'Vigoroso: +6 PV máximos (já incluídos).',
+          ],
+          traits: 'Sorte (joga de novo todo 1 no d20); Vantagem contra a condição Amedrontado; passa pelo espaço de criaturas maiores; Furtividade Natural (esconde-se atrás de criaturas maiores).',
+          spells: 'CD 13 · ataque mágico +5 (SAB) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Chama Sagrada, Orientação, Luz, Acudir os Moribundos. Preparadas: Palavra Curativa, Escudo da Fé, Santuário, Raio Guia, Oração de Cura, Arma Espiritual. Sempre preparadas: Auxílio, Bênção, Curar Ferimentos, Restauração Menor.',
+          tools: 'Ferramentas de Carpinteiro.',
+          languages: 'Comum, Pequenino, Anão.',
+          equipment: 'Cota de malha parcial, escudo, maça, símbolo sagrado, Kit de Sacerdote; foice, Ferramentas de Carpinteiro, Kit de Curandeiro, balde de ferro, pá; 37 PO.',
         },
       },
       {
         id: 'clerigo-2',
         name: 'Barendd Holderhek',
-        epithet: 'Clérigo de Demeter · ex-Sábio (Bibliotecário)',
+        epithet: 'Martelo-do-Arquivo',
         pronouns: 'ele/dele',
         isNeutral: false,
-        sheetRef: 'Ficha #515',
-        race: 'Anão (Montanha)',
-        hp: 10,
-        background: 'ex-Sábio (Bibliotecário)',
-        quote: 'Não julgo promessas, julgo ações — e protejo este texto com o meu martelo.',
-        stats: { FOR: 16, DES: 7, CON: 15, INT: 9, SAB: 17, CAR: 13 },
+        level: 3,
+        subclass: 'Domínio da Guerra',
+        race: 'Anão',
+        background: 'Guarda',
+        hp: 24,
+        ac: 18,
+        quote: 'Não julgo promessas, julgo ações, e protejo este livro com o meu martelo.',
+        personality: 'Antigo guarda de uma biblioteca sagrada, leva regras e juramentos muito a sério. Resmunga de tudo, menos do trabalho. Escuta com atenção antes de decidir, e quando decide é mais fácil mover a montanha.',
+        stats: { FOR: 15, DES: 8, CON: 13, INT: 10, SAB: 17, CAR: 12 },
         details: {
-          skills: 'Arcanismo, História, Intuição, Religião',
-          tools: '—',
-          languages: 'Comum, Anão, Gnomo, Orc',
-          spells: 'Truques: luz, chama sagrada, taumaturgia. Preparadas: bênção, comando, curar ferimentos, palavra curativa, santuário, escudo da fé.',
-          equipment: 'Martelo de guerra, cota de malhas, azagaia, pacote do explorador, escudo, símbolo sagrado (emblema), tinta escura, pena, faca pequena, carta de colega morto, roupas comuns, algibeira, t71, 10 po.',
-          personality: 'Traços: julga pelas ações, mente aberta · Ideal: crescimento pessoal · Vínculo: protetor de texto · Defeito: estuda demônios.',
+          combat: 'PV 24 · CA 18 · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 15 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR +2, DES −1, CON +1, INT +0, SAB +5, CAR +3 (treinadas: SAB e CAR)',
+          attacks: 'Martelo de Guerra +4 (1d8+2 contundente); Lança +4 (1d6+2 perfurante, arremesso 6/18 m).',
+          skills: 'Atletismo +4, História +2, Percepção +5, Religião +2',
+          features: [
+            'Ordem Divina: Protetor (armas Marciais e armadura Pesada).',
+            'Canalizar Divindade 2 usos (recupera 1 no Descanso Curto): Centelha Divina (1d8+3 de cura ou dano) ou Expulsar Mortos-Vivos.',
+            'Sacerdote da Guerra: ataque com Ação Bônus, 3/Descanso Curto ou Longo.',
+            'Ataque Direcionado: Canalizar Divindade dá +10 a um ataque que errou.',
+          ],
+          feats: [
+            'Alerta: soma +2 na Iniciativa e pode trocá-la com a de um aliado.',
+          ],
+          traits: 'Visão no Escuro 36 m; Resistência a dano Venenoso e Vantagem contra a condição Envenenado; Tenacidade Anã (+3 PV, já incluídos); Conhecimento de Pedras (sentir vibrações na pedra, 2/Descanso Longo).',
+          spells: 'CD 13 · ataque mágico +5 (SAB) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Chama Sagrada, Luz, Palavra de Radiância. Preparadas: Bênção, Comando, Curar Ferimentos, Palavra Curativa, Silêncio, Auxílio. Sempre preparadas: Arma Espiritual, Arma Mágica, Escudo da Fé, Raio Guia.',
+          tools: 'Conjunto do Jogo dos Três Dragões.',
+          languages: 'Comum, Anão, Gigante.',
+          equipment: 'Cota de malha, escudo, martelo de guerra, símbolo sagrado (emblema no escudo), Kit de Aventureiro; lança, besta leve, 20 virotes, conjunto do Jogo dos Três Dragões, aljava, grilhões, lanterna coberta, roupas de viagem; 7 PO.',
         },
       },
       {
         id: 'clerigo-3',
         name: 'Enialis Meliamne',
-        epithet: 'Clérigue de Lathander · ex-Soldade (Infantaria)',
+        epithet: 'Luz-da-Aurora',
         pronouns: 'elu/delu',
         isNeutral: true,
-        sheetRef: 'Ficha #463',
-        race: 'Elfe (Floresta)',
-        hp: 10,
-        background: 'ex-Soldade (Infantaria)',
+        level: 3,
+        subclass: 'Domínio da Luz',
+        race: 'Alte Elfe',
+        background: 'Acólite',
+        hp: 21,
+        ac: 17,
         quote: 'Mantenho a fé na lógica e na aurora: enquanto eu estiver de pé, não abandono ninguém.',
-        stats: { FOR: 15, DES: 10, CON: 15, INT: 6, SAB: 17, CAR: 15 },
+        personality: 'Sereno por fora, inquiete por dentro: precisa entender por que a luz falha em Baróvia. Usa palavras compridas quando fica nervose e acorda antes de todos para saudar um sol que quase nunca aparece. Não sabe desistir das pessoas.',
+        stats: { FOR: 10, DES: 14, CON: 13, INT: 13, SAB: 17, CAR: 8 },
         details: {
-          skills: 'Atletismo, Intuição, Intimidação, Medicina, Percepção',
-          tools: 'Xadrez do Dragão, Veículos (Terrestres)',
-          languages: 'Comum, Élfico',
-          spells: 'Truques: luz, resistência, estabilizar. Preparadas: bênção, comando, curar ferimentos, palavra curativa, infligir ferimentos, escudo da fé.',
-          equipment: 'Maça, cota de malhas, azagaia, pacote do explorador, escudo, símbolo sagrado (emblema), insígnia de patente, troféu de inimigo caído, dados de osso, roupas comuns, algibeira, t8, 10 po.',
-          personality: 'Traços: confiante, fala com palavras polissilábicas · Ideal: lógica · Vínculo: não abandona aliados · Defeito: pensamento inflexível. (Adaptade para gênero neutro.)',
+          combat: 'PV 21 · CA 17 · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 15 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR +0, DES +2, CON +1, INT +1, SAB +5, CAR +1 (treinadas: SAB e CAR)',
+          attacks: 'Maça +2 (1d6 contundente).',
+          skills: 'Arcanismo +4, História +3, Intuição +5, Medicina +5, Percepção +5, Religião +6',
+          features: [
+            'Ordem Divina: Taumaturge (um truque extra e +3 em Arcanismo e Religião, já incluído).',
+            'Canalizar Divindade 2 usos (recupera 1 no Descanso Curto): Centelha Divina (1d8+3 de cura ou dano) ou Expulsar Mortos-Vivos.',
+            'Brilho do Amanhecer: Canalizar Divindade causa 2d10+3 de dano Radiante em 9 m e dissipa Escuridão mágica.',
+            'Labareda Protetora: Reação impõe Desvantagem em um ataque, 3/Descanso Longo.',
+          ],
+          feats: [
+            'Iniciado em Magia (Clérigo): dois truques e uma magia de 1º círculo (já incluídos).',
+          ],
+          traits: 'Visão no Escuro 18 m; Vantagem contra a condição Enfeitiçado; Transe (Descanso Longo em 4 horas).',
+          spells: 'CD 13 · ataque mágico +5 (SAB) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Chama Sagrada, Luz, Orientação, Taumaturgia. Preparadas: Bênção, Curar Ferimentos, Palavra Curativa, Raio Guia, Silêncio, Restauração Menor. Sempre preparadas: Fogo das Fadas, Mãos Flamejantes, Raio Ardente, Ver o Invisível. Pelo talento Iniciado em Magia (Clérigo, SAB): Resistência, Palavra de Radiância; Santuário (1 vez grátis por Descanso Longo). Linhagem élfica (SAB): Prestidigitação Arcana; Detectar Magia (1 vez grátis por Descanso Longo).',
+          tools: 'Suprimentos de Calígrafo.',
+          languages: 'Comum, Élfico, Dracônico.',
+          equipment: 'Cota de malha parcial, escudo, maça, símbolo sagrado, Kit de Sacerdote; Suprimentos de Calígrafo, livro de orações, símbolo sagrado, 10 folhas de pergaminho, túnica; 15 PO.',
         },
       },
     ],
@@ -189,9 +555,119 @@ const CLASSES_DATA = [
     primaryStats: ['SAB', 'CON'],
     description: 'Guardião das matas antigas capaz de ouvir o lamento das árvores e assumir a forma das feras selvagens.',
     characters: [
-      { id: 'druida-1', name: 'Bóris', epithet: 'Raiz-Torta', quote: 'Até os pinheiros mortos de Svalich ainda guardam memória.', stats: { FOR: 10, DES: 12, CON: 14, INT: 13, SAB: 15, CAR: 8 } },
-      { id: 'druida-2', name: 'Nadja', epithet: 'Da Serra Fria', quote: 'Quando o caminho fecha, a pele do lobo me leva além da serra.', stats: { FOR: 12, DES: 13, CON: 14, INT: 8, SAB: 15, CAR: 10 } },
-      { id: 'druida-3', name: 'Casimir', epithet: 'Musgo-Velho', quote: 'O nevoeiro mente, mas a terra sob as botas nunca engana.', stats: { FOR: 8, DES: 14, CON: 13, INT: 12, SAB: 15, CAR: 10 } },
+      {
+        id: 'druida-1',
+        name: 'Bóris',
+        epithet: 'Raiz-Torta',
+        pronouns: 'ele/dele',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Círculo da Terra',
+        race: 'Gnomo do Bosque',
+        background: 'Eremita',
+        hp: 24,
+        ac: 14,
+        quote: 'Até os pinheiros mortos de Svalich ainda guardam memória.',
+        personality: 'Rabugento com gente e carinhoso com cogumelos. Viveu tanto tempo sozinho que ainda responde às próprias perguntas em voz alta. Conhece remédio para tudo, menos para a saudade que finge não sentir.',
+        stats: { FOR: 8, DES: 13, CON: 15, INT: 12, SAB: 17, CAR: 10 },
+        details: {
+          combat: 'PV 24 · CA 14 · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +1, CON +2, INT +3, SAB +5, CAR +0 (treinadas: INT e SAB)',
+          attacks: 'Foice +1 (1d4−1 cortante).',
+          skills: 'Arcanismo +4, Medicina +5, Natureza +6, Religião +3, Sobrevivência +5',
+          features: [
+            'Ordem Primal: Xamã (um truque extra e +3 em Arcanismo e Natureza, já incluído).',
+            'Forma Selvagem 2 usos (recupera 1 no Descanso Curto).',
+            'Companheiro Selvagem: gasta um uso de Forma Selvagem ou um espaço de magia para Convocar Familiar.',
+            'Formas conhecidas: Aranha, Cavalo de Montaria, Lobo e Rato.',
+            'Auxílio da Terra: gasta Forma Selvagem para causar 2d6 de dano Necrótico em área e curar 2d6 PV de um aliado.',
+          ],
+          feats: [
+            'Curandeiro: com um Kit de Curandeiro, trata feridas em combate; rejoga resultados 1 em dados de cura.',
+          ],
+          traits: 'Visão no Escuro 18 m; Vantagem em salvaguardas de INT, SAB e CAR.',
+          spells: 'CD 13 · ataque mágico +5 (SAB) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Orientação, Chicote de Espinhos, Criar Chamas. Preparadas: Curar Ferimentos, Emaranhar, Bom Fruto, Detectar Magia, Crescer Espinhos, Raio Lunar. Sempre preparadas: Falar com Animais. Círculo da Terra (terreno temperado, trocável a cada Descanso Longo): Passo Nebuloso, Sono, Toque Chocante. Linhagem gnômica (SAB): Ilusão Menor; Falar com Animais grátis 2/Descanso Longo.',
+          tools: 'Kit de Herbalismo.',
+          languages: 'Comum, Gnômico, Élfico, Druídico.',
+          equipment: 'Armadura de couro, escudo, foice, foco druídico (cajado), Kit de Explorador, Kit de Herbalismo; cajado, Kit de Herbalismo, lâmpada, livro de filosofia, 3 frascos de óleo, roupas de viagem, saco de dormir; 25 PO.',
+        },
+      },
+      {
+        id: 'druida-2',
+        name: 'Nadja',
+        epithet: 'Da Serra Fria',
+        pronouns: 'ela/dela',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Círculo da Lua',
+        race: 'Humana',
+        background: 'Fazendeira',
+        hp: 30,
+        ac: 14,
+        quote: 'Quando o caminho fecha, a pele do lobo me leva além da serra.',
+        personality: 'Prática, protetora e pouco paciente com conversa fiada. Fareja mentira com o mesmo instinto com que fareja chuva. Sente-se mais ela mesma na pele do lobo, e isso a preocupa um pouco mais a cada lua cheia.',
+        stats: { FOR: 12, DES: 13, CON: 15, INT: 8, SAB: 17, CAR: 10 },
+        details: {
+          combat: 'PV 30 · CA 14 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 15 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR +1, DES +1, CON +2, INT +1, SAB +5, CAR +0 (treinadas: INT e SAB)',
+          attacks: 'Foice +3 (1d4+1 cortante).',
+          skills: 'Atletismo +3, Lidar com Animais +5, Natureza +1, Percepção +5, Sobrevivência +5',
+          features: [
+            'Ordem Primal: Protetora (armas Marciais e armadura Média).',
+            'Forma Selvagem 2 usos (recupera 1 no Descanso Curto).',
+            'Companheiro Selvagem: gasta um uso de Forma Selvagem ou um espaço de magia para Convocar Familiar.',
+            'Formas do Círculo da Lua: feras de ND até 1, CA 16 (se a da fera for menor) e 9 PV Temporários; conjura as magias do círculo transformada.',
+            'Formas conhecidas: Urso Pardo, Lobo Atroz, Aranha Gigante e Cavalo de Montaria.',
+          ],
+          feats: [
+            'Vigoroso: +6 PV máximos (já incluídos).',
+            'Alerta: soma +2 na Iniciativa e pode trocá-la com a de um aliado.',
+          ],
+          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          spells: 'CD 13 · ataque mágico +5 (SAB) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Criar Chamas, Bordão Místico. Preparadas: Palavra Curativa, Emaranhar, Névoa Obscurecente, Salto, Pele-casca, Sentido Feral. Sempre preparadas: Curar Ferimentos, Fagulha Estelar, Raio Lunar, Falar com Animais.',
+          tools: 'Ferramentas de Carpinteiro, Kit de Herbalismo.',
+          languages: 'Comum, Élfico, Gigante, Druídico.',
+          equipment: 'Armadura de couro, escudo, foice, foco druídico (cajado), Kit de Explorador, Kit de Herbalismo; foice, Ferramentas de Carpinteiro, Kit de Curandeiro, balde de ferro, pá; 39 PO.',
+        },
+      },
+      {
+        id: 'druida-3',
+        name: 'Cedro',
+        epithet: 'Musgo-Velho',
+        pronouns: 'elu/delu',
+        isNeutral: true,
+        level: 3,
+        subclass: 'Círculo das Estrelas',
+        race: 'Aasimar',
+        background: 'Sábie',
+        hp: 24,
+        ac: 15,
+        quote: 'O nevoeiro mente, mas a terra sob as botas nunca engana.',
+        personality: 'Contemplative e gentil, some por horas para olhar um céu que a névoa esconde. Tem memória de elefante para constelações e nenhuma para compromissos. Acredita que todo desvio do caminho já estava desenhado nas estrelas.',
+        stats: { FOR: 8, DES: 14, CON: 14, INT: 12, SAB: 17, CAR: 10 },
+        details: {
+          combat: 'PV 24 · CA 15 · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 15 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +2, CON +2, INT +3, SAB +5, CAR +0 (treinadas: INT e SAB)',
+          attacks: 'Foice +1 (1d4−1 cortante).',
+          skills: 'Arcanismo +6, História +3, Natureza +6, Percepção +5',
+          features: [
+            'Ordem Primal: Xamã (um truque extra e +3 em Arcanismo e Natureza, já incluído).',
+            'Forma Selvagem 2 usos (recupera 1 no Descanso Curto).',
+            'Companheiro Selvagem: gasta um uso de Forma Selvagem ou um espaço de magia para Convocar Familiar.',
+            'Formas conhecidas: Aranha, Gato, Lobo e Rato.',
+            'Mapa Estelar: Raio Guia grátis 3/Descanso Longo.',
+            'Forma Estrelada: gasta Forma Selvagem e escolhe Arqueiro (flecha de 1d8+3), Dragão (mínimo 10 em testes de INT, SAB e Concentração) ou Taça (cura extra de 1d8+3).',
+          ],
+          feats: [
+            'Iniciado em Magia (Mago): dois truques e uma magia de 1º círculo (já incluídos).',
+          ],
+          traits: 'Visão no Escuro 18 m; Resistência a dano Necrótico e Radiante; Mãos Curativas (cura 2d4 PV, 1/Descanso Longo); Revelação Celestial (transforma-se por 1 minuto e causa +2 de dano, 1/Descanso Longo).',
+          spells: 'CD 13 · ataque mágico +5 (SAB) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Fagulha Estelar, Elementalismo, Mensagem. Preparadas: Curar Ferimentos, Palavra Curativa, Fogo das Fadas, Faca de Gelo, Esfera Flamejante, Visão no Escuro. Sempre preparadas: Falar com Animais, Orientação, Raio Guia. Pelo talento Iniciado em Magia (Mago, SAB): Mãos Mágicas, Toque Chocante; Queda Suave (1 vez grátis por Descanso Longo). Traço de aasimar (CAR): Luz.',
+          tools: 'Suprimentos de Calígrafo, Kit de Herbalismo.',
+          languages: 'Comum, Élfico, Anão, Druídico.',
+          equipment: 'Armadura de couro, escudo, foice, foco druídico (cajado), Kit de Explorador, Kit de Herbalismo; cajado, Suprimentos de Calígrafo, livro de história, 8 folhas de pergaminho, túnica; 17 PO.',
+        },
+      },
     ],
   },
   {
@@ -199,9 +675,116 @@ const CLASSES_DATA = [
     primaryStats: ['CAR', 'CON'],
     description: 'Portador de magia inata no sangue, moldando fogo, névoa e relâmpagos pela pura força do instinto.',
     characters: [
-      { id: 'feiticeiro-1', name: 'Ignácio', epithet: 'Sangue-de-Brasa', quote: 'Não preciso de pergaminhos para lembrar que meu sangue queima.', stats: { FOR: 8, DES: 13, CON: 14, INT: 10, SAB: 12, CAR: 15 } },
-      { id: 'feiticeiro-2', name: 'Sofia', epithet: 'Neblina-Alva', quote: 'A bruma tenta me prender, mas ela obedece quando eu ordeno.', stats: { FOR: 8, DES: 14, CON: 13, INT: 12, SAB: 10, CAR: 15 } },
-      { id: 'feiticeiro-3', name: 'Emil', epithet: 'Tempestade-Muda', quote: 'Antes que o trovão chegue, o estrago já foi feito.', stats: { FOR: 10, DES: 12, CON: 15, INT: 8, SAB: 13, CAR: 14 } },
+      {
+        id: 'feiticeiro-1',
+        name: 'Ignácio',
+        epithet: 'Sangue-de-Brasa',
+        pronouns: 'ele/dele',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Feitiçaria Dracônica',
+        race: 'Draconato (Vermelho)',
+        background: 'Nobre',
+        hp: 20,
+        ac: 15,
+        quote: 'Não preciso de pergaminhos para lembrar que meu sangue queima.',
+        personality: 'Orgulhoso, generoso e dramático como um pôr do sol. Faz questão de entrar por último e falar primeiro. Esconde de todos que já perdeu o controle do fogo uma vez, e que ainda sonha com as cinzas.',
+        stats: { FOR: 8, DES: 14, CON: 13, INT: 11, SAB: 12, CAR: 17 },
+        details: {
+          combat: 'PV 20 · CA 15 (escamas dracônicas) · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d6 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +2, CON +3, INT +0, SAB +1, CAR +5 (treinadas: CON e CAR)',
+          attacks: 'Adaga +4 (1d4+2 perfurante, arremesso 6/18 m).',
+          skills: 'Arcanismo +2, Enganação +5, História +2, Intimidação +5, Percepção +3, Persuasão +5',
+          features: [
+            'Feitiçaria Inata 2/Descanso Longo: por 1 minuto, CD +1 e Vantagem em ataques mágicos.',
+            '3 Pontos de Feitiçaria por Descanso Longo.',
+            'Metamagia: Magia Potencializada (rejoga até 3 dados de dano) e Magia Acelerada (conjura com Ação Bônus).',
+            'Resiliência Dracônica: +3 PV e CA 10 + DES + CAR sem armadura (já incluídos).',
+          ],
+          feats: [
+            'Habilidoso: três proficiências extras (já incluídas na ficha).',
+          ],
+          traits: 'Visão no Escuro 18 m; Resistência a dano Ígneo; Ataque de Sopro (1d10 Ígneo, CD 11, 2/Descanso Longo).',
+          spells: 'CD 13 · ataque mágico +5 (CAR) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Raio de Fogo, Explosão Elemental, Luz, Prestidigitação Arcana. Preparadas: Mãos Flamejantes, Escudo Arcano, Retirada Acelerada, Raio Ardente, Teia, Passo Nebuloso. Sempre preparadas: Alterar-se, Comando, Orbe Cromático, Sopro de Dragão.',
+          tools: 'Baralho, Ferramentas de Ferreiro.',
+          languages: 'Comum, Dracônico, Anão.',
+          equipment: 'Lança, 2 adagas, foco arcano (cristal), Kit de Explorador de Masmorras; baralho, perfume, roupas finas; 57 PO.',
+        },
+      },
+      {
+        id: 'feiticeiro-2',
+        name: 'Sofia',
+        epithet: 'Neblina-Alva',
+        pronouns: 'ela/dela',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Feitiçaria Aberrante',
+        race: 'Humana',
+        background: 'Mercadora',
+        hp: 20,
+        ac: 12,
+        quote: 'A bruma tenta me prender, mas ela obedece quando eu ordeno.',
+        personality: 'Voz baixa, olhar firme e um talento incômodo para terminar a frase dos outros. Cresceu em caravanas e negocia até com o destino. Precisa de silêncio para não ouvir pensamentos demais, por isso ama a neve.',
+        stats: { FOR: 8, DES: 14, CON: 14, INT: 12, SAB: 10, CAR: 17 },
+        details: {
+          combat: 'PV 20 · CA 12 (15 com Armadura Arcana) · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d6 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +2, CON +4, INT +1, SAB +0, CAR +5 (treinadas: CON e CAR)',
+          attacks: 'Adaga +4 (1d4+2 perfurante, arremesso 6/18 m).',
+          skills: 'Arcanismo +3, Furtividade +4, Intuição +2, Investigação +3, Lidar com Animais +2, Percepção +2, Persuasão +5',
+          features: [
+            'Feitiçaria Inata 2/Descanso Longo: por 1 minuto, CD +1 e Vantagem em ataques mágicos.',
+            '3 Pontos de Feitiçaria por Descanso Longo.',
+            'Metamagia: Magia Sutil (conjura sem falar nem gesticular) e Magia Distante (dobra o alcance).',
+            'Fala Telepática: conversa em silêncio com uma criatura por 3 minutos, a até 4,5 km.',
+          ],
+          feats: [
+            'Sortudo: 2 Pontos de Sorte por Descanso Longo para ter Vantagem ou impor Desvantagem.',
+            'Habilidoso: três proficiências extras (já incluídas na ficha).',
+          ],
+          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          spells: 'CD 13 · ataque mágico +5 (CAR) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Raio de Gelo, Ilusão Menor, Mensagem, Luzes Dançantes. Preparadas: Névoa Obscurecente, Armadura Arcana, Escudo Arcano, Sono, Passo Nebuloso, Invisibilidade. Sempre preparadas: Acalmar Emoções, Braços de Hadar, Detectar Pensamentos, Sussurros Dissonantes, Talho Mental.',
+          tools: 'Ferramentas de Navegador, Kit de Disfarce.',
+          languages: 'Comum, Élfico, Pequenino.',
+          equipment: 'Lança, 2 adagas, foco arcano (cristal), Kit de Explorador de Masmorras; Ferramentas de Navegador, 2 algibeiras, roupas de viagem; 50 PO.',
+        },
+      },
+      {
+        id: 'feiticeiro-3',
+        name: 'Ariel',
+        epithet: 'Tempestade-Muda',
+        pronouns: 'elu/delu',
+        isNeutral: true,
+        level: 3,
+        subclass: 'Feitiçaria Selvagem',
+        race: 'Golias (Gigante da Tempestade)',
+        background: 'Artista',
+        hp: 17,
+        ac: 12,
+        quote: 'Antes que o trovão chegue, o estrago já foi feito.',
+        personality: 'Enorme, tímide e cercade de pequenos desastres elétricos. Prefere sinais e tambor a palavras, e pede desculpas aos móveis que quebra. Quando enfim levanta a voz, até a chuva faz silêncio.',
+        stats: { FOR: 8, DES: 15, CON: 13, INT: 10, SAB: 12, CAR: 17 },
+        details: {
+          combat: 'PV 17 · CA 12 (15 com Armadura Arcana) · Iniciativa +2 · Deslocamento 10,5 m · Percepção Passiva 11 · Dados de Vida 3d6 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +2, CON +3, INT +0, SAB +1, CAR +5 (treinadas: CON e CAR)',
+          attacks: 'Adaga +4 (1d4+2 perfurante, arremesso 6/18 m).',
+          skills: 'Acrobacia +4, Arcanismo +2, Atuação +5, Intuição +3',
+          features: [
+            'Feitiçaria Inata 2/Descanso Longo: por 1 minuto, CD +1 e Vantagem em ataques mágicos.',
+            '3 Pontos de Feitiçaria por Descanso Longo.',
+            'Metamagia: Magia Buscadora (rejoga um ataque mágico que errou) e Magia Transmutada (troca o elemento do dano).',
+            'Surto de Magia Selvagem: um 20 no d20 após conjurar gera um efeito imprevisível.',
+            'Marés do Caos: Vantagem em um teste, e a próxima magia provoca um Surto.',
+          ],
+          feats: [
+            'Músico: após um descanso, uma canção dá Inspiração Heroica a 2 aliados.',
+          ],
+          traits: 'Porte Poderoso (Vantagem para se soltar da condição Imobilizado; carrega mais peso); Trovão da Tempestade (Reação: 1d8 Trovejante em quem o feriu, 2/Descanso Longo).',
+          spells: 'CD 13 · ataque mágico +5 (CAR) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Toque Chocante, Trovão, Explosão Elemental, Elementalismo. Preparadas: Onda Trovejante, Orbe Cromático, Armadura Arcana, Leque Cromático, Despedaçar, Levitação.',
+          tools: 'Tambor, Flauta, Trombeta, Gaita de Foles.',
+          languages: 'Comum, Gigante, Linguagem de Sinais Comum.',
+          equipment: 'Lança, 2 adagas, foco arcano (cristal), Kit de Explorador de Masmorras; tambor, espelho, 2 fantasias, perfume, roupas de viagem; 39 PO.',
+        },
+      },
     ],
   },
   {
@@ -212,64 +795,117 @@ const CLASSES_DATA = [
       {
         id: 'guerreiro-1',
         name: 'Seraphina Falone',
-        epithet: 'Guerreira (Duelismo) · ex-Sábia (Pesquisadora)',
+        epithet: 'Lâmina-de-Segredos',
         pronouns: 'ela/dela',
         isNeutral: false,
-        sheetRef: 'Ficha #469',
-        race: 'Humana (Turami)',
-        hp: 12,
-        background: 'ex-Sábia (Pesquisadora)',
-        quote: 'Guardo segredos melhores que tesouros — e minha espada cobra o preço de cada erro.',
-        stats: { FOR: 14, DES: 17, CON: 14, INT: 10, SAB: 11, CAR: 12 },
+        level: 3,
+        subclass: 'Cavaleiro Místico',
+        race: 'Humana',
+        background: 'Nobre',
+        hp: 25,
+        ac: 17,
+        quote: 'Guardo segredos melhores que tesouros, e minha espada cobra o preço de cada erro.',
+        personality: 'Elegante, curiosa e reservada, trocou os salões da família por ruínas e livros proibidos. Estuda o inimigo antes de sacar a espada e raramente perde uma aposta. Distrai-se com inscrições antigas nos piores momentos.',
+        stats: { FOR: 17, DES: 12, CON: 13, INT: 15, SAB: 10, CAR: 8 },
         details: {
-          skills: 'Acrobacia, Adestrar Animais, Arcanismo, História',
-          tools: '—',
-          languages: 'Comum, Halfling, Orc, Subcomum',
-          spells: '',
-          equipment: 'Cota de malhas, escudo, espada curta, besta leve, 20 virotes, pacote do explorador, tinta escura, pena, faca pequena, carta de colega morto, roupas comuns, algibeira, t45, 10 po.',
-          personality: 'Traços: acumuladora secreta, amante misteriosa · Ideal: conhecimento · Vínculo: erro mortal · Defeito: se distrai facilmente.',
+          combat: 'PV 25 · CA 17 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d10 · Bônus de Proficiência +2',
+          saves: 'FOR +5, DES +1, CON +3, INT +2, SAB +0, CAR −1 (treinadas: FOR e CON)',
+          attacks: 'Espada Grande +5 (2d6+3 cortante, Duas Mãos); Azagaia +5 (1d6+3 perfurante, arremesso 9/36 m).',
+          skills: 'Arcanismo +4, Atletismo +5, História +4, Intimidação +1, Intuição +2, Investigação +4, Percepção +2, Persuasão +1',
+          features: [
+            'Estilo de Luta: Defensivo (+1 na CA, já incluído).',
+            'Recuperar Fôlego 2 usos: cura 1d10+3 com Ação Bônus.',
+            'Surto de Ação: uma ação extra, 1/Descanso Curto ou Longo.',
+            'Mente Tática: gasta Recuperar Fôlego para somar 1d10 a um teste de atributo que falhou.',
+            'Vínculo com Arma: não pode ser desarmada e invoca a arma vinculada com Ação Bônus.',
+            'Maestria em Arma: Espada Grande (Garantido), Azagaia (Lentidão), Mangual (Drenar).',
+          ],
+          feats: [
+            'Habilidoso: três proficiências extras (já incluídas na ficha).',
+            'Alerta: soma +2 na Iniciativa e pode trocá-la com a de um aliado.',
+          ],
+          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          spells: 'CD 12 · ataque mágico +4 (INT) · espaços: 1º círculo ×2. Truques: Toque Chocante, Raio de Gelo. Preparadas: Escudo Arcano, Mísseis Mágicos, Detectar Magia.',
+          tools: 'Xadrez-do-Dragão.',
+          languages: 'Comum, Élfico, Dracônico.',
+          equipment: 'Cota de malha, espada grande, mangual, 8 azagaias, Kit de Explorador de Masmorras; xadrez-do-Dragão, perfume, roupas finas; 33 PO.',
         },
       },
       {
         id: 'guerreiro-2',
         name: 'Evendur Evenwood',
-        epithet: 'Guerreiro (Duas Armas) · ex-Soldado (Médico)',
+        epithet: 'Duas-Lâminas',
         pronouns: 'ele/dele',
         isNeutral: false,
-        sheetRef: 'Ficha #480',
-        race: 'Humano (Tethyrian)',
-        hp: 12,
-        background: 'ex-Soldado (Médico)',
-        quote: 'Viva e deixe viver — mas encoste em quem não pode se defender e conhecerá minhas duas lâminas.',
-        stats: { FOR: 16, DES: 13, CON: 15, INT: 8, SAB: 14, CAR: 12 },
+        level: 3,
+        subclass: 'Campeão',
+        race: 'Orc',
+        background: 'Soldado',
+        hp: 28,
+        ac: 15,
+        quote: 'Viva e deixe viver. Mas encoste em quem não pode se defender e conhecerá minhas duas lâminas.',
+        personality: 'Orc criado pela família Evenwood, é irmão de coração de Rowan e se apresenta com o sobrenome cheio de orgulho. Bem-humorado, disciplinado e coruja com crianças. Não suporta valentões e nunca recusa um duelo justo.',
+        stats: { FOR: 13, DES: 17, CON: 15, INT: 8, SAB: 12, CAR: 10 },
         details: {
-          skills: 'Acrobacia, Atletismo, Intuição, Intimidação',
-          tools: 'Cartas, Veículos (Terrestres)',
-          languages: 'Comum, Halfling',
-          spells: '',
-          equipment: 'Cota de malhas, cimitarra, espada curta, 2 machadinhas, pacote do explorador, insígnia de patente, troféu de inimigo caído, dados de osso, roupas comuns, algibeira, t71, 10 po.',
-          personality: 'Traços: inflexível, cita textos sagrados · Ideal: viva e deixe viver · Vínculo: defender indefesos · Defeito: fugindo de casa.',
+          combat: 'PV 28 · CA 15 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d10 · Bônus de Proficiência +2',
+          saves: 'FOR +3, DES +3, CON +4, INT −1, SAB +1, CAR +0 (treinadas: FOR e CON)',
+          attacks: 'Cimitarra +5 (1d6+3 cortante); Espada Curta +5 (1d6+3 perfurante); Arco Longo +5 (1d8+3 perfurante, 45/180 m).',
+          skills: 'Atletismo +3, Intimidação +2, Percepção +3, Sobrevivência +3',
+          features: [
+            'Estilo de Luta: Combate com Duas Armas (soma o modificador ao dano do segundo ataque).',
+            'Recuperar Fôlego 2 usos: cura 1d10+3 com Ação Bônus.',
+            'Surto de Ação: uma ação extra, 1/Descanso Curto ou Longo.',
+            'Mente Tática: gasta Recuperar Fôlego para somar 1d10 a um teste de atributo que falhou.',
+            'Crítico Aprimorado: acerto crítico com 19 ou 20.',
+            'Atleta Extraordinário: Vantagem na Iniciativa e em Atletismo; move-se após um crítico.',
+            'Maestria em Arma: Cimitarra (Ágil), Espada Curta (Afligir), Arco Longo (Lentidão).',
+          ],
+          feats: [
+            'Atacante Selvagem: 1 vez por turno, joga o dano da arma duas vezes e escolhe o melhor.',
+          ],
+          traits: 'Visão no Escuro 36 m; Pico de Adrenalina (Correr como Ação Bônus e 2 PV Temporários, 2/Descanso Curto ou Longo); Vigor Implacável (fica com 1 PV em vez de cair a 0, 1/Descanso Longo).',
+          tools: 'Dados.',
+          languages: 'Comum, Orc, Pequenino.',
+          equipment: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, Kit de Explorador de Masmorras; lança, arco curto, 20 flechas, Kit de Curandeiro, dados, aljava, roupas de viagem; 25 PO.',
         },
       },
       {
         id: 'guerreiro-3',
         name: 'Geth Galanodel',
-        epithet: 'Guerreire (Arquearia) · ex-Criminose',
+        epithet: 'Flecha-Certa',
         pronouns: 'elu/delu',
         isNeutral: true,
-        sheetRef: 'Ficha #465',
-        race: 'Elfe (Floresta)',
-        hp: 12,
-        background: 'ex-Criminose (Batedore de carteira)',
-        quote: 'Cito os textos sagrados, julgo pelas ações e nunca erro uma flecha quando a liberdade está em jogo.',
-        stats: { FOR: 11, DES: 17, CON: 15, INT: 10, SAB: 15, CAR: 10 },
+        level: 3,
+        subclass: 'Mestre da Batalha',
+        race: 'Elfe Silvestre',
+        background: 'Criminose',
+        hp: 28,
+        ac: 15,
+        quote: 'Julgo pelas ações e não erro uma flecha quando a liberdade está em jogo.',
+        personality: 'Observadore e econômique com as palavras, conta as saídas de todo lugar em que entra. Roubou por fome, depois por hábito, e agora tenta equilibrar a balança. Tem um fraco por moedas brilhantes e causas perdidas.',
+        stats: { FOR: 10, DES: 17, CON: 15, INT: 12, SAB: 13, CAR: 8 },
         details: {
-          skills: 'Acrobacia, Enganação, Percepção, Furtividade, Sobrevivência',
-          tools: 'Dados, Ferramentas de Ladino',
-          languages: 'Comum, Élfico',
-          spells: '',
-          equipment: 'Armadura de couro, arco longo, 20 flechas, rede, tridente, 2 machadinhas, pacote do explorador, pé de cabra, roupas comuns escuras, algibeira, t29, 15 po.',
-          personality: 'Traços: cita textos sagrados, julga pelas ações · Ideal: liberdade · Vínculo: culpa terrível · Defeito: ama muito o dinheiro. (Adaptade para gênero neutro.)',
+          combat: 'PV 28 · CA 15 · Iniciativa +5 · Deslocamento 10,5 m · Percepção Passiva 13 · Dados de Vida 3d10 · Bônus de Proficiência +2',
+          saves: 'FOR +2, DES +3, CON +4, INT +1, SAB +1, CAR −1 (treinadas: FOR e CON)',
+          attacks: 'Arco Longo +7 (1d8+3 perfurante, 45/180 m); Espada Curta +5 (1d6+3 perfurante); Cimitarra +5 (1d6+3 cortante).',
+          skills: 'Acrobacia +5, Furtividade +5, Intuição +3, Percepção +3, Prestidigitação +5, Sobrevivência +3',
+          features: [
+            'Estilo de Luta: Arquearia (+2 para acertar com arcos, já incluído).',
+            'Recuperar Fôlego 2 usos: cura 1d10+3 com Ação Bônus.',
+            'Surto de Ação: uma ação extra, 1/Descanso Curto ou Longo.',
+            'Mente Tática: gasta Recuperar Fôlego para somar 1d10 a um teste de atributo que falhou.',
+            'Superioridade em Combate: 4 dados d8 por Descanso Curto ou Longo (CD 13).',
+            'Manobras: Ataque Preciso, Ataque para Distrair e Emboscada.',
+            'Maestria em Arma: Arco Longo (Lentidão), Espada Curta (Afligir), Cimitarra (Ágil).',
+          ],
+          feats: [
+            'Alerta: soma +2 na Iniciativa e pode trocá-la com a de um aliado.',
+          ],
+          traits: 'Visão no Escuro 18 m; Vantagem contra a condição Enfeitiçado; Transe (Descanso Longo em 4 horas).',
+          spells: 'Linhagem élfica (SAB): Arte Druídica; Passos Largos (1 vez grátis por Descanso Longo).',
+          tools: 'Ferramentas de Ladrão, Ferramentas de Coureiro.',
+          languages: 'Comum, Élfico, Goblin.',
+          equipment: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, Kit de Explorador de Masmorras; 2 adagas, Ferramentas de Ladrão, 2 algibeiras, pé de cabra, roupas de viagem; 27 PO.',
         },
       },
     ],
@@ -282,64 +918,113 @@ const CLASSES_DATA = [
       {
         id: 'ladino-1',
         name: 'Meriele Amastacia',
-        epithet: 'Ladina · ex-Sábia (Aprendiz de mago)',
+        epithet: 'Passo-de-Pergaminho',
         pronouns: 'ela/dela',
         isNeutral: false,
-        sheetRef: 'Ficha #501',
-        race: 'Elfa (Alto)',
-        hp: 8,
-        background: 'ex-Sábia (Aprendiz de mago)',
+        level: 3,
+        subclass: 'Trapaceiro Arcano',
+        race: 'Alta Elfa',
+        background: 'Escriba',
+        hp: 21,
+        ac: 14,
         quote: 'Silêncio nos corredores, olhos nos pergaminhos e ferramentas sempre prontas.',
-        stats: { FOR: 9, DES: 19, CON: 11, INT: 16, SAB: 11, CAR: 11 },
+        personality: 'Metódica, irônica e apaixonada por bibliotecas alheias. Só rouba o que merece ser lido e devolve o que não presta. Carrega a culpa de um inocente condenado em seu lugar, e guarda o nome dele costurado na luva.',
+        stats: { FOR: 8, DES: 17, CON: 13, INT: 15, SAB: 12, CAR: 10 },
         details: {
-          skills: 'Acrobacia, Arcanismo, Atletismo, História!, Investigação!, Percepção, Persuasão',
-          tools: 'Ferramentas de Ladino',
-          languages: 'Comum, Élfico, Gigante, Goblin, Orc, Gíria de Ladrão',
-          spells: 'Truque: mãos mágicas.',
-          equipment: 'Espada curta, arco curto, 20 flechas, pacote do assaltante, armadura de couro, 2 adagas, ferramentas de ladino, tinta escura, pena, faca pequena, carta de colega morto, roupas comuns, algibeira, t81, 10 po.',
-          personality: 'Traços: reservada, acumuladora secreta · Ideal: fé · Vínculo: carrega as ferramentas · Defeito: condenou um inocente por um crime seu.',
+          combat: 'PV 21 · CA 14 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +5, CON +1, INT +4, SAB +1, CAR +0 (treinadas: DES e INT)',
+          attacks: 'Espada Curta +5 (1d6+3 perfurante); Arco Curto +5 (1d6+3 perfurante, 24/96 m); Adaga +5 (1d4+3 perfurante, arremesso 6/18 m).',
+          skills: 'Acrobacia +5, Arcanismo +4, Enganação +2, Furtividade +7 ★, História +4, Intuição +3, Investigação +6 ★, Percepção +3, Persuasão +2, Prestidigitação +5 (★ = Especialização)',
+          features: [
+            'Ataque Furtivo: +2d6 de dano, 1 vez por turno.',
+            'Ação Ardilosa: Correr, Desengajar ou Esconder com Ação Bônus.',
+            'Mira Firme: Vantagem no próximo ataque se não se mover no turno.',
+            'Mãos Mágicas Ligeiras: a mão espectral é invisível, age com Ação Bônus e pode furtar ou abrir fechaduras.',
+            'Maestria em Arma: Espada Curta (Afligir), Arco Curto (Afligir).',
+          ],
+          feats: [
+            'Habilidoso: três proficiências extras (já incluídas na ficha).',
+          ],
+          traits: 'Visão no Escuro 18 m; Vantagem contra a condição Enfeitiçado; Transe (Descanso Longo em 4 horas).',
+          spells: 'CD 12 · ataque mágico +4 (INT) · espaços: 1º círculo ×2. Truques: Mãos Mágicas, Ilusão Menor, Talho Mental. Preparadas: Disfarçar-se, Névoa Obscurecente, Enfeitiçar Pessoa. Linhagem élfica (INT): Prestidigitação Arcana; Detectar Magia (1 vez grátis por Descanso Longo).',
+          tools: 'Suprimentos de Calígrafo, Ferramentas de Ladrão.',
+          languages: 'Comum, Élfico, Dracônico, Goblin, Gíria dos Ladrões.',
+          equipment: 'Armadura de couro, 2 adagas, espada curta, arco curto, 20 flechas, aljava, Ferramentas de Ladrão, Kit de Assaltante; Suprimentos de Calígrafo, lâmpada, 3 frascos de óleo, 12 folhas de pergaminho, roupas finas; 31 PO.',
         },
       },
       {
         id: 'ladino-2',
         name: 'Thoradin Ungart',
-        epithet: 'Ladino · ex-Herói do Povo (Desafiou Tirano)',
+        epithet: 'Quebra-Cadeado',
         pronouns: 'ele/dele',
         isNeutral: false,
-        sheetRef: 'Ficha #492',
-        race: 'Anão (Colina)',
-        hp: 11,
-        background: 'ex-Herói do Povo (Desafiou Tirano)',
-        quote: 'A justiça não pede licença ao tirano — às vezes ela entra pela janela.',
-        stats: { FOR: 10, DES: 15, CON: 14, INT: 15, SAB: 10, CAR: 14 },
+        level: 3,
+        subclass: 'Ladrão',
+        race: 'Anão',
+        background: 'Artesão',
+        hp: 27,
+        ac: 14,
+        quote: 'A justiça não pede licença ao tirano: às vezes ela entra pela janela.',
+        personality: 'Serralheiro de mão cheia que cansou de fazer trancas para tiranos e passou a abri-las. Fala alto, trabalha em silêncio e avalia portas como outros avaliam vinho. Não perdoa quem lucra com o medo dos outros.',
+        stats: { FOR: 13, DES: 17, CON: 14, INT: 13, SAB: 10, CAR: 8 },
         details: {
-          skills: 'Adestrar Animais, Atletismo, Investigação, Prestidigitação, Furtividade!, Sobrevivência',
-          tools: 'Alquimista, Ferramentas de Ladino!, Veículos (Terrestres)',
-          languages: 'Comum, Anão, Gíria de Ladrão',
-          spells: '',
-          equipment: 'Espada curta, arco curto, 20 flechas, pacote do aventureiro, armadura de couro, 2 adagas, ferramentas de ladino, suprimentos de alquimia, pá, panela de ferro, roupas comuns, algibeira, t31, 10 po.',
-          personality: 'Traços: forte, encontra sinais · Ideal: justiça · Vínculo: derrota esmagadora · Defeito: caçado por tirano.',
+          combat: 'PV 27 · CA 14 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR +1, DES +5, CON +2, INT +3, SAB +0, CAR −1 (treinadas: DES e INT)',
+          attacks: 'Espada Curta +5 (1d6+3 perfurante); Arco Curto +5 (1d6+3 perfurante, 24/96 m); Adaga +5 (1d4+3 perfurante, arremesso 6/18 m).',
+          skills: 'Atletismo +3, Furtividade +7 ★, Investigação +3, Percepção +2, Persuasão +1, Prestidigitação +7 ★ (★ = Especialização)',
+          features: [
+            'Ataque Furtivo: +2d6 de dano, 1 vez por turno.',
+            'Ação Ardilosa: Correr, Desengajar ou Esconder com Ação Bônus.',
+            'Mira Firme: Vantagem no próximo ataque se não se mover no turno.',
+            'Mão Leve: usa Ferramentas de Ladrão, furta ou usa objetos com Ação Bônus.',
+            'Andarilho de Telhados: escala na velocidade normal (9 m) e salta usando Destreza.',
+            'Maestria em Arma: Espada Curta (Afligir), Arco Curto (Afligir).',
+          ],
+          feats: [
+            'Artifista: fabrica um item simples a cada Descanso Longo e tem 20% de desconto em itens não mágicos.',
+          ],
+          traits: 'Visão no Escuro 36 m; Resistência a dano Venenoso e Vantagem contra a condição Envenenado; Tenacidade Anã (+3 PV, já incluídos); Conhecimento de Pedras (sentir vibrações na pedra, 2/Descanso Longo).',
+          tools: 'Ferramentas de Ferreiro, Ferramentas de Carpinteiro, Ferramentas de Funileiro, Ferramentas de Pedreiro, Ferramentas de Ladrão.',
+          languages: 'Comum, Anão, Gnômico, Orc, Gíria dos Ladrões.',
+          equipment: 'Armadura de couro, 2 adagas, espada curta, arco curto, 20 flechas, aljava, Ferramentas de Ladrão, Kit de Assaltante; Ferramentas de Ferreiro, 2 algibeiras, roupas de viagem; 40 PO.',
         },
       },
       {
         id: 'ladino-3',
         name: 'Rowan Evenwood',
-        epithet: 'Ladine · Defensore do Povo (Desafiou Tirano)',
+        epithet: 'Sem-Algemas',
         pronouns: 'elu/delu',
         isNeutral: true,
-        sheetRef: 'Ficha #452',
-        race: 'Humane (Tethyrian)',
-        hp: 7,
-        background: 'Defensore do Povo (Desafiou Tirano)',
-        quote: 'Faço amigos com facilidade e enfrento tiranos sem hesitar — mesmo desconfiando até da própria sombra.',
-        stats: { FOR: 11, DES: 18, CON: 9, INT: 15, SAB: 12, CAR: 13 },
+        level: 3,
+        subclass: 'Adaga Espiritual',
+        race: 'Humane',
+        background: 'Marinheire',
+        hp: 21,
+        ac: 14,
+        quote: 'Faço amigos com facilidade e enfrento tiranos sem hesitar, mesmo desconfiando até da própria sombra.',
+        personality: 'Simpátique com todo mundo e desconfiade de quase todos. Fugiu de um navio-prisão com a força da mente e ainda não sabe explicar como. Sente falta do mar e do irmão Evendur, com quem troca cartas cheias de piadas ruins.',
+        stats: { FOR: 10, DES: 17, CON: 13, INT: 12, SAB: 15, CAR: 8 },
         details: {
-          skills: 'Adestrar Animais, Intuição, Percepção, Prestidigitação!, Furtividade, Sobrevivência',
-          tools: 'Coureiro, Ferramentas de Ladino!, Veículos (Terrestres)',
-          languages: 'Comum, Élfico, Gíria de Ladrão',
-          spells: '',
-          equipment: 'Rapieira, espada curta, pacote do explorador, armadura de couro, 2 adagas, ferramentas de ladino, ferramentas de coureiro, pá, panela de ferro, roupas comuns, algibeira, t85, 10 po.',
-          personality: 'Traços: juste, fazedore de amigos · Ideal: poder · Vínculo: honrose · Defeito: desconfia de aliados. (Adaptade para gênero neutro.)',
+          combat: 'PV 21 · CA 14 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 16 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR +0, DES +5, CON +1, INT +3, SAB +2, CAR −1 (treinadas: DES e INT)',
+          attacks: 'Lâmina Psíquica +5 (1d6+3 psíquico, arremesso 18/36 m; segunda lâmina 1d4 com Ação Bônus); Espada Curta +5 (1d6+3 perfurante); Arco Curto +5 (1d6+3 perfurante, 24/96 m).',
+          skills: 'Acrobacia +5, Furtividade +7 ★, Intuição +4, Investigação +3, Percepção +6 ★, Persuasão +1, Prestidigitação +5 (★ = Especialização)',
+          features: [
+            'Ataque Furtivo: +2d6 de dano, 1 vez por turno.',
+            'Ação Ardilosa: Correr, Desengajar ou Esconder com Ação Bônus.',
+            'Mira Firme: Vantagem no próximo ataque se não se mover no turno.',
+            'Lâminas Psíquicas: cria lâminas de energia nas mãos livres.',
+            'Poder Psiônico: 4 dados d6 por Descanso Longo (recupera 1 no Curto) para salvar testes que falharam ou falar por telepatia.',
+            'Maestria em Arma: Espada Curta (Afligir), Arco Curto (Afligir).',
+          ],
+          feats: [
+            'Valentão de Taverna: soco de 1d4 que rejoga resultados 1 e empurra 1,5 m; proficiência com armas improvisadas.',
+            'Sortudo: 2 Pontos de Sorte por Descanso Longo para ter Vantagem ou impor Desvantagem.',
+          ],
+          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          tools: 'Ferramentas de Navegador, Ferramentas de Ladrão.',
+          languages: 'Comum, Pequenino, Orc, Goblin, Gíria dos Ladrões.',
+          equipment: 'Armadura de couro, 2 adagas, espada curta, arco curto, 20 flechas, aljava, Ferramentas de Ladrão, Kit de Assaltante; adaga, Ferramentas de Navegador, corda, roupas de viagem; 28 PO.',
         },
       },
     ],
@@ -352,64 +1037,110 @@ const CLASSES_DATA = [
       {
         id: 'mago-1',
         name: 'Jhessail Greycastle',
-        epithet: 'Maga · ex-Sábia (Acadêmica desacreditada)',
+        epithet: 'Da Academia Perdida',
         pronouns: 'ela/dela',
         isNeutral: false,
-        sheetRef: 'Ficha #488',
-        race: 'Humana (Tethyrian)',
-        hp: 7,
-        background: 'ex-Sábia (Acadêmica desacreditada)',
-        quote: 'A academia me expulsou por ler o que temia — agora só eu sei como fechar essas portas.',
-        stats: { FOR: 11, DES: 15, CON: 13, INT: 16, SAB: 12, CAR: 11 },
+        level: 3,
+        subclass: 'Evocador',
+        race: 'Humana',
+        background: 'Sábia',
+        hp: 20,
+        ac: 12,
+        quote: 'A academia me expulsou por ler o que temia. Agora só eu sei como fechar essas portas.',
+        personality: 'Brilhante, impaciente e com três planos para cada problema, o terceiro sempre envolvendo fogo. Finge que não se importa com a expulsão, mas ainda usa o broche da academia. Respeita quem admite que não sabe.',
+        stats: { FOR: 8, DES: 14, CON: 14, INT: 17, SAB: 12, CAR: 10 },
         details: {
-          skills: 'Arcanismo, História, Investigação, Religião',
-          tools: '—',
-          languages: 'Comum, Anão, Élfico, Gnomo',
-          spells: 'Truques: globos de luz, luz, prestidigitação. Grimório (! preparadas): mãos flamejantes!, compreender idiomas!, armadura arcana, mísseis mágicos!, escudo arcano!, imagem silenciosa.',
-          equipment: 'Adaga, bolsa de componentes, pacote do estudioso, grimório, tinta escura, pena, faca pequena, carta de colega morto, roupas comuns, algibeira, t72, 10 po.',
-          personality: 'Traços: planejadora, mente aberta · Ideal: honra · Vínculo: honrosa · Defeito: estuda demônios.',
+          combat: 'PV 20 · CA 12 (15 com Armadura Arcana) · Iniciativa +4 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d6 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +2, CON +2, INT +5, SAB +3, CAR +0 (treinadas: INT e SAB)',
+          attacks: 'Adaga +4 (1d4+2 perfurante, arremesso 6/18 m).',
+          skills: 'Arcanismo +7 ★, História +5, Intuição +3, Investigação +5, Percepção +3 (★ = Especialização)',
+          features: [
+            'Recuperação Arcana: recupera até 2 círculos de espaços em um Descanso Curto, 1/Descanso Longo.',
+            'Adepto de Ritual: conjura rituais direto do livro.',
+            'Acadêmica: Especialização em Arcanismo.',
+            'Truque Potente: truques de dano causam metade mesmo quando erram.',
+          ],
+          feats: [
+            'Iniciado em Magia (Mago): dois truques e uma magia de 1º círculo (já incluídos).',
+            'Alerta: soma +2 na Iniciativa e pode trocá-la com a de um aliado.',
+          ],
+          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          spells: 'CD 13 · ataque mágico +5 (INT) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Raio de Fogo, Toque Chocante, Mãos Mágicas. Preparadas: Armadura Arcana, Mísseis Mágicos, Onda Trovejante, Passo Nebuloso, Despedaçar, Raio Ardente. Também no livro de magias: Detectar Magia, Queda Suave, Identificar, Compreender Idiomas, Convocar Familiar, Teia. Pelo talento Iniciado em Magia (Mago, INT): Luz, Mensagem; Escudo Arcano (1 vez grátis por Descanso Longo).',
+          tools: 'Suprimentos de Calígrafo.',
+          languages: 'Comum, Dracônico, Élfico.',
+          equipment: '2 adagas, foco arcano (cajado), Kit de Erudito, livro de magias, túnica; cajado, Suprimentos de Calígrafo, livro de história, 8 folhas de pergaminho, túnica; 13 PO.',
         },
       },
       {
         id: 'mago-2',
         name: 'Ander Liadon',
-        epithet: 'Mago · ex-Soldado (Batedor)',
+        epithet: 'Olho-na-Névoa',
         pronouns: 'ele/dele',
         isNeutral: false,
-        sheetRef: 'Ficha #478',
-        race: 'Elfo (Floresta)',
-        hp: 8,
-        background: 'ex-Soldado (Batedor)',
-        quote: 'A precisão da mente é tão letal quanto uma emboscada na floresta — e eu nunca sei mentir sobre isso.',
-        stats: { FOR: 10, DES: 15, CON: 15, INT: 16, SAB: 9, CAR: 13 },
+        level: 3,
+        subclass: 'Adivinhador',
+        race: 'Elfo Silvestre',
+        background: 'Escriba',
+        hp: 17,
+        ac: 12,
+        quote: 'Já vi como esta noite termina. Por isso trouxe uma segunda corda.',
+        personality: 'Calmo, gentil e péssimo mentiroso: quando prevê algo ruim, o rosto entrega. Registra sonhos em um diário e anda pela mata como se lesse um livro. Tem medo do dia em que olhar para o futuro e não ver nada.',
+        stats: { FOR: 8, DES: 15, CON: 13, INT: 17, SAB: 12, CAR: 10 },
         details: {
-          skills: 'Atletismo, História, Intimidação, Percepção, Religião',
-          tools: 'Cartas, Veículos (Terrestres)',
-          languages: 'Comum, Élfico',
-          spells: 'Truques: luz, mãos mágicas, ilusão menor. Grimório (! preparadas): enfeitiçar pessoa!, detectar magia, mísseis mágicos!, escudo arcano!, imagem silenciosa!, sono.',
-          equipment: 'Bastão/bordão, foco arcano (globo/esfera), pacote do explorador, grimório, insígnia de patente, troféu de inimigo caído, dados de osso, roupas comuns, algibeira, t83, 10 po.',
-          personality: 'Traços: inspirador, fala com palavras polissilábicas · Ideal: aspiração · Vínculo: defender indefesos · Defeito: não sabe mentir.',
+          combat: 'PV 17 · CA 12 (15 com Armadura Arcana) · Iniciativa +2 · Deslocamento 10,5 m · Percepção Passiva 13 · Dados de Vida 3d6 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +2, CON +1, INT +5, SAB +3, CAR +0 (treinadas: INT e SAB)',
+          attacks: 'Adaga +4 (1d4+2 perfurante, arremesso 6/18 m).',
+          skills: 'Arcanismo +5, Furtividade +4, História +7 ★, Investigação +5, Natureza +5, Percepção +3, Sobrevivência +3 (★ = Especialização)',
+          features: [
+            'Recuperação Arcana: recupera até 2 círculos de espaços em um Descanso Curto, 1/Descanso Longo.',
+            'Adepto de Ritual: conjura rituais direto do livro.',
+            'Acadêmico: Especialização em História.',
+            'Prodígio: após cada Descanso Longo, guarda dois resultados de d20 para trocar por qualquer teste.',
+          ],
+          feats: [
+            'Habilidoso: três proficiências extras (já incluídas na ficha).',
+          ],
+          traits: 'Visão no Escuro 18 m; Vantagem contra a condição Enfeitiçado; Transe (Descanso Longo em 4 horas).',
+          spells: 'CD 13 · ataque mágico +5 (INT) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Raio de Gelo, Golpe Certeiro, Mãos Mágicas. Preparadas: Armadura Arcana, Escudo Arcano, Sono, Raio de Bruxa, Paralisar Pessoa, Detectar Pensamentos. Também no livro de magias: Detectar Magia, Névoa Obscurecente, Identificar, Queda Suave, Invisibilidade, Ver o Invisível. Linhagem élfica (INT): Arte Druídica; Passos Largos (1 vez grátis por Descanso Longo).',
+          tools: 'Suprimentos de Calígrafo, Kit de Herbalismo.',
+          languages: 'Comum, Élfico, Anão.',
+          equipment: '2 adagas, foco arcano (cajado), Kit de Erudito, livro de magias, túnica; Suprimentos de Calígrafo, lâmpada, 3 frascos de óleo, 12 folhas de pergaminho, roupas finas; 28 PO.',
         },
       },
       {
         id: 'mago-3',
         name: 'Dagnal Brushgather',
-        epithet: 'Mague · ex-Criminose (Assaltante)',
+        epithet: 'Runa-Viva',
         pronouns: 'elu/delu',
         isNeutral: true,
-        sheetRef: 'Ficha #494',
-        race: 'Anãe (Montanha)',
-        hp: 8,
-        background: 'ex-Criminose (Assaltante)',
-        quote: 'Viva e deixe viver — mas não espere que eu me lembre do plano depois que as chamas começarem.',
-        stats: { FOR: 10, DES: 14, CON: 15, INT: 15, SAB: 13, CAR: 11 },
+        level: 3,
+        subclass: 'Abjurador',
+        race: 'Anãe',
+        background: 'Artesãe',
+        hp: 23,
+        ac: 12,
+        quote: 'Entalhei seu nome na minha muralha. Agora é problema meu manter você vivo.',
+        personality: 'Pacífique e metódique, conversa com pedras enquanto grava runas. Mostra afeto consertando as coisas dos outros sem avisar. Esquece o plano no meio da luta, mas nunca esquece de proteger quem está ao lado.',
+        stats: { FOR: 8, DES: 14, CON: 14, INT: 17, SAB: 12, CAR: 10 },
         details: {
-          skills: 'Enganação, Intuição, Religião, Furtividade',
-          tools: 'Dados, Ferramentas de Ladino',
-          languages: 'Comum, Anão',
-          spells: 'Truques: globos de luz, mãos mágicas, ilusão menor. Grimório (! preparadas): mãos flamejantes!, identificação!, armadura arcana, mísseis mágicos, escudo arcano!, sono.',
-          equipment: 'Adaga, foco arcano (cajado), pacote do explorador, grimório, pé de cabra, roupas comuns escuras, algibeira, t24, 15 po.',
-          personality: 'Traços: motivade, idólatre · Ideal: viva e deixe viver · Vínculo: erro mortal · Defeito: esquece os planos. (Adaptade para gênero neutro.)',
+          combat: 'PV 23 · CA 12 (15 com Armadura Arcana) · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 11 · Dados de Vida 3d6 · Bônus de Proficiência +2',
+          saves: 'FOR −1, DES +2, CON +2, INT +5, SAB +3, CAR +0 (treinadas: INT e SAB)',
+          attacks: 'Adaga +4 (1d4+2 perfurante, arremesso 6/18 m).',
+          skills: 'Arcanismo +7 ★, História +5, Investigação +5, Persuasão +2 (★ = Especialização)',
+          features: [
+            'Recuperação Arcana: recupera até 2 círculos de espaços em um Descanso Curto, 1/Descanso Longo.',
+            'Adepto de Ritual: conjura rituais direto do livro.',
+            'Acadêmique: Especialização em Arcanismo.',
+            'Proteção Arcana: ao conjurar Abjuração, cria um escudo de 9 PV que absorve dano por você.',
+          ],
+          feats: [
+            'Artifista: fabrica um item simples a cada Descanso Longo e tem 20% de desconto em itens não mágicos.',
+          ],
+          traits: 'Visão no Escuro 36 m; Resistência a dano Venenoso e Vantagem contra a condição Envenenado; Tenacidade Anã (+3 PV, já incluídos); Conhecimento de Pedras (sentir vibrações na pedra, 2/Descanso Longo).',
+          spells: 'CD 13 · ataque mágico +5 (INT) · espaços: 1º círculo ×4, 2º círculo ×2. Truques: Bolha Ácida, Proteção Contra Lâminas, Reparar. Preparadas: Armadura Arcana, Escudo Arcano, Graxa, Mísseis Mágicos, Teia, Vigor Arcano. Também no livro de magias: Detectar Magia, Queda Suave, Identificar, Disco Flutuante de Tenser, Aumentar/Reduzir, Alarme.',
+          tools: 'Ferramentas de Pedreiro, Ferramentas de Ferreiro, Ferramentas de Entalhador, Ferramentas de Oleiro.',
+          languages: 'Comum, Anão, Gnômico.',
+          equipment: '2 adagas, foco arcano (cajado), Kit de Erudito, livro de magias, túnica; Ferramentas de Pedreiro, 2 algibeiras, roupas de viagem; 37 PO.',
         },
       },
     ],
@@ -419,9 +1150,118 @@ const CLASSES_DATA = [
     primaryStats: ['DES', 'SAB'],
     description: 'Asceta disciplinado que transforma silêncio, respiração e corpo em arma precisa contra o horror.',
     characters: [
-      { id: 'monge-1', name: 'Tadeu', epithet: 'Punho-Mudo', quote: 'O medo agita o pulso; a quietude encontra a brecha.', stats: { FOR: 12, DES: 15, CON: 13, INT: 8, SAB: 14, CAR: 10 } },
-      { id: 'monge-2', name: 'Zofia', epithet: 'Do Claustro Alto', quote: 'Nem a pedra fria nem a noite longa dobram uma mente firme.', stats: { FOR: 10, DES: 14, CON: 13, INT: 12, SAB: 15, CAR: 8 } },
-      { id: 'monge-3', name: 'Marek', epithet: 'Pedra-Fria', quote: 'Meu corpo é o único templo que não pode ser saqueado.', stats: { FOR: 13, DES: 15, CON: 12, INT: 10, SAB: 14, CAR: 8 } },
+      {
+        id: 'monge-1',
+        name: 'Tadeu',
+        epithet: 'Punho-Mudo',
+        pronouns: 'ele/dele',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Combatente da Mão Espalmada',
+        race: 'Draconato (Prata)',
+        background: 'Marinheiro',
+        hp: 21,
+        ac: 15,
+        quote: 'O medo agita o pulso; a quietude encontra a brecha.',
+        personality: 'Fez voto de falar só quando for indispensável, e conversa por sinais e pela flauta. Já foi o marinheiro mais briguento do porto, e a calma de hoje é treino diário. Seu silêncio consola mais do que muito discurso.',
+        stats: { FOR: 12, DES: 17, CON: 13, INT: 10, SAB: 15, CAR: 8 },
+        details: {
+          combat: 'PV 21 · CA 15 (Defesa sem Armadura) · Iniciativa +3 · Deslocamento 12 m · Percepção Passiva 14 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR +3, DES +5, CON +1, INT +0, SAB +2, CAR −1 (treinadas: FOR e DES)',
+          attacks: 'Ataque Desarmado +5 (1d6+3 contundente); Lança +5 (1d6+3 perfurante, arremesso 6/18 m); Adaga +5 (1d6+3 perfurante, arremesso 6/18 m).',
+          skills: 'Acrobacia +5, Atletismo +3, Percepção +4, Religião +2',
+          features: [
+            'Artes Marciais: ataque desarmado extra com Ação Bônus.',
+            '3 Pontos de Foco por Descanso Curto ou Longo: Torrente de Golpes, Defesa Paciente e Passo do Vento.',
+            'Defletir Ataques: Reação reduz o dano em 1d10+6.',
+            'Metabolismo Incomum: na Iniciativa, recupera todo o Foco e 1d6+3 PV, 1/Descanso Longo.',
+            'Técnica da Mão Espalmada: cada acerto da Torrente de Golpes pode derrubar, empurrar 4,5 m ou desorientar (CD 12).',
+          ],
+          feats: [
+            'Valentão de Taverna: soco de 1d4 que rejoga resultados 1 e empurra 1,5 m; proficiência com armas improvisadas.',
+          ],
+          traits: 'Visão no Escuro 18 m; Resistência a dano Gélido; Ataque de Sopro (1d10 Gélido, CD 11, 2/Descanso Longo).',
+          tools: 'Ferramentas de Navegador, Flauta.',
+          languages: 'Comum, Dracônico, Linguagem de Sinais Comum.',
+          equipment: 'Lança, 5 adagas, flauta, Kit de Aventureiro; adaga, Ferramentas de Navegador, corda, roupas de viagem; 31 PO.',
+        },
+      },
+      {
+        id: 'monge-2',
+        name: 'Zofia',
+        epithet: 'Do Claustro Alto',
+        pronouns: 'ela/dela',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Combatente da Misericórdia',
+        race: 'Humana',
+        background: 'Guia',
+        hp: 21,
+        ac: 15,
+        quote: 'Nem a pedra fria nem a noite longa dobram uma mente firme.',
+        personality: 'Firme, compassiva e sem nenhuma ilusão sobre a morte. Usa uma máscara branca ao lutar e a tira para curar, até mesmo inimigos rendidos. É perfeccionista e trata o próprio cansaço como falha de caráter.',
+        stats: { FOR: 10, DES: 17, CON: 13, INT: 12, SAB: 15, CAR: 8 },
+        details: {
+          combat: 'PV 21 · CA 15 (Defesa sem Armadura) · Iniciativa +3 · Deslocamento 12 m · Percepção Passiva 14 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR +2, DES +5, CON +1, INT +1, SAB +2, CAR −1 (treinadas: FOR e DES)',
+          attacks: 'Ataque Desarmado +5 (1d6+3 contundente); Lança +5 (1d6+3 perfurante, arremesso 6/18 m); Adaga +5 (1d6+3 perfurante, arremesso 6/18 m).',
+          skills: 'Furtividade +5, História +3, Intuição +4, Medicina +4, Percepção +4, Religião +3, Sobrevivência +4',
+          features: [
+            'Artes Marciais: ataque desarmado extra com Ação Bônus.',
+            '3 Pontos de Foco por Descanso Curto ou Longo: Torrente de Golpes, Defesa Paciente e Passo do Vento.',
+            'Defletir Ataques: Reação reduz o dano em 1d10+6.',
+            'Metabolismo Incomum: na Iniciativa, recupera todo o Foco e 1d6+3 PV, 1/Descanso Longo.',
+            'Mão de Cura: 1 Ponto de Foco cura 1d6+2 PV com um toque.',
+            'Mão de Dolo: 1 Ponto de Foco soma 1d6+2 de dano Necrótico a um soco.',
+          ],
+          feats: [
+            'Iniciado em Magia (Druida): dois truques e uma magia de 1º círculo (já incluídos).',
+            'Curandeiro: com um Kit de Curandeiro, trata feridas em combate; rejoga resultados 1 em dados de cura.',
+          ],
+          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          spells: 'Pelo talento Iniciado em Magia (Druida, SAB): Orientação, Acudir os Moribundos; Curar Ferimentos (1 vez grátis por Descanso Longo).',
+          tools: 'Ferramentas de Cartógrafo, Suprimentos de Calígrafo, Kit de Herbalismo.',
+          languages: 'Comum, Élfico, Anão.',
+          equipment: 'Lança, 5 adagas, Suprimentos de Calígrafo, Kit de Aventureiro; arco curto, 20 flechas, Ferramentas de Cartógrafo, aljava, roupas de viagem, saco de dormir, tenda; 14 PO.',
+        },
+      },
+      {
+        id: 'monge-3',
+        name: 'Noa',
+        epithet: 'Pedra-Fria',
+        pronouns: 'elu/delu',
+        isNeutral: true,
+        level: 3,
+        subclass: 'Combatente das Sombras',
+        race: 'Gnome das Rochas',
+        background: 'Andarilho',
+        hp: 21,
+        ac: 15,
+        quote: 'Meu corpo é o único templo que não pode ser saqueado.',
+        personality: 'Pequene, imóvel e fácil de esquecer em um canto, exatamente como prefere. Entalha bichinhos de madeira e os deixa nos bolsos de quem parece triste. Não aceita ordens, só pedidos, e guarda rancor com notável organização.',
+        stats: { FOR: 10, DES: 17, CON: 13, INT: 12, SAB: 15, CAR: 8 },
+        details: {
+          combat: 'PV 21 · CA 15 (Defesa sem Armadura) · Iniciativa +3 · Deslocamento 12 m · Percepção Passiva 12 · Dados de Vida 3d8 · Bônus de Proficiência +2',
+          saves: 'FOR +2, DES +5, CON +1, INT +1, SAB +2, CAR −1 (treinadas: FOR e DES)',
+          attacks: 'Ataque Desarmado +5 (1d6+3 contundente); Lança +5 (1d6+3 perfurante, arremesso 6/18 m); Adaga +5 (1d6+3 perfurante, arremesso 6/18 m).',
+          skills: 'Acrobacia +5, Furtividade +5, História +3, Intuição +4',
+          features: [
+            'Artes Marciais: ataque desarmado extra com Ação Bônus.',
+            '3 Pontos de Foco por Descanso Curto ou Longo: Torrente de Golpes, Defesa Paciente e Passo do Vento.',
+            'Defletir Ataques: Reação reduz o dano em 1d10+6.',
+            'Metabolismo Incomum: na Iniciativa, recupera todo o Foco e 1d6+3 PV, 1/Descanso Longo.',
+            'Artes das Sombras: Visão no Escuro de 36 m no total e enxerga dentro da própria Escuridão, que pode mover a cada turno.',
+          ],
+          feats: [
+            'Sortudo: 2 Pontos de Sorte por Descanso Longo para ter Vantagem ou impor Desvantagem.',
+          ],
+          traits: 'Visão no Escuro 18 m; Vantagem em salvaguardas de INT, SAB e CAR.',
+          spells: 'Linhagem gnômica (SAB): Prestidigitação Arcana, Reparar. Artes das Sombras (SAB): Ilusão Menor; Escuridão por 1 Ponto de Foco.',
+          tools: 'Ferramentas de Ladrão, Ferramentas de Entalhador.',
+          languages: 'Comum, Gnômico, Goblin.',
+          equipment: 'Lança, 5 adagas, Ferramentas de Entalhador, Kit de Aventureiro; 2 adagas, Ferramentas de Ladrão, baralho, 2 algibeiras, roupas de viagem, saco de dormir; 27 PO.',
+        },
+      },
     ],
   },
   {
@@ -429,19 +1269,242 @@ const CLASSES_DATA = [
     primaryStats: ['FOR', 'CAR'],
     description: 'Cavaleiro vinculado a um voto solene. Seu aço sagrado corta a escuridão onde a coragem dos demais vacila.',
     characters: [
-      { id: 'paladino-1', name: 'Dama Isolda', epithet: 'Da Aurora', quote: 'Se eu cair aqui, que seja de frente e com o juramento intacto.', stats: { FOR: 15, DES: 8, CON: 13, INT: 10, SAB: 12, CAR: 14 } },
-      { id: 'paladino-2', name: 'Godfrey', epithet: 'Juramento-Pálido', quote: 'Prometi guardar este caminho, mesmo que o sol nunca mais volte.', stats: { FOR: 14, DES: 10, CON: 13, INT: 8, SAB: 12, CAR: 15 } },
-      { id: 'paladino-3', name: 'Estêvão', epithet: 'Cruz-de-Ferro', quote: 'A misericórdia tem hora; diante da maldição, cabe apenas a justiça.', stats: { FOR: 15, DES: 8, CON: 14, INT: 10, SAB: 12, CAR: 13 } },
+      {
+        id: 'paladino-1',
+        name: 'Dama Isolda',
+        epithet: 'Da Aurora',
+        pronouns: 'ela/dela',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Juramento da Devoção',
+        race: 'Aasimar',
+        background: 'Nobre',
+        hp: 25,
+        ac: 18,
+        quote: 'Se eu cair aqui, que seja de frente e com o juramento intacto.',
+        personality: 'Nobre no berço e no trato, cumpre a palavra dada mesmo quando custa caro. Inspira confiança imediata, embora seja dura demais consigo mesma. Canta baixinho ao polir a armadura e fica vermelha se alguém escuta.',
+        stats: { FOR: 17, DES: 10, CON: 13, INT: 8, SAB: 12, CAR: 15 },
+        details: {
+          combat: 'PV 25 · CA 18 · Iniciativa +0 · Deslocamento 9 m · Percepção Passiva 11 · Dados de Vida 3d10 · Bônus de Proficiência +2',
+          saves: 'FOR +3, DES +0, CON +1, INT −1, SAB +3, CAR +4 (treinadas: SAB e CAR)',
+          attacks: 'Espada Longa +5 (1d8+3 cortante); Azagaia +5 (1d6+3 perfurante, arremesso 9/36 m).',
+          skills: 'Atletismo +5, História +1, Intimidação +4, Intuição +3, Medicina +3, Persuasão +4, Religião +1',
+          features: [
+            'Estilo de Luta: Protetivo (usa o escudo para impor Desvantagem em ataques contra aliados vizinhos).',
+            'Mãos Consagradas: reserva de 15 PV de cura por Descanso Longo.',
+            'Destruição Divina: 1 uso grátis por Descanso Longo.',
+            'Canalizar Divindade 2 usos (recupera 1 no Descanso Curto): inclui Sentido Divino.',
+            'Arma Sagrada: Canalizar Divindade soma +2 aos ataques por 10 minutos, com dano Radiante opcional e luz.',
+            'Maestria em Arma: Espada Longa (Drenar), Azagaia (Lentidão).',
+          ],
+          feats: [
+            'Habilidoso: três proficiências extras (já incluídas na ficha).',
+          ],
+          traits: 'Visão no Escuro 18 m; Resistência a dano Necrótico e Radiante; Mãos Curativas (cura 2d4 PV, 1/Descanso Longo); Revelação Celestial (transforma-se por 1 minuto e causa +2 de dano, 1/Descanso Longo).',
+          spells: 'CD 12 · ataque mágico +4 (CAR) · espaços: 1º círculo ×3. Preparadas: Bênção, Curar Ferimentos, Comando, Heroísmo. Sempre preparadas: Destruição Divina, Escudo da Fé, Proteção Contra o Bem e o Mal. Traço de aasimar (CAR): Luz.',
+          tools: 'Xadrez-do-Dragão.',
+          languages: 'Comum, Élfico, Dracônico.',
+          equipment: 'Cota de malha, escudo, espada longa, 6 azagaias, símbolo sagrado, Kit de Sacerdote; xadrez-do-Dragão, perfume, roupas finas; 38 PO.',
+        },
+      },
+      {
+        id: 'paladino-2',
+        name: 'Godfrey',
+        epithet: 'Juramento-Pálido',
+        pronouns: 'ele/dele',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Juramento da Vingança',
+        race: 'Humano',
+        background: 'Soldado',
+        hp: 34,
+        ac: 18,
+        quote: 'Prometi guardar este caminho, mesmo que o sol nunca mais volte.',
+        personality: 'Veterano cansado que segue em pé por pura promessa. Fala pouco do passado, dorme mal e acorda pronto. É severo com os cruéis, paciente com os assustados e secretamente louco por torta de maçã.',
+        stats: { FOR: 17, DES: 10, CON: 14, INT: 8, SAB: 12, CAR: 14 },
+        details: {
+          combat: 'PV 34 · CA 18 · Iniciativa +0 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d10 · Bônus de Proficiência +2',
+          saves: 'FOR +3, DES +0, CON +2, INT −1, SAB +3, CAR +4 (treinadas: SAB e CAR)',
+          attacks: 'Espada Longa +5 (1d8+5 cortante); Azagaia +5 (1d6+3 perfurante, arremesso 9/36 m).',
+          skills: 'Atletismo +5, Intimidação +4, Intuição +3, Percepção +3, Religião +1',
+          features: [
+            'Estilo de Luta: Duelismo (+2 de dano com arma em uma mão, já incluído).',
+            'Mãos Consagradas: reserva de 15 PV de cura por Descanso Longo.',
+            'Destruição Divina: 1 uso grátis por Descanso Longo.',
+            'Canalizar Divindade 2 usos (recupera 1 no Descanso Curto): inclui Sentido Divino.',
+            'Voto de Inimizade: Canalizar Divindade dá Vantagem nos ataques contra um inimigo por 1 minuto.',
+            'Maestria em Arma: Espada Longa (Drenar), Azagaia (Lentidão).',
+          ],
+          feats: [
+            'Atacante Selvagem: 1 vez por turno, joga o dano da arma duas vezes e escolhe o melhor.',
+            'Vigoroso: +6 PV máximos (já incluídos).',
+          ],
+          traits: 'Eficiente (Inspiração Heroica após cada Descanso Longo).',
+          spells: 'CD 12 · ataque mágico +4 (CAR) · espaços: 1º círculo ×3. Preparadas: Favor Divino, Curar Ferimentos, Duelo Compelido, Destruição Colérica. Sempre preparadas: Destruição Divina, Marca do Predador, Perdição.',
+          tools: 'Baralho.',
+          languages: 'Comum, Anão, Orc.',
+          equipment: 'Cota de malha, escudo, espada longa, 6 azagaias, símbolo sagrado, Kit de Sacerdote; lança, arco curto, 20 flechas, Kit de Curandeiro, baralho, aljava, roupas de viagem; 23 PO.',
+        },
+      },
+      {
+        id: 'paladino-3',
+        name: 'Auren',
+        epithet: 'Cruz-de-Ferro',
+        pronouns: 'elu/delu',
+        isNeutral: true,
+        level: 3,
+        subclass: 'Juramento dos Anciões',
+        race: 'Tiferine (Legado Infernal)',
+        background: 'Artista',
+        hp: 25,
+        ac: 18,
+        quote: 'Dizem que nasci das trevas. Por isso aprendi a acender velas.',
+        personality: 'Radiante e teimose, decidiu que sua origem não escreve seu destino. Planta flores nos chifres da armadura e toca alaúde nas noites ruins. Perdoa rápido demais, menos a si mesme.',
+        stats: { FOR: 17, DES: 10, CON: 13, INT: 8, SAB: 12, CAR: 15 },
+        details: {
+          combat: 'PV 25 · CA 18 · Iniciativa +0 · Deslocamento 9 m · Percepção Passiva 11 · Dados de Vida 3d10 · Bônus de Proficiência +2',
+          saves: 'FOR +3, DES +0, CON +1, INT −1, SAB +3, CAR +4 (treinadas: SAB e CAR)',
+          attacks: 'Espada Longa +5 (1d8+3 cortante); Azagaia +5 (1d6+3 perfurante, arremesso 9/36 m).',
+          skills: 'Acrobacia +2, Atuação +4, Medicina +3, Persuasão +4',
+          features: [
+            'Estilo de Luta: Interceptação (Reação para reduzir em 1d10+2 o dano sofrido por um aliado vizinho).',
+            'Mãos Consagradas: reserva de 15 PV de cura por Descanso Longo.',
+            'Destruição Divina: 1 uso grátis por Descanso Longo.',
+            'Canalizar Divindade 2 usos (recupera 1 no Descanso Curto): inclui Sentido Divino.',
+            'A Ira da Natureza: Canalizar Divindade prende inimigos a até 4,5 m com videiras espectrais (salvaguarda de Força, CD 12).',
+            'Maestria em Arma: Espada Longa (Drenar), Azagaia (Lentidão).',
+          ],
+          feats: [
+            'Músico: após um descanso, uma canção dá Inspiração Heroica a 2 aliados.',
+          ],
+          traits: 'Visão no Escuro 18 m; Resistência a dano Ígneo (legado infernal).',
+          spells: 'CD 12 · ataque mágico +4 (CAR) · espaços: 1º círculo ×3. Preparadas: Bênção, Curar Ferimentos, Comando, Destruição Cauterizante. Sempre preparadas: Destruição Divina, Falar com Animais, Golpe Constritor. Legado ínfero (CAR): Raio de Fogo, Taumaturgia; Repreensão Diabólica (1 vez grátis por Descanso Longo).',
+          tools: 'Alaúde, Flauta, Lira, Violino.',
+          languages: 'Comum, Élfico, Anão.',
+          equipment: 'Cota de malha, escudo, espada longa, 6 azagaias, símbolo sagrado, Kit de Sacerdote; alaúde, espelho, 2 fantasias, perfume, roupas de viagem; 20 PO.',
+        },
+      },
     ],
   },
   {
     id: 'patrulheiro', roman: 'XII', name: 'Patrulheiro', role: 'Especialista',
     primaryStats: ['DES', 'SAB'],
-    description: 'Caçador solitário das florestas enevoadas, especialista em rastros, emboscadas e sobrevivência implacável.',
+    description: 'Caçador das florestas enevoadas (o “Guardião” do Livro do Jogador 2024), especialista em rastros, emboscadas e sobrevivência implacável.',
     characters: [
-      { id: 'patrulheiro-1', name: 'Lúcia', epithet: 'Rastro-de-Lobo', quote: 'O sangue na neve seca devagar — e sempre aponta o covil.', stats: { FOR: 10, DES: 15, CON: 13, INT: 12, SAB: 14, CAR: 8 } },
-      { id: 'patrulheiro-2', name: 'Gregor', epithet: 'Do Pinhal Negro', quote: 'Não acenda fogueira à noite se quiser ver o próximo dia.', stats: { FOR: 13, DES: 14, CON: 12, INT: 10, SAB: 15, CAR: 8 } },
-      { id: 'patrulheiro-3', name: 'Tomás', epithet: 'Arco-de-Teixo', quote: 'Uma flecha bem posta poupa dez golpes no escuro.', stats: { FOR: 12, DES: 15, CON: 13, INT: 8, SAB: 14, CAR: 10 } },
+      {
+        id: 'patrulheiro-1',
+        name: 'Lúcia',
+        epithet: 'Rastro-de-Lobo',
+        pronouns: 'ela/dela',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Senhor das Feras',
+        race: 'Pequenina',
+        background: 'Guia',
+        hp: 25,
+        ac: 15,
+        quote: 'O sangue na neve seca devagar, e sempre aponta o covil.',
+        personality: 'Miúda, destemida e inseparável de Cinza, a loba que monta como se fosse um pônei. Fala com animais em tom normal e com nobres em tom de bronca. Tem riso fácil, faro excelente e zero senso de perigo.',
+        stats: { FOR: 12, DES: 17, CON: 13, INT: 8, SAB: 15, CAR: 10 },
+        details: {
+          combat: 'PV 25 · CA 15 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 14 · Dados de Vida 3d10 · Bônus de Proficiência +2',
+          saves: 'FOR +3, DES +5, CON +1, INT −1, SAB +2, CAR +0 (treinadas: FOR e DES)',
+          attacks: 'Arco Longo +7 (1d8+3 perfurante, 45/180 m); Espada Curta +5 (1d6+3 perfurante); Cimitarra +5 (1d6+3 cortante).',
+          skills: 'Furtividade +5, Lidar com Animais +4, Natureza +1, Percepção +4, Sobrevivência +6 ★ (★ = Especialização)',
+          features: [
+            'Estilo de Luta: Arquearia (+2 para acertar com arcos, já incluído).',
+            'Inimigo Favorito: Marca do Predador grátis 2/Descanso Longo.',
+            'Explorador Hábil: uma Especialização e dois idiomas extras.',
+            'Companheiro Primal: loba Cinza (Fera da Terra), CA 15, PV 20, mordida +4 (1d8+4), +1d6 e derruba após correr 6 m; age com sua Ação Bônus.',
+            'Maestria em Arma: Arco Longo (Lentidão), Espada Curta (Afligir).',
+          ],
+          feats: [
+            'Iniciado em Magia (Druida): dois truques e uma magia de 1º círculo (já incluídos).',
+          ],
+          traits: 'Sorte (joga de novo todo 1 no d20); Vantagem contra a condição Amedrontado; passa pelo espaço de criaturas maiores; Furtividade Natural (esconde-se atrás de criaturas maiores).',
+          spells: 'CD 12 · ataque mágico +4 (SAB) · espaços: 1º círculo ×3. Preparadas: Bom Fruto, Emaranhar, Amizade Animal, Golpe Constritor. Sempre preparadas: Marca do Predador. Pelo talento Iniciado em Magia (Druida, SAB): Orientação, Fagulha Estelar; Curar Ferimentos (1 vez grátis por Descanso Longo).',
+          tools: 'Ferramentas de Cartógrafo.',
+          languages: 'Comum, Pequenino, Élfico, Orc, Silvestre.',
+          equipment: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, foco druídico (ramo de visco), Kit de Aventureiro; arco curto, 20 flechas, Ferramentas de Cartógrafo, aljava, roupas de viagem, saco de dormir, tenda; 10 PO.',
+        },
+      },
+      {
+        id: 'patrulheiro-2',
+        name: 'Gregor',
+        epithet: 'Do Pinhal Negro',
+        pronouns: 'ele/dele',
+        isNeutral: false,
+        level: 3,
+        subclass: 'Vigilante das Sombras',
+        race: 'Anão',
+        background: 'Criminoso',
+        hp: 31,
+        ac: 15,
+        quote: 'Não acenda fogueira à noite se quiser ver o próximo dia.',
+        personality: 'Ex-contrabandista paranoico que transformou a paranoia em profissão. Dorme sentado, come frio e conhece cada trilha do pinhal pelo cheiro. Reclama do grupo o tempo inteiro e é sempre o último a recuar.',
+        stats: { FOR: 12, DES: 17, CON: 14, INT: 8, SAB: 14, CAR: 10 },
+        details: {
+          combat: 'PV 31 · CA 15 · Iniciativa +7 · Deslocamento 9 m · Percepção Passiva 14 · Dados de Vida 3d10 · Bônus de Proficiência +2',
+          saves: 'FOR +3, DES +5, CON +2, INT −1, SAB +2, CAR +0 (treinadas: FOR e DES)',
+          attacks: 'Espada Curta +5 (1d6+3 perfurante); Cimitarra +5 (1d6+3 cortante); Arco Longo +5 (1d8+3 perfurante, 45/180 m).',
+          skills: 'Atletismo +3, Furtividade +7 ★, Percepção +4, Prestidigitação +5, Sobrevivência +4 (★ = Especialização)',
+          features: [
+            'Estilo de Luta: Combate com Duas Armas (soma o modificador ao dano do segundo ataque).',
+            'Inimigo Favorito: Marca do Predador grátis 2/Descanso Longo.',
+            'Explorador Hábil: uma Especialização e dois idiomas extras.',
+            'Emboscador das Sombras: +2 na Iniciativa (já incluído), +3 m no primeiro turno e +2d6 de dano Psíquico em um acerto, 2/Descanso Longo.',
+            'Visão Umbrosa: invisível na Escuridão para quem depende de Visão no Escuro.',
+            'Maestria em Arma: Espada Curta (Afligir), Cimitarra (Ágil).',
+          ],
+          feats: [
+            'Alerta: soma +2 na Iniciativa e pode trocá-la com a de um aliado.',
+          ],
+          traits: 'Visão no Escuro 36 m; Resistência a dano Venenoso e Vantagem contra a condição Envenenado; Tenacidade Anã (+3 PV, já incluídos); Conhecimento de Pedras (sentir vibrações na pedra, 2/Descanso Longo); alcance total da Visão no Escuro: 54 m, pela Visão Umbrosa.',
+          spells: 'CD 12 · ataque mágico +4 (SAB) · espaços: 1º círculo ×3. Preparadas: Curar Ferimentos, Golpe Constritor, Névoa Obscurecente, Passos Largos. Sempre preparadas: Marca do Predador, Disfarçar-se.',
+          tools: 'Ferramentas de Ladrão.',
+          languages: 'Comum, Anão, Goblin, Élfico, Subcomum.',
+          equipment: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, foco druídico (ramo de visco), Kit de Aventureiro; 2 adagas, Ferramentas de Ladrão, 2 algibeiras, pé de cabra, roupas de viagem; 23 PO.',
+        },
+      },
+      {
+        id: 'patrulheiro-3',
+        name: 'Yael',
+        epithet: 'Arco-de-Teixo',
+        pronouns: 'elu/delu',
+        isNeutral: true,
+        level: 3,
+        subclass: 'Andarilho Feérico',
+        race: 'Draconate (Verde)',
+        background: 'Andarilho',
+        hp: 25,
+        ac: 15,
+        quote: 'Uma flecha bem posta poupa dez golpes no escuro.',
+        personality: 'Voltou de um passeio de uma tarde em Faéria e descobriu que dez anos tinham passado. Desde então vive sem pressa, com um encanto meio triste e uma mira assustadora. Guarda promessas como quem guarda relíquias.',
+        stats: { FOR: 12, DES: 17, CON: 13, INT: 8, SAB: 15, CAR: 10 },
+        details: {
+          combat: 'PV 25 · CA 15 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 16 · Dados de Vida 3d10 · Bônus de Proficiência +2',
+          saves: 'FOR +3, DES +5, CON +1, INT −1, SAB +2, CAR +0 (treinadas: FOR e DES)',
+          attacks: 'Arco Longo +7 (1d8+3 perfurante, 45/180 m); Espada Curta +5 (1d6+3 perfurante); Cimitarra +5 (1d6+3 cortante).',
+          skills: 'Atletismo +3, Furtividade +5, Intuição +4, Percepção +6 ★, Persuasão +4, Sobrevivência +4 (★ = Especialização)',
+          features: [
+            'Estilo de Luta: Arquearia (+2 para acertar com arcos, já incluído).',
+            'Inimigo Favorito: Marca do Predador grátis 2/Descanso Longo.',
+            'Explorador Hábil: uma Especialização e dois idiomas extras.',
+            'Golpes Terríveis: +1d4 de dano Psíquico, 1 vez por turno.',
+            'Glamour Transcendental: +2 em todos os testes de Carisma (já incluído em Persuasão).',
+            'Dádiva de Faéria: flores desabrocham na cabeça a cada amanhecer.',
+            'Maestria em Arma: Arco Longo (Lentidão), Espada Curta (Afligir).',
+          ],
+          feats: [
+            'Sortudo: 2 Pontos de Sorte por Descanso Longo para ter Vantagem ou impor Desvantagem.',
+          ],
+          traits: 'Visão no Escuro 18 m; Resistência a dano Venenoso; Ataque de Sopro (1d10 Venenoso, CD 11, 2/Descanso Longo).',
+          spells: 'CD 12 · ataque mágico +4 (SAB) · espaços: 1º círculo ×3. Preparadas: Curar Ferimentos, Saraivada de Espinhos, Emaranhar, Detectar Magia. Sempre preparadas: Marca do Predador, Enfeitiçar Pessoa.',
+          tools: 'Ferramentas de Ladrão.',
+          languages: 'Comum, Dracônico, Élfico, Gnômico, Silvestre.',
+          equipment: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, foco druídico (ramo de visco), Kit de Aventureiro; 2 adagas, Ferramentas de Ladrão, baralho, 2 algibeiras, roupas de viagem, saco de dormir; 23 PO.',
+        },
+      },
     ],
   },
 ];
@@ -1181,29 +2244,55 @@ function renderCharMetaPills(char) {
     const neutralCls = char.isNeutral ? ' is-neutral' : '';
     pills.push(`<span class="meta-pill is-pronoun${neutralCls}">${escapeHtml(char.pronouns)}</span>`);
   }
+  if (char.level) pills.push(`<span class="meta-pill tabular">Nível ${char.level}</span>`);
   if (char.race) pills.push(`<span class="meta-pill">${escapeHtml(char.race)}</span>`);
   if (char.hp) pills.push(`<span class="meta-pill tabular">${char.hp} PV</span>`);
-  if (char.sheetRef) pills.push(`<span class="meta-pill">${escapeHtml(char.sheetRef)}</span>`);
+  if (char.ac) pills.push(`<span class="meta-pill tabular">CA ${char.ac}</span>`);
+  if (char.subclass) pills.push(`<span class="meta-pill">${escapeHtml(char.subclass)}</span>`);
+  if (char.background) pills.push(`<span class="meta-pill">${escapeHtml(char.background)}</span>`);
   if (!pills.length) return '';
   return `<div class="char-meta-row">${pills.join('')}</div>`;
+}
+
+function renderCharPersonality(char) {
+  if (!char.personality) return '';
+  return `
+    <div class="char-personality">
+      <strong>Personalidade</strong>
+      <p>${escapeHtml(char.personality)}</p>
+    </div>
+  `;
+}
+
+function renderSheetItem(label, value) {
+  if (!value || value.length === 0) return '';
+  const body = Array.isArray(value)
+    ? `<ul>${value.map((v) => `<li>${escapeHtml(v)}</li>`).join('')}</ul>`
+    : escapeHtml(value);
+  return `<div class="sheet-detail-item full-span"><strong>${label}</strong>${body}</div>`;
 }
 
 function renderCharSheetDetails(char) {
   if (!char.details) return '';
   const d = char.details;
   const items = [
-    d.skills ? `<div class="sheet-detail-item"><strong>Perícias</strong>${escapeHtml(d.skills)}</div>` : '',
-    d.tools ? `<div class="sheet-detail-item"><strong>Ferramentas</strong>${escapeHtml(d.tools)}</div>` : '',
-    d.languages ? `<div class="sheet-detail-item full-span"><strong>Idiomas</strong>${escapeHtml(d.languages)}</div>` : '',
-    d.spells ? `<div class="sheet-detail-item full-span"><strong>Truques e Magias</strong>${escapeHtml(d.spells)}</div>` : '',
-    d.equipment ? `<div class="sheet-detail-item full-span"><strong>Equipamento Inicial</strong>${escapeHtml(d.equipment)}</div>` : '',
-    d.personality ? `<div class="sheet-detail-item full-span"><strong>Personalidade</strong>${escapeHtml(d.personality)}</div>` : '',
-  ].filter(Boolean).join('');
+    renderSheetItem('Combate', d.combat),
+    renderSheetItem('Salvaguardas', d.saves),
+    renderSheetItem('Ataques', d.attacks),
+    renderSheetItem('Perícias', d.skills),
+    renderSheetItem('Características de Classe', d.features),
+    renderSheetItem('Truques e Magias', d.spells),
+    renderSheetItem('Talentos', d.feats),
+    renderSheetItem('Traços da Espécie', d.traits),
+    renderSheetItem('Ferramentas e Instrumentos', d.tools),
+    renderSheetItem('Idiomas', d.languages),
+    renderSheetItem('Equipamento Inicial', d.equipment),
+  ].join('');
 
   return `
     <div class="sheet-details-box">
       <div class="stats-header" style="margin-bottom: 4px;">
-        <span>Detalhes da Ficha (Nível 1${char.sheetRef ? ` · ${escapeHtml(char.sheetRef)}` : ''})</span>
+        <span>Ficha Completa${char.level ? ` (Nível ${char.level})` : ''}</span>
       </div>
       <div class="sheet-details-grid">${items}</div>
     </div>
@@ -1294,6 +2383,7 @@ function renderCharactersView() {
               </div>
 
               <blockquote class="char-quote">“${char.quote}”</blockquote>
+              ${renderCharPersonality(char)}
 
               <div>
                 <div class="stats-header">
@@ -1304,6 +2394,13 @@ function renderCharactersView() {
                   ${renderStatsRows(char.stats)}
                 </div>
               </div>
+
+              ${char.details ? `
+                <details class="sheet-toggle">
+                  <summary>Ver ficha completa</summary>
+                  ${renderCharSheetDetails(char)}
+                </details>
+              ` : ''}
 
               <div class="card-actions">
                 <button
@@ -1351,7 +2448,10 @@ function chooseCharacter(classId, characterId) {
     wrap?.insertAdjacentHTML('beforeend', getWaxSealSvg(true));
   }
 
-  if (char) showToast(`${char.name} foi selado pelas Brumas!`);
+  if (char) {
+    const sealed = { 'ela/dela': 'selada', 'elu/delu': 'selade' }[char.pronouns] || 'selado';
+    showToast(`${char.name} foi ${sealed} pelas Brumas!`);
+  }
 
   setTimeout(() => {
     switchTab('selected');
@@ -1415,6 +2515,7 @@ function renderSelectedView() {
         <div class="selected-info">
           ${renderCharMetaPills(char)}
           <blockquote class="char-quote" style="font-size: 1.08rem;">“${char.quote}”</blockquote>
+          ${renderCharPersonality(char)}
 
           <div>
             <div class="stats-header" style="margin-bottom: 8px;">
@@ -1766,14 +2867,23 @@ function copyCharacterSummary() {
   ).join(' | ');
 
   const text = [
-    `${char.name} — ${char.epithet} (${cls.name} · ${cls.role})${char.sheetRef ? ` [${char.sheetRef}]` : ''}`,
-    char.pronouns || char.race || char.hp
-      ? [char.pronouns, char.race, char.hp ? `${char.hp} PV` : ''].filter(Boolean).join(' · ')
+    `${char.name} — ${char.epithet} (${cls.name}${char.level ? ` nível ${char.level}` : ''}${char.subclass ? ` · ${char.subclass}` : ''})`,
+    char.pronouns || char.race || char.background
+      ? [char.pronouns, char.race, char.background].filter(Boolean).join(' · ')
       : '',
     `"${char.quote}"`,
+    char.personality ? `Personalidade: ${char.personality}` : '',
     `Atributos: ${statsLine}`,
+    char.details?.combat ? `Combate: ${char.details.combat}` : '',
+    char.details?.saves ? `Salvaguardas: ${char.details.saves}` : '',
+    char.details?.attacks ? `Ataques: ${char.details.attacks}` : '',
     char.details?.skills ? `Perícias: ${char.details.skills}` : '',
+    char.details?.features ? `Características: ${char.details.features.join(' ')}` : '',
     char.details?.spells ? `Magias: ${char.details.spells}` : '',
+    char.details?.feats ? `Talentos: ${char.details.feats.join(' ')}` : '',
+    char.details?.traits ? `Traços da espécie: ${char.details.traits}` : '',
+    char.details?.tools ? `Ferramentas: ${char.details.tools}` : '',
+    char.details?.languages ? `Idiomas: ${char.details.languages}` : '',
     char.details?.equipment ? `Equipamento: ${char.details.equipment}` : '',
   ].filter(Boolean).join('\n');
 

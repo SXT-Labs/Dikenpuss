@@ -1384,6 +1384,49 @@ main {
   }
 }
 
+.sheet-detail-item ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.sheet-detail-item li + li {
+  margin-top: 4px;
+}
+
+.char-personality {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.char-personality strong {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brass);
+  margin-bottom: 2px;
+}
+
+.char-personality p {
+  margin: 0;
+}
+
+.sheet-toggle summary {
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--brass);
+  padding: 8px 0;
+}
+
+.sheet-toggle summary:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
 .char-quote {
   font-family: var(--font-body);
   font-style: italic;
