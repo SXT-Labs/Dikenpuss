@@ -1328,6 +1328,78 @@
       margin-top: 2px;
     }
 
+    .char-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .meta-pill {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink-secondary);
+      border: 1px solid rgba(214, 174, 101, 0.24);
+      background: rgba(214, 174, 101, 0.06);
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+
+    .meta-pill.is-pronoun {
+      color: var(--brass);
+      border-color: var(--brass-strong);
+      background: rgba(214, 174, 101, 0.1);
+    }
+
+    .meta-pill.is-neutral {
+      color: #f4dfba;
+      border-color: rgba(201, 56, 66, 0.75);
+      background: rgba(158, 37, 46, 0.25);
+    }
+
+    .sheet-details-box {
+      border: 1px solid var(--brass-line);
+      background: rgba(10, 8, 9, 0.56);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+    }
+
+    .sheet-details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+      margin-top: 8px;
+    }
+
+    .sheet-detail-item {
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .sheet-detail-item.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .sheet-detail-item strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brass);
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .sheet-details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .char-quote {
       font-family: var(--font-body);
       font-style: italic;
@@ -2347,10 +2419,10 @@ service cloud.firestore {
       "bruxo-2": "", // Catarina — Pacto-de-Cinzas
       "bruxo-3": "", // Viktor — Mão-de-Corvo
 
-      // Clérigo
-      "clerigo-1": "", // Irmã Agnes — Do Alvorecer
-      "clerigo-2": "", // Frei Baltazar — Da Candeia
-      "clerigo-3": "", // Helena — Sino-de-Prata
+      // Clérigo (PDF Taverna Caneca Furada)
+      "clerigo-1": "", // Euphemia Greenbottle — Ficha #489 (ela/dela)
+      "clerigo-2": "", // Barendd Holderhek — Ficha #515 (ele/dele)
+      "clerigo-3": "", // Enialis Meliamne — Ficha #463 (elu/delu)
 
       // Druida
       "druida-1": "", // Bóris — Raiz-Torta
@@ -2362,20 +2434,20 @@ service cloud.firestore {
       "feiticeiro-2": "", // Sofia — Neblina-Alva
       "feiticeiro-3": "", // Emil — Tempestade-Muda
 
-      // Guerreiro
-      "guerreiro-1": "", // Sor Henrik — Da Torre Cinza
-      "guerreiro-2": "", // Marta — Lâmina-Curta
-      "guerreiro-3": "", // Oswaldo — Escudo-Roto
+      // Guerreiro (PDF Taverna Caneca Furada)
+      "guerreiro-1": "", // Seraphina Falone — Ficha #469 (ela/dela)
+      "guerreiro-2": "", // Evendur Evenwood — Ficha #480 (ele/dele)
+      "guerreiro-3": "", // Geth Galanodel — Ficha #465 (elu/delu)
 
-      // Ladino
-      "ladino-1": "", // Vlasta — Passo-de-Gato
-      "ladino-2": "", // Rado — Chaves-Frias
-      "ladino-3": "", // Sônia — Do Beco Estreito
+      // Ladino (PDF Taverna Caneca Furada)
+      "ladino-1": "", // Meriele Amastacia — Ficha #501 (ela/dela)
+      "ladino-2": "", // Thoradin Ungart — Ficha #492 (ele/dele)
+      "ladino-3": "", // Rowan Evenwood — Ficha #452 (elu/delu)
 
-      // Mago
-      "mago-1": "", // Aloisio — Tinta-Seca
-      "mago-2": "", // Beatriz — Do Arquivo Velho
-      "mago-3": "", // Konrad — Vela-Gasta
+      // Mago (PDF Taverna Caneca Furada)
+      "mago-1": "", // Jhessail Greycastle — Ficha #488 (ela/dela)
+      "mago-2": "", // Ander Liadon — Ficha #478 (ele/dele)
+      "mago-3": "", // Dagnal Brushgather — Ficha #494 (elu/delu)
 
       // Monge
       "monge-1": "", // Tadeu — Punho-Mudo
@@ -2432,9 +2504,69 @@ service cloud.firestore {
         primaryStats: ['SAB', 'CON'],
         description: 'Servo da fé que sustenta os feridos e ergue o símbolo sagrado contra o desespero e os mortos-vivos.',
         characters: [
-          { id: 'clerigo-1', name: 'Irmã Agnes', epithet: 'Do Alvorecer', quote: 'A luz pode ser fraca aqui, mas nunca deixa de queimar as trevas.', stats: { FOR: 10, DES: 8, CON: 14, INT: 12, SAB: 15, CAR: 13 } },
-          { id: 'clerigo-2', name: 'Frei Baltazar', epithet: 'Da Candeia', quote: 'Carrego óleo bento, uma prece curta e um martelo pesado.', stats: { FOR: 13, DES: 8, CON: 14, INT: 10, SAB: 15, CAR: 12 } },
-          { id: 'clerigo-3', name: 'Helena', epithet: 'Sino-de-Prata', quote: 'Que meus passos devolvam a paz a quem a morte recusou.', stats: { FOR: 10, DES: 12, CON: 13, INT: 8, SAB: 15, CAR: 14 } },
+          {
+            id: 'clerigo-1',
+            name: 'Euphemia Greenbottle',
+            epithet: 'Clériga de Chauntea · ex-Soldado (Oficial)',
+            pronouns: 'ela/dela',
+            isNeutral: false,
+            sheetRef: 'Ficha #489',
+            race: 'Halfling (Robusto)',
+            hp: 10,
+            background: 'ex-Soldado (Oficial)',
+            quote: 'Pelo bem maior e pelos meus irmãos de armas, ninguém fica para trás.',
+            stats: { FOR: 14, DES: 8, CON: 14, INT: 13, SAB: 16, CAR: 13 },
+            details: {
+              skills: 'Atletismo, História, Intuição, Intimidação',
+              tools: 'Jogo dos três dragões, Veículos (Terrestres)',
+              languages: 'Comum, Halfling',
+              spells: 'Truques: luz, resistência, chama sagrada. Preparadas: bênção, curar ferimentos, detectar magia, palavra curativa, infligir ferimentos, escudo da fé.',
+              equipment: 'Maça, cota de malhas, lança, pacote do sacerdote, escudo, símbolo sagrado (amuleto), insígnia de patente, troféu de inimigo caído, baralho de cartas, roupas comuns, algibeira, t44, 10 po.',
+              personality: 'Traços: otimista, reservada · Ideal: bem maior · Vínculo: irmãos de armas · Defeito: julgadora.',
+            },
+          },
+          {
+            id: 'clerigo-2',
+            name: 'Barendd Holderhek',
+            epithet: 'Clérigo de Demeter · ex-Sábio (Bibliotecário)',
+            pronouns: 'ele/dele',
+            isNeutral: false,
+            sheetRef: 'Ficha #515',
+            race: 'Anão (Montanha)',
+            hp: 10,
+            background: 'ex-Sábio (Bibliotecário)',
+            quote: 'Não julgo promessas, julgo ações — e protejo este texto com o meu martelo.',
+            stats: { FOR: 16, DES: 7, CON: 15, INT: 9, SAB: 17, CAR: 13 },
+            details: {
+              skills: 'Arcanismo, História, Intuição, Religião',
+              tools: '—',
+              languages: 'Comum, Anão, Gnomo, Orc',
+              spells: 'Truques: luz, chama sagrada, taumaturgia. Preparadas: bênção, comando, curar ferimentos, palavra curativa, santuário, escudo da fé.',
+              equipment: 'Martelo de guerra, cota de malhas, azagaia, pacote do explorador, escudo, símbolo sagrado (emblema), tinta escura, pena, faca pequena, carta de colega morto, roupas comuns, algibeira, t71, 10 po.',
+              personality: 'Traços: julga pelas ações, mente aberta · Ideal: crescimento pessoal · Vínculo: protetor de texto · Defeito: estuda demônios.',
+            },
+          },
+          {
+            id: 'clerigo-3',
+            name: 'Enialis Meliamne',
+            epithet: 'Clérigue de Lathander · ex-Soldade (Infantaria)',
+            pronouns: 'elu/delu',
+            isNeutral: true,
+            sheetRef: 'Ficha #463',
+            race: 'Elfe (Floresta)',
+            hp: 10,
+            background: 'ex-Soldade (Infantaria)',
+            quote: 'Mantenho a fé na lógica e na aurora: enquanto eu estiver de pé, não abandono ninguém.',
+            stats: { FOR: 15, DES: 10, CON: 15, INT: 6, SAB: 17, CAR: 15 },
+            details: {
+              skills: 'Atletismo, Intuição, Intimidação, Medicina, Percepção',
+              tools: 'Xadrez do Dragão, Veículos (Terrestres)',
+              languages: 'Comum, Élfico',
+              spells: 'Truques: luz, resistência, estabilizar. Preparadas: bênção, comando, curar ferimentos, palavra curativa, infligir ferimentos, escudo da fé.',
+              equipment: 'Maça, cota de malhas, azagaia, pacote do explorador, escudo, símbolo sagrado (emblema), insígnia de patente, troféu de inimigo caído, dados de osso, roupas comuns, algibeira, t8, 10 po.',
+              personality: 'Traços: confiante, fala com palavras polissilábicas · Ideal: lógica · Vínculo: não abandona aliados · Defeito: pensamento inflexível. (Adaptade para gênero neutro.)',
+            },
+          },
         ],
       },
       {
@@ -2462,9 +2594,69 @@ service cloud.firestore {
         primaryStats: ['FOR', 'CON'],
         description: 'Veterano de aço e disciplina, pronto para segurar o corredor estreito enquanto o restante do grupo sobrevive.',
         characters: [
-          { id: 'guerreiro-1', name: 'Sor Henrik', epithet: 'Da Torre Cinza', quote: 'Não luto por glória; luto para que o amanhecer ainda encontre alguém vivo.', stats: { FOR: 15, DES: 12, CON: 14, INT: 10, SAB: 13, CAR: 8 } },
-          { id: 'guerreiro-2', name: 'Marta', epithet: 'Lâmina-Curta', quote: 'Firmeza nos pés e o corte exato valem mais que qualquer juramento.', stats: { FOR: 12, DES: 15, CON: 14, INT: 13, SAB: 10, CAR: 8 } },
-          { id: 'guerreiro-3', name: 'Oswaldo', epithet: 'Escudo-Roto', quote: 'Meu escudo já rachou três vezes, mas eu nunca recuei um palmo.', stats: { FOR: 14, DES: 10, CON: 15, INT: 8, SAB: 13, CAR: 12 } },
+          {
+            id: 'guerreiro-1',
+            name: 'Seraphina Falone',
+            epithet: 'Guerreira (Duelismo) · ex-Sábia (Pesquisadora)',
+            pronouns: 'ela/dela',
+            isNeutral: false,
+            sheetRef: 'Ficha #469',
+            race: 'Humana (Turami)',
+            hp: 12,
+            background: 'ex-Sábia (Pesquisadora)',
+            quote: 'Guardo segredos melhores que tesouros — e minha espada cobra o preço de cada erro.',
+            stats: { FOR: 14, DES: 17, CON: 14, INT: 10, SAB: 11, CAR: 12 },
+            details: {
+              skills: 'Acrobacia, Adestrar Animais, Arcanismo, História',
+              tools: '—',
+              languages: 'Comum, Halfling, Orc, Subcomum',
+              spells: '',
+              equipment: 'Cota de malhas, escudo, espada curta, besta leve, 20 virotes, pacote do explorador, tinta escura, pena, faca pequena, carta de colega morto, roupas comuns, algibeira, t45, 10 po.',
+              personality: 'Traços: acumuladora secreta, amante misteriosa · Ideal: conhecimento · Vínculo: erro mortal · Defeito: se distrai facilmente.',
+            },
+          },
+          {
+            id: 'guerreiro-2',
+            name: 'Evendur Evenwood',
+            epithet: 'Guerreiro (Duas Armas) · ex-Soldado (Médico)',
+            pronouns: 'ele/dele',
+            isNeutral: false,
+            sheetRef: 'Ficha #480',
+            race: 'Humano (Tethyrian)',
+            hp: 12,
+            background: 'ex-Soldado (Médico)',
+            quote: 'Viva e deixe viver — mas encoste em quem não pode se defender e conhecerá minhas duas lâminas.',
+            stats: { FOR: 16, DES: 13, CON: 15, INT: 8, SAB: 14, CAR: 12 },
+            details: {
+              skills: 'Acrobacia, Atletismo, Intuição, Intimidação',
+              tools: 'Cartas, Veículos (Terrestres)',
+              languages: 'Comum, Halfling',
+              spells: '',
+              equipment: 'Cota de malhas, cimitarra, espada curta, 2 machadinhas, pacote do explorador, insígnia de patente, troféu de inimigo caído, dados de osso, roupas comuns, algibeira, t71, 10 po.',
+              personality: 'Traços: inflexível, cita textos sagrados · Ideal: viva e deixe viver · Vínculo: defender indefesos · Defeito: fugindo de casa.',
+            },
+          },
+          {
+            id: 'guerreiro-3',
+            name: 'Geth Galanodel',
+            epithet: 'Guerreire (Arquearia) · ex-Criminose',
+            pronouns: 'elu/delu',
+            isNeutral: true,
+            sheetRef: 'Ficha #465',
+            race: 'Elfe (Floresta)',
+            hp: 12,
+            background: 'ex-Criminose (Batedore de carteira)',
+            quote: 'Cito os textos sagrados, julgo pelas ações e nunca erro uma flecha quando a liberdade está em jogo.',
+            stats: { FOR: 11, DES: 17, CON: 15, INT: 10, SAB: 15, CAR: 10 },
+            details: {
+              skills: 'Acrobacia, Enganação, Percepção, Furtividade, Sobrevivência',
+              tools: 'Dados, Ferramentas de Ladino',
+              languages: 'Comum, Élfico',
+              spells: '',
+              equipment: 'Armadura de couro, arco longo, 20 flechas, rede, tridente, 2 machadinhas, pacote do explorador, pé de cabra, roupas comuns escuras, algibeira, t29, 15 po.',
+              personality: 'Traços: cita textos sagrados, julga pelas ações · Ideal: liberdade · Vínculo: culpa terrível · Defeito: ama muito o dinheiro. (Adaptade para gênero neutro.)',
+            },
+          },
         ],
       },
       {
@@ -2472,9 +2664,69 @@ service cloud.firestore {
         primaryStats: ['DES', 'INT'],
         description: 'Sobrevivente ágil e observador. Encontra passagens ocultas, desarma armadilhas e ataca sem fazer ruído.',
         characters: [
-          { id: 'ladino-1', name: 'Vlasta', epithet: 'Passo-de-Gato', quote: 'Se ouvir meus passos, é porque já decidi que você deve me ver.', stats: { FOR: 8, DES: 15, CON: 12, INT: 13, SAB: 10, CAR: 14 } },
-          { id: 'ladino-2', name: 'Rado', epithet: 'Chaves-Frias', quote: 'Portão de ferro, caixão selado ou cofre nobre: tudo tem um segredo.', stats: { FOR: 8, DES: 15, CON: 10, INT: 14, SAB: 13, CAR: 12 } },
-          { id: 'ladino-3', name: 'Sônia', epithet: 'Do Beco Estreito', quote: 'Na cidade escura, sobrevive quem olha para os telhados.', stats: { FOR: 10, DES: 14, CON: 12, INT: 15, SAB: 8, CAR: 13 } },
+          {
+            id: 'ladino-1',
+            name: 'Meriele Amastacia',
+            epithet: 'Ladina · ex-Sábia (Aprendiz de mago)',
+            pronouns: 'ela/dela',
+            isNeutral: false,
+            sheetRef: 'Ficha #501',
+            race: 'Elfa (Alto)',
+            hp: 8,
+            background: 'ex-Sábia (Aprendiz de mago)',
+            quote: 'Silêncio nos corredores, olhos nos pergaminhos e ferramentas sempre prontas.',
+            stats: { FOR: 9, DES: 19, CON: 11, INT: 16, SAB: 11, CAR: 11 },
+            details: {
+              skills: 'Acrobacia, Arcanismo, Atletismo, História!, Investigação!, Percepção, Persuasão',
+              tools: 'Ferramentas de Ladino',
+              languages: 'Comum, Élfico, Gigante, Goblin, Orc, Gíria de Ladrão',
+              spells: 'Truque: mãos mágicas.',
+              equipment: 'Espada curta, arco curto, 20 flechas, pacote do assaltante, armadura de couro, 2 adagas, ferramentas de ladino, tinta escura, pena, faca pequena, carta de colega morto, roupas comuns, algibeira, t81, 10 po.',
+              personality: 'Traços: reservada, acumuladora secreta · Ideal: fé · Vínculo: carrega as ferramentas · Defeito: condenou um inocente por um crime seu.',
+            },
+          },
+          {
+            id: 'ladino-2',
+            name: 'Thoradin Ungart',
+            epithet: 'Ladino · ex-Herói do Povo (Desafiou Tirano)',
+            pronouns: 'ele/dele',
+            isNeutral: false,
+            sheetRef: 'Ficha #492',
+            race: 'Anão (Colina)',
+            hp: 11,
+            background: 'ex-Herói do Povo (Desafiou Tirano)',
+            quote: 'A justiça não pede licença ao tirano — às vezes ela entra pela janela.',
+            stats: { FOR: 10, DES: 15, CON: 14, INT: 15, SAB: 10, CAR: 14 },
+            details: {
+              skills: 'Adestrar Animais, Atletismo, Investigação, Prestidigitação, Furtividade!, Sobrevivência',
+              tools: 'Alquimista, Ferramentas de Ladino!, Veículos (Terrestres)',
+              languages: 'Comum, Anão, Gíria de Ladrão',
+              spells: '',
+              equipment: 'Espada curta, arco curto, 20 flechas, pacote do aventureiro, armadura de couro, 2 adagas, ferramentas de ladino, suprimentos de alquimia, pá, panela de ferro, roupas comuns, algibeira, t31, 10 po.',
+              personality: 'Traços: forte, encontra sinais · Ideal: justiça · Vínculo: derrota esmagadora · Defeito: caçado por tirano.',
+            },
+          },
+          {
+            id: 'ladino-3',
+            name: 'Rowan Evenwood',
+            epithet: 'Ladine · Defensore do Povo (Desafiou Tirano)',
+            pronouns: 'elu/delu',
+            isNeutral: true,
+            sheetRef: 'Ficha #452',
+            race: 'Humane (Tethyrian)',
+            hp: 7,
+            background: 'Defensore do Povo (Desafiou Tirano)',
+            quote: 'Faço amigos com facilidade e enfrento tiranos sem hesitar — mesmo desconfiando até da própria sombra.',
+            stats: { FOR: 11, DES: 18, CON: 9, INT: 15, SAB: 12, CAR: 13 },
+            details: {
+              skills: 'Adestrar Animais, Intuição, Percepção, Prestidigitação!, Furtividade, Sobrevivência',
+              tools: 'Coureiro, Ferramentas de Ladino!, Veículos (Terrestres)',
+              languages: 'Comum, Élfico, Gíria de Ladrão',
+              spells: '',
+              equipment: 'Rapieira, espada curta, pacote do explorador, armadura de couro, 2 adagas, ferramentas de ladino, ferramentas de coureiro, pá, panela de ferro, roupas comuns, algibeira, t85, 10 po.',
+              personality: 'Traços: juste, fazedore de amigos · Ideal: poder · Vínculo: honrose · Defeito: desconfia de aliados. (Adaptade para gênero neutro.)',
+            },
+          },
         ],
       },
       {
@@ -2482,9 +2734,69 @@ service cloud.firestore {
         primaryStats: ['INT', 'CON'],
         description: 'Erudito incansável que estuda tomos proibidos e decifra a mecânica oculta das maldições antigas.',
         characters: [
-          { id: 'mago-1', name: 'Aloisio', epithet: 'Tinta-Seca', quote: 'Todo feitiço é uma promessa escrita com cuidado e paga com lucidez.', stats: { FOR: 8, DES: 12, CON: 13, INT: 15, SAB: 14, CAR: 10 } },
-          { id: 'mago-2', name: 'Beatriz', epithet: 'Do Arquivo Velho', quote: 'Guardo no meu caderno os erros de quem entrou aqui antes de nós.', stats: { FOR: 8, DES: 13, CON: 14, INT: 15, SAB: 12, CAR: 10 } },
-          { id: 'mago-3', name: 'Konrad', epithet: 'Vela-Gasta', quote: 'Queimei dez velas para entender este selo; não vou errar agora.', stats: { FOR: 10, DES: 14, CON: 13, INT: 15, SAB: 8, CAR: 12 } },
+          {
+            id: 'mago-1',
+            name: 'Jhessail Greycastle',
+            epithet: 'Maga · ex-Sábia (Acadêmica desacreditada)',
+            pronouns: 'ela/dela',
+            isNeutral: false,
+            sheetRef: 'Ficha #488',
+            race: 'Humana (Tethyrian)',
+            hp: 7,
+            background: 'ex-Sábia (Acadêmica desacreditada)',
+            quote: 'A academia me expulsou por ler o que temia — agora só eu sei como fechar essas portas.',
+            stats: { FOR: 11, DES: 15, CON: 13, INT: 16, SAB: 12, CAR: 11 },
+            details: {
+              skills: 'Arcanismo, História, Investigação, Religião',
+              tools: '—',
+              languages: 'Comum, Anão, Élfico, Gnomo',
+              spells: 'Truques: globos de luz, luz, prestidigitação. Grimório (! preparadas): mãos flamejantes!, compreender idiomas!, armadura arcana, mísseis mágicos!, escudo arcano!, imagem silenciosa.',
+              equipment: 'Adaga, bolsa de componentes, pacote do estudioso, grimório, tinta escura, pena, faca pequena, carta de colega morto, roupas comuns, algibeira, t72, 10 po.',
+              personality: 'Traços: planejadora, mente aberta · Ideal: honra · Vínculo: honrosa · Defeito: estuda demônios.',
+            },
+          },
+          {
+            id: 'mago-2',
+            name: 'Ander Liadon',
+            epithet: 'Mago · ex-Soldado (Batedor)',
+            pronouns: 'ele/dele',
+            isNeutral: false,
+            sheetRef: 'Ficha #478',
+            race: 'Elfo (Floresta)',
+            hp: 8,
+            background: 'ex-Soldado (Batedor)',
+            quote: 'A precisão da mente é tão letal quanto uma emboscada na floresta — e eu nunca sei mentir sobre isso.',
+            stats: { FOR: 10, DES: 15, CON: 15, INT: 16, SAB: 9, CAR: 13 },
+            details: {
+              skills: 'Atletismo, História, Intimidação, Percepção, Religião',
+              tools: 'Cartas, Veículos (Terrestres)',
+              languages: 'Comum, Élfico',
+              spells: 'Truques: luz, mãos mágicas, ilusão menor. Grimório (! preparadas): enfeitiçar pessoa!, detectar magia, mísseis mágicos!, escudo arcano!, imagem silenciosa!, sono.',
+              equipment: 'Bastão/bordão, foco arcano (globo/esfera), pacote do explorador, grimório, insígnia de patente, troféu de inimigo caído, dados de osso, roupas comuns, algibeira, t83, 10 po.',
+              personality: 'Traços: inspirador, fala com palavras polissilábicas · Ideal: aspiração · Vínculo: defender indefesos · Defeito: não sabe mentir.',
+            },
+          },
+          {
+            id: 'mago-3',
+            name: 'Dagnal Brushgather',
+            epithet: 'Mague · ex-Criminose (Assaltante)',
+            pronouns: 'elu/delu',
+            isNeutral: true,
+            sheetRef: 'Ficha #494',
+            race: 'Anãe (Montanha)',
+            hp: 8,
+            background: 'ex-Criminose (Assaltante)',
+            quote: 'Viva e deixe viver — mas não espere que eu me lembre do plano depois que as chamas começarem.',
+            stats: { FOR: 10, DES: 14, CON: 15, INT: 15, SAB: 13, CAR: 11 },
+            details: {
+              skills: 'Enganação, Intuição, Religião, Furtividade',
+              tools: 'Dados, Ferramentas de Ladino',
+              languages: 'Comum, Anão',
+              spells: 'Truques: globos de luz, mãos mágicas, ilusão menor. Grimório (! preparadas): mãos flamejantes!, identificação!, armadura arcana, mísseis mágicos, escudo arcano!, sono.',
+              equipment: 'Adaga, foco arcano (cajado), pacote do explorador, grimório, pé de cabra, roupas comuns escuras, algibeira, t24, 15 po.',
+              personality: 'Traços: motivade, idólatre · Ideal: viva e deixe viver · Vínculo: erro mortal · Defeito: esquece os planos. (Adaptade para gênero neutro.)',
+            },
+          },
         ],
       },
       {
@@ -3248,6 +3560,41 @@ service cloud.firestore {
       openClass(CLASSES_DATA[nextIdx].id, offset > 0 ? 'forward' : 'back');
     }
 
+    function renderCharMetaPills(char) {
+      const pills = [];
+      if (char.pronouns) {
+        const neutralCls = char.isNeutral ? ' is-neutral' : '';
+        pills.push(`<span class="meta-pill is-pronoun${neutralCls}">${escapeHtml(char.pronouns)}</span>`);
+      }
+      if (char.race) pills.push(`<span class="meta-pill">${escapeHtml(char.race)}</span>`);
+      if (char.hp) pills.push(`<span class="meta-pill tabular">${char.hp} PV</span>`);
+      if (char.sheetRef) pills.push(`<span class="meta-pill">${escapeHtml(char.sheetRef)}</span>`);
+      if (!pills.length) return '';
+      return `<div class="char-meta-row">${pills.join('')}</div>`;
+    }
+
+    function renderCharSheetDetails(char) {
+      if (!char.details) return '';
+      const d = char.details;
+      const items = [
+        d.skills ? `<div class="sheet-detail-item"><strong>Perícias</strong>${escapeHtml(d.skills)}</div>` : '',
+        d.tools ? `<div class="sheet-detail-item"><strong>Ferramentas</strong>${escapeHtml(d.tools)}</div>` : '',
+        d.languages ? `<div class="sheet-detail-item full-span"><strong>Idiomas</strong>${escapeHtml(d.languages)}</div>` : '',
+        d.spells ? `<div class="sheet-detail-item full-span"><strong>Truques e Magias</strong>${escapeHtml(d.spells)}</div>` : '',
+        d.equipment ? `<div class="sheet-detail-item full-span"><strong>Equipamento Inicial</strong>${escapeHtml(d.equipment)}</div>` : '',
+        d.personality ? `<div class="sheet-detail-item full-span"><strong>Personalidade</strong>${escapeHtml(d.personality)}</div>` : '',
+      ].filter(Boolean).join('');
+
+      return `
+        <div class="sheet-details-box">
+          <div class="stats-header" style="margin-bottom: 4px;">
+            <span>Detalhes da Ficha (Nível 1${char.sheetRef ? ` · ${escapeHtml(char.sheetRef)}` : ''})</span>
+          </div>
+          <div class="sheet-details-grid">${items}</div>
+        </div>
+      `;
+    }
+
     function renderCharactersView() {
       const container = document.getElementById('view-characters');
       if (!state.activeClassId) {
@@ -3328,6 +3675,7 @@ service cloud.firestore {
                   <div>
                     <h3 class="char-name">${char.name}</h3>
                     <div class="char-epithet">${char.epithet}</div>
+                    ${renderCharMetaPills(char)}
                   </div>
 
                   <blockquote class="char-quote">“${char.quote}”</blockquote>
@@ -3450,6 +3798,7 @@ service cloud.firestore {
             </div>
 
             <div class="selected-info">
+              ${renderCharMetaPills(char)}
               <blockquote class="char-quote" style="font-size: 1.08rem;">“${char.quote}”</blockquote>
 
               <div>
@@ -3483,6 +3832,8 @@ service cloud.firestore {
                   ${renderStatsRows(char.stats)}
                 </div>
               </div>
+
+              ${renderCharSheetDetails(char)}
 
               <div class="player-fields-grid">
                 <div>
@@ -3800,10 +4151,16 @@ service cloud.firestore {
       ).join(' | ');
 
       const text = [
-        `${char.name} — ${char.epithet} (${cls.name} · ${cls.role})`,
+        `${char.name} — ${char.epithet} (${cls.name} · ${cls.role})${char.sheetRef ? ` [${char.sheetRef}]` : ''}`,
+        char.pronouns || char.race || char.hp
+          ? [char.pronouns, char.race, char.hp ? `${char.hp} PV` : ''].filter(Boolean).join(' · ')
+          : '',
         `"${char.quote}"`,
         `Atributos: ${statsLine}`,
-      ].join('\n');
+        char.details?.skills ? `Perícias: ${char.details.skills}` : '',
+        char.details?.spells ? `Magias: ${char.details.spells}` : '',
+        char.details?.equipment ? `Equipamento: ${char.details.equipment}` : '',
+      ].filter(Boolean).join('\n');
 
       try {
         const temp = document.createElement('textarea');
