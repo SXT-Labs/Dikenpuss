@@ -2216,3 +2216,62 @@ main.container { overflow-x: clip; }
   box-shadow: none;
 }
 .btn:disabled::before { display: none; }
+
+/* =========================================================================
+ * 20. ESCOLHA DE EQUIPAMENTO INICIAL
+ * ========================================================================= */
+.gear-dialog {
+  width: min(620px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  overflow-y: auto;
+  padding: 26px;
+  color: var(--ink-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--moon-dim);
+  border-radius: var(--radius);
+}
+.gear-dialog[open] { animation: heroRise 0.35s var(--ease-out-expo) both; }
+.gear-dialog::backdrop { background: rgba(4, 7, 11, 0.82); }
+.gear-dialog h2 { font-size: 1.7rem; }
+.gear-intro { color: var(--ink-secondary); margin: 6px 0 18px; }
+
+.gear-group { border: 0; margin-bottom: 18px; display: grid; gap: 8px; }
+.gear-group legend { font-weight: 600; color: var(--moon); margin-bottom: 8px; }
+
+.gear-option {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--moon-line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.gear-option:hover { border-color: var(--moon-dim); }
+.gear-option:has(input:checked) { border-color: var(--crimson-bright); background: rgba(163, 24, 42, 0.16); }
+.gear-option:has(input:focus-visible) { outline: 2px solid var(--moon); outline-offset: 2px; }
+.gear-option input { margin-top: 5px; width: 17px; height: 17px; flex-shrink: 0; accent-color: var(--crimson-bright); }
+.gear-option-body { display: grid; gap: 2px; line-height: 1.4; }
+.gear-option-body strong { font-size: 1.08rem; }
+.gear-option-body span { color: var(--ink-secondary); font-size: 0.98rem; }
+
+.gear-summary { padding-top: 14px; border-top: 1px solid var(--moon-line); line-height: 1.45; }
+.gear-actions {
+  position: sticky;
+  bottom: -26px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 8px -26px -26px;
+  padding: 14px 26px 26px;
+  background: var(--bg-card);
+}
+@media (max-width: 560px) {
+  .gear-dialog { padding: 20px; }
+  .gear-actions { bottom: -20px; margin: 8px -20px -20px; padding: 12px 20px 20px; }
+  .gear-actions .btn { padding-inline: 14px; }
+  .gear-actions .btn-crimson { flex: 1; }
+}

@@ -25,12 +25,15 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 | Arquivo | Função |
 |---|---|
-| `index.html` | Estrutura HTML da página (~298 linhas, ~14 KB): cabeçalho, 5 abas e importação de `styles.css`, `script.js` e `firebase.js`. |
-| `styles.css` | Estilos CSS completos (~2218 linhas, ~49 KB): variáveis `:root`, estética *Noite nas Brumas*, animações, selo de teste e responsividade. |
-| `script.js` | JavaScript principal (~3129 linhas, ~160 KB): `FIREBASE_CONFIG`, `CHARACTER_IMAGES`, `CLASSES_DATA`, renderização das abas, `localStorage`, áudio procedural (`GothicAudio`) e partículas em `<canvas>`. |
+| `index.html` | Estrutura HTML da página (~302 linhas, ~14 KB): cabeçalho, 5 abas e importação de `styles.css`, `script.js` e `firebase.js`. |
+| `styles.css` | Estilos CSS completos (~2277 linhas, ~51 KB): variáveis `:root`, estética *Noite nas Brumas*, animações, selo de teste e responsividade. |
+| `script.js` | JavaScript principal (~3661 linhas, ~183 KB): `FIREBASE_CONFIG`, `CHARACTER_IMAGES`, `CLASSES_DATA`, renderização das abas, `localStorage`, áudio procedural (`GothicAudio`) e partículas em `<canvas>`. |
 | `firebase.js` | Módulo ES da mesa compartilhada: login anônimo + Cloud Firestore, com reserva exclusiva de personagem (só conecta com `FIREBASE_CONFIG` preenchido). |
+| `ficha.js` | Módulo ES que preenche a ficha oficial em PDF no navegador (carregado só no clique): mapa dos campos do PDF, tabela de magias e `buildSheetData` / `fillSheet` / `downloadSheet`. |
 | `firestore.rules` | Regras de segurança do Firestore. Não são aplicadas sozinhas: precisam ser coladas em Firestore → Regras, no Console do Firebase. |
 | `assets/` | Ilustrações originais em SVG: `castelo`, `floresta-longe`, `floresta-perto` e `cemiterio` (cenário de fundo e retratos provisórios). |
+| `assets/ficha-editavel.pdf` | Ficha oficial 2024 em PT-BR enviada pelo usuário, com as texturas de fundo comprimidas (12 MB → 3 MB) e as marcas das caixinhas redesenhadas. |
+| `assets/pdf-lib.esm.min.js` | Biblioteca `pdf-lib` 1.17.1 (licença MIT em `pdf-lib.LICENSE.md`). |
 | `.nojekyll` | Arquivo vazio para o GitHub Pages servir arquivos estáticos diretamente, sem processamento Jekyll. |
 | `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md` | Livro de regras usado como fonte das fichas. |
 | `README.md` | Descrição curta do projeto (ainda mínima). |
@@ -68,6 +71,8 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - `initScene()` / `updateSceneDim()` — paralaxe do cenário, escurecimento ao rolar ou trocar de aba e efeito de clique nos botões.
 - `renderCharPersonality(char)` — exibe a breve descrição de personalidade no cartão e em *Meu Personagem*.
 - `renderCharSheetDetails(char)` — exibe a *"Ficha Completa"* a partir de `char.details` (combate, salvaguardas, ataques, perícias, características, magias, talentos, traços, ferramentas, idiomas e equipamento), em *Meu Personagem* e no botão *"Ver ficha completa"* de cada cartão.
+- `openGearDialog()` / `applyGear(char, gear)` — escolha entre material básico e dinheiro, separada para classe e antecedente. `char.gear` guarda pacotes, PO e a CA sem a armadura do pacote; `applyGear` devolve o personagem com CA, ataques e equipamento ajustados.
+- `downloadOfficialSheet()` — botão *"Baixar Ficha Oficial (PDF)"* em *Meu Personagem*.
 - `copyCharacterSummary()` / `copyPartySummary()` — copiam resumos formatados para a área de transferência.
 - `GothicAudio` — síntese procedural de ambiente e efeitos sonoros via Web Audio API.
 - `initAshParticles()` — partículas de cinza/brasa em `<canvas>`.
@@ -78,6 +83,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 ### Persistência
 - **Modo Local (`localStorage`):** chaves `cronicas_brumas_character_v2` e `cronicas_brumas_meta_v1`.
+- A escolha de equipamento fica só em `localStorage` (`gear` dentro da escolha); escolhas antigas sem `gear` valem como material básico. Não envie `gear` ao Firestore: as regras só aceitam os campos atuais.
 - **Mesa conectada:** login anônimo + Firestore em `mesas/{código}/personagens/{characterId}`. Um documento por personagem, então só existe um dono; a troca é feita em transação. Quem limpar os dados do navegador perde a posse: o Mestre libera apagando o documento no Console.
 - **Importante:** preserve sempre os IDs das classes (`barbaro`, `clerigo`, etc.) e personagens (`clerigo-1`, `mago-3`, etc.) para não quebrar escolhas salvas em `localStorage` ou Firestore.
 
@@ -91,7 +97,7 @@ Regras usadas (fonte: `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md`):
 - Conjunto Padrão (15, 14, 13, 12, 10, 8) + ajuste do antecedente; PV pelos valores fixos por nível; Bônus de Proficiência +2.
 - Equipamento inicial normal de classe e antecedente (opção A; Barendd usa a opção B do Clérigo para comprar a cota de malha). O item mágico Comum sugerido para níveis 2–4 fica a critério do Mestre.
 - A classe `patrulheiro` do site é o "Guardião" do livro.
-- Os números de `details` são texto já calculado: ao mudar atributo, talento ou equipamento, recalcule PV, CA, perícias, ataques e CD.
+- Os números de `details` são texto já calculado: ao mudar atributo, talento ou equipamento, recalcule PV, CA, perícias, ataques e CD (e o bloco `gear`).
 
 | ID | Nome | Pronomes | Espécie | Antecedente | Subclasse | PV | CA |
 |---|---|---|---|---|---|---|---|
@@ -139,7 +145,7 @@ Regras usadas (fonte: `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md`):
 - **Selo de teste ativo:** `.test-badge` (`✦ Teste de Modificação Ativo`) ainda está visível no card inicial (`#view-guide`) e pode ser removido quando o usuário pedir.
 - **Imagens dos personagens:** todas as 36 entradas de `CHARACTER_IMAGES` estão vazias (`""`), usando a cena provisória em janela ogival com o emblema da classe.
 - **Firebase:** ligado ao projeto `maldicaodestrahd` (plano grátis Spark), com login anônimo, Firestore e regras publicadas e testadas. Se `firestore.rules` mudar, o usuário precisa colar de novo no Console. Para testes, use outro código de mesa (ex.: `teste-tecnico`) e apague o que criar.
-- **PDF editável:** o usuário vai enviar a ficha; o plano é o botão "Baixar PDF editável" em *Meu Personagem*, preenchendo `assets/ficha-editavel.pdf` com o personagem escolhido.
+- **Ficha em PDF:** ao trocar magias, ataques ou textos das fichas, confira se `ficha.js` ainda reconhece tudo (magia nova precisa entrar em `SPELLS`; `fillSheet` devolve em `overflow` os campos onde o texto não coube). Aparência e alinhamento ficam em branco para o jogador.
 - **README.md:** ainda contém apenas uma frase curta; pode ser atualizado futuramente com o link do GitHub Pages e instruções básicas.
 
 ---
@@ -151,7 +157,7 @@ Regras usadas (fonte: `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md`):
 - Toda animação nova precisa respeitar `prefers-reduced-motion`.
 - Preserve a funcionalidade opcional (campos novos em personagens devem ser tratados com fallback).
 - Antes de publicar alterações no site:
-  1. Validar a sintaxe de `script.js` e `firebase.js` com `node --check`.
+  1. Validar a sintaxe de `script.js`, `firebase.js` e `ficha.js` com `node --check`.
   2. Conferir a integridade de `CLASSES_DATA` em `script.js` (IDs únicos, contagens esperadas).
   3. Fazer commit descritivo em português e `git push origin main`.
   4. Acompanhar o workflow `pages-build-deployment` até concluir e confirmar `HTTP 200` em https://luvtfpn.github.io/Site-Campe-es-RPG/.

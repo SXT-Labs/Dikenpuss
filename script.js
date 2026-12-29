@@ -105,6 +105,17 @@ const CLASSES_DATA = [
         quote: 'A névoa engole o som do aço, mas nunca o peso do meu machado.',
         personality: 'Calado e teimoso, resolve quase tudo com trabalho duro e poucas palavras. Divide o último pedaço de pão sem pensar duas vezes, mas perde a cabeça quando alguém ameaça gente simples. No fundo, teme gostar demais da própria fúria.',
         stats: { FOR: 17, DES: 13, CON: 15, INT: 8, SAB: 12, CAR: 10 },
+        gear: {
+          classKit: '4 machadinhas, machado grande, Kit de Aventureiro',
+          classCoins: 15,
+          classGold: 75,
+          originKit: 'foice, Ferramentas de Carpinteiro, Kit de Curandeiro, balde de ferro, pá',
+          originCoins: 30,
+          originGold: 50,
+          originAttacks: ['Foice +5 (1d4+3 cortante)'],
+          bareAc: 13,
+          bareAcNote: 'Defesa sem Armadura',
+        },
         details: {
           combat: 'PV 38 · CA 13 (Defesa sem Armadura) · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d12 · Bônus de Proficiência +2',
           saves: 'FOR +5, DES +1, CON +4, INT −1, SAB +1, CAR +0 (treinadas: FOR e CON)',
@@ -143,6 +154,17 @@ const CLASSES_DATA = [
         quote: 'Passei sete invernos sob o vento uivante; não temo o silêncio daqui.',
         personality: 'Paciente como a neve e direta como uma avalanche. Vigia o sono do grupo sem que ninguém peça, conversa com os bichos como se fossem parentes e ri alto nas piores horas. Desconfia de portas fechadas e de quem fala baixo demais.',
         stats: { FOR: 17, DES: 13, CON: 14, INT: 8, SAB: 13, CAR: 10 },
+        gear: {
+          classKit: '4 machadinhas, machado grande, Kit de Aventureiro',
+          classCoins: 15,
+          classGold: 75,
+          originKit: 'lança, besta leve, 20 virotes, dados, aljava, grilhões, lanterna coberta, roupas de viagem',
+          originCoins: 12,
+          originGold: 50,
+          originAttacks: ['Lança +5 (1d6+3 perfurante, arremesso 6/18 m)'],
+          bareAc: 13,
+          bareAcNote: 'Defesa sem Armadura',
+        },
         details: {
           combat: 'PV 32 · CA 13 (Defesa sem Armadura) · Iniciativa +3 · Deslocamento 10,5 m · Percepção Passiva 13 · Dados de Vida 3d12 · Bônus de Proficiência +2',
           saves: 'FOR +5, DES +1, CON +4, INT −1, SAB +1, CAR +0 (treinadas: FOR e CON)',
@@ -181,6 +203,17 @@ const CLASSES_DATA = [
         quote: 'Quando o sangue ferve, nem os mortos ousam ficar no caminho.',
         personality: 'Sobreviveu a uma batalha que matou todo o seu batalhão e acredita que isso não foi por acaso. Fala dos que caíram como se ainda marchassem ao seu lado. É leal até o absurdo, tem humor ácido e não sabe pedir ajuda.',
         stats: { FOR: 17, DES: 13, CON: 15, INT: 8, SAB: 12, CAR: 10 },
+        gear: {
+          classKit: '4 machadinhas, machado grande, Kit de Aventureiro',
+          classCoins: 15,
+          classGold: 75,
+          originKit: 'lança, arco curto, 20 flechas, Kit de Curandeiro, baralho, aljava, roupas de viagem',
+          originCoins: 14,
+          originGold: 50,
+          originAttacks: ['Lança +5 (1d6+3 perfurante, arremesso 6/18 m)'],
+          bareAc: 13,
+          bareAcNote: 'Defesa sem Armadura',
+        },
         details: {
           combat: 'PV 32 · CA 13 (Defesa sem Armadura) · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d12 · Bônus de Proficiência +2',
           saves: 'FOR +5, DES +1, CON +4, INT −1, SAB +1, CAR +0 (treinadas: FOR e CON)',
@@ -226,6 +259,15 @@ const CLASSES_DATA = [
         quote: 'Enquanto houver uma canção inteira, a noite ainda não venceu.',
         personality: 'Calorosa, vaidosa e atenta a cada rosto da plateia. Usa o charme para acalmar brigas e descobrir segredos, sempre com um sorriso ensaiado. Só quem a conhece bem percebe que ela canta mais alto quando está com medo.',
         stats: { FOR: 8, DES: 15, CON: 13, INT: 12, SAB: 10, CAR: 17 },
+        gear: {
+          classKit: 'Armadura de couro, 2 adagas, flauta, Kit de Artista',
+          classCoins: 19,
+          classGold: 90,
+          originKit: 'lira, espelho, 2 fantasias, perfume, roupas de viagem',
+          originCoins: 11,
+          originGold: 50,
+          bareAc: 12,
+        },
         details: {
           combat: 'PV 21 · CA 13 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +4, CON +1, INT +1, SAB +0, CAR +5 (treinadas: DES e CAR)',
@@ -263,6 +305,15 @@ const CLASSES_DATA = [
         quote: 'Minhas cordas lembram os nomes que Baróvia tentou apagar.',
         personality: 'Melancólico, culto e incapaz de deixar uma história pela metade. Anota nomes de mortos em um caderno e os toca em voz baixa antes de dormir. Corrige os outros mais do que deveria, mas guarda segredos como ninguém.',
         stats: { FOR: 8, DES: 14, CON: 12, INT: 14, SAB: 10, CAR: 17 },
+        gear: {
+          classKit: 'Armadura de couro, 2 adagas, violino, Kit de Artista',
+          classCoins: 19,
+          classGold: 90,
+          originKit: 'Suprimentos de Calígrafo, livro de orações, símbolo sagrado, 10 folhas de pergaminho, túnica',
+          originCoins: 8,
+          originGold: 50,
+          bareAc: 12,
+        },
         details: {
           combat: 'PV 21 · CA 13 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +4, CON +1, INT +2, SAB +0, CAR +5 (treinadas: DES e CAR)',
@@ -298,6 +349,16 @@ const CLASSES_DATA = [
         quote: 'A melhor saída de uma cripta ainda é uma boa mentira.',
         personality: 'Agitade, brincalhone e sempre com três versões da mesma história. Jura que não teve culpa no incêndio da taverna, mas muda de assunto rápido demais. Mente para estranhos sem piscar e nunca para os amigos.',
         stats: { FOR: 8, DES: 16, CON: 13, INT: 10, SAB: 12, CAR: 16 },
+        gear: {
+          classKit: 'Armadura de couro, 2 adagas, tambor, Kit de Artista',
+          classCoins: 19,
+          classGold: 90,
+          originKit: 'Kit de Falsificação, fantasia, roupas finas',
+          originCoins: 15,
+          originGold: 50,
+          bareAc: 16,
+          bareAcNote: 'dançando sem armadura',
+        },
         details: {
           combat: 'PV 21 · CA 16 (dançando sem armadura) · Iniciativa +4 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +5, CON +1, INT +0, SAB +1, CAR +5 (treinadas: DES e CAR)',
@@ -341,6 +402,16 @@ const CLASSES_DATA = [
         quote: 'Sussurrei minha dívida ao abismo, e ele me emprestou a própria sombra.',
         personality: 'Educado, distante e um pouco fora do ritmo das conversas, como quem escuta outra voz ao mesmo tempo. Coleciona perguntas sem resposta e cuida dos doentes com uma delicadeza inesperada. Tem pavor de poços e não explica por quê.',
         stats: { FOR: 8, DES: 14, CON: 14, INT: 12, SAB: 10, CAR: 17 },
+        gear: {
+          classKit: 'Armadura de couro, foice, 2 adagas, foco arcano (orbe), livro de conhecimento oculto, Kit de Erudito',
+          classCoins: 15,
+          classGold: 100,
+          originKit: 'cajado, Kit de Herbalismo, lâmpada, livro de filosofia, 3 frascos de óleo, roupas de viagem, saco de dormir',
+          originCoins: 16,
+          originGold: 50,
+          originAttacks: ['Cajado +1 (1d6−1 contundente)'],
+          bareAc: 12,
+        },
         details: {
           combat: 'PV 24 · CA 13 · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 10 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +2, CON +2, INT +1, SAB +2, CAR +5 (treinadas: SAB e CAR)',
@@ -377,6 +448,16 @@ const CLASSES_DATA = [
         quote: 'Não escolhi a voz que me responde à noite, mas sei quando chamá-la.',
         personality: 'Herdeira de uma casa em ruínas, manteve a postura e perdeu a paciência. É irônica, estratégica e detesta dever favores, justamente por já dever o maior de todos. Protege os mais novos com uma ternura que nega até o fim.',
         stats: { FOR: 8, DES: 14, CON: 13, INT: 13, SAB: 10, CAR: 17 },
+        gear: {
+          classKit: 'Armadura de couro, foice, 2 adagas, foco arcano (orbe), livro de conhecimento oculto, Kit de Erudito',
+          classCoins: 15,
+          classGold: 100,
+          originKit: 'xadrez-do-Dragão, perfume, roupas finas',
+          originCoins: 29,
+          originGold: 50,
+          bareAc: 12,
+          bareAcNote: '15 com Armadura Arcana',
+        },
         details: {
           combat: 'PV 21 · CA 13 (15 com Armadura Arcana, sem vestir o couro) · Iniciativa +4 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +2, CON +1, INT +1, SAB +2, CAR +5 (treinadas: SAB e CAR)',
@@ -413,6 +494,15 @@ const CLASSES_DATA = [
         quote: 'Toda vela acesa projeta uma sombra mais velha do que a chama.',
         personality: 'Fala por enigmas, ri nas horas erradas e trata seu corvo como conselheiro. Cresceu na rua, então divide comida antes de dividir confiança. Adora barganhas e nunca, jamais, diz “obrigade” a uma fada.',
         stats: { FOR: 8, DES: 15, CON: 13, INT: 12, SAB: 10, CAR: 17 },
+        gear: {
+          classKit: 'Armadura de couro, foice, 2 adagas, foco arcano (orbe), livro de conhecimento oculto, Kit de Erudito',
+          classCoins: 15,
+          classGold: 100,
+          originKit: '2 adagas, Ferramentas de Ladrão, baralho, 2 algibeiras, roupas de viagem, saco de dormir',
+          originCoins: 16,
+          originGold: 50,
+          bareAc: 12,
+        },
         details: {
           combat: 'PV 21 · CA 13 · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +2, CON +1, INT +1, SAB +2, CAR +5 (treinadas: SAB e CAR)',
@@ -455,6 +545,16 @@ const CLASSES_DATA = [
         quote: 'Primeiro a sopa, depois a reza, e ninguém fica para trás.',
         personality: 'Otimista, maternal e mandona na medida certa. Acredita que ninguém enfrenta a escuridão de barriga vazia e faz amizade com qualquer pessoa em cinco minutos. Quando julga alguém, demora a mudar de ideia.',
         stats: { FOR: 13, DES: 12, CON: 15, INT: 8, SAB: 17, CAR: 10 },
+        gear: {
+          classKit: 'Cota de malha parcial, escudo, maça, símbolo sagrado, Kit de Sacerdote',
+          classCoins: 7,
+          classGold: 110,
+          originKit: 'foice, Ferramentas de Carpinteiro, Kit de Curandeiro, balde de ferro, pá',
+          originCoins: 30,
+          originGold: 50,
+          originAttacks: ['Foice +3 (1d4+1 cortante)'],
+          bareAc: 11,
+        },
         details: {
           combat: 'PV 30 · CA 16 · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR +1, DES +1, CON +2, INT −1, SAB +5, CAR +2 (treinadas: SAB e CAR)',
@@ -491,6 +591,16 @@ const CLASSES_DATA = [
         quote: 'Não julgo promessas, julgo ações, e protejo este livro com o meu martelo.',
         personality: 'Antigo guarda de uma biblioteca sagrada, leva regras e juramentos muito a sério. Resmunga de tudo, menos do trabalho. Escuta com atenção antes de decidir, e quando decide é mais fácil mover a montanha.',
         stats: { FOR: 15, DES: 8, CON: 13, INT: 10, SAB: 17, CAR: 12 },
+        gear: {
+          classKit: 'Cota de malha, escudo, martelo de guerra, símbolo sagrado (emblema no escudo), Kit de Aventureiro',
+          classCoins: -5,
+          classGold: 110,
+          originKit: 'lança, besta leve, 20 virotes, conjunto do Jogo dos Três Dragões, aljava, grilhões, lanterna coberta, roupas de viagem',
+          originCoins: 12,
+          originGold: 50,
+          originAttacks: ['Besta Leve +1 (1d8−1 perfurante, 24/96 m)'],
+          bareAc: 9,
+        },
         details: {
           combat: 'PV 24 · CA 18 · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 15 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR +2, DES −1, CON +1, INT +0, SAB +5, CAR +3 (treinadas: SAB e CAR)',
@@ -527,6 +637,15 @@ const CLASSES_DATA = [
         quote: 'Mantenho a fé na lógica e na aurora: enquanto eu estiver de pé, não abandono ninguém.',
         personality: 'Sereno por fora, inquiete por dentro: precisa entender por que a luz falha em Baróvia. Usa palavras compridas quando fica nervose e acorda antes de todos para saudar um sol que quase nunca aparece. Não sabe desistir das pessoas.',
         stats: { FOR: 10, DES: 14, CON: 13, INT: 13, SAB: 17, CAR: 8 },
+        gear: {
+          classKit: 'Cota de malha parcial, escudo, maça, símbolo sagrado, Kit de Sacerdote',
+          classCoins: 7,
+          classGold: 110,
+          originKit: 'Suprimentos de Calígrafo, livro de orações, símbolo sagrado, 10 folhas de pergaminho, túnica',
+          originCoins: 8,
+          originGold: 50,
+          bareAc: 12,
+        },
         details: {
           combat: 'PV 21 · CA 17 · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 15 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR +0, DES +2, CON +1, INT +1, SAB +5, CAR +1 (treinadas: SAB e CAR)',
@@ -570,6 +689,16 @@ const CLASSES_DATA = [
         quote: 'Até os pinheiros mortos de Svalich ainda guardam memória.',
         personality: 'Rabugento com gente e carinhoso com cogumelos. Viveu tanto tempo sozinho que ainda responde às próprias perguntas em voz alta. Conhece remédio para tudo, menos para a saudade que finge não sentir.',
         stats: { FOR: 8, DES: 13, CON: 15, INT: 12, SAB: 17, CAR: 10 },
+        gear: {
+          classKit: 'Armadura de couro, escudo, foice, foco druídico (cajado), Kit de Explorador, Kit de Herbalismo',
+          classCoins: 9,
+          classGold: 50,
+          originKit: 'cajado, Kit de Herbalismo, lâmpada, livro de filosofia, 3 frascos de óleo, roupas de viagem, saco de dormir',
+          originCoins: 16,
+          originGold: 50,
+          originAttacks: ['Cajado +1 (1d6−1 contundente)'],
+          bareAc: 11,
+        },
         details: {
           combat: 'PV 24 · CA 14 · Iniciativa +1 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +1, CON +2, INT +3, SAB +5, CAR +0 (treinadas: INT e SAB)',
@@ -607,6 +736,15 @@ const CLASSES_DATA = [
         quote: 'Quando o caminho fecha, a pele do lobo me leva além da serra.',
         personality: 'Prática, protetora e pouco paciente com conversa fiada. Fareja mentira com o mesmo instinto com que fareja chuva. Sente-se mais ela mesma na pele do lobo, e isso a preocupa um pouco mais a cada lua cheia.',
         stats: { FOR: 12, DES: 13, CON: 15, INT: 8, SAB: 17, CAR: 10 },
+        gear: {
+          classKit: 'Armadura de couro, escudo, foice, foco druídico (cajado), Kit de Explorador, Kit de Herbalismo',
+          classCoins: 9,
+          classGold: 50,
+          originKit: 'foice, Ferramentas de Carpinteiro, Kit de Curandeiro, balde de ferro, pá',
+          originCoins: 30,
+          originGold: 50,
+          bareAc: 11,
+        },
         details: {
           combat: 'PV 30 · CA 14 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 15 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR +1, DES +1, CON +2, INT +1, SAB +5, CAR +0 (treinadas: INT e SAB)',
@@ -645,6 +783,16 @@ const CLASSES_DATA = [
         quote: 'O nevoeiro mente, mas a terra sob as botas nunca engana.',
         personality: 'Contemplative e gentil, some por horas para olhar um céu que a névoa esconde. Tem memória de elefante para constelações e nenhuma para compromissos. Acredita que todo desvio do caminho já estava desenhado nas estrelas.',
         stats: { FOR: 8, DES: 14, CON: 14, INT: 12, SAB: 17, CAR: 10 },
+        gear: {
+          classKit: 'Armadura de couro, escudo, foice, foco druídico (cajado), Kit de Explorador, Kit de Herbalismo',
+          classCoins: 9,
+          classGold: 50,
+          originKit: 'cajado, Suprimentos de Calígrafo, livro de história, 8 folhas de pergaminho, túnica',
+          originCoins: 8,
+          originGold: 50,
+          originAttacks: ['Cajado +1 (1d6−1 contundente)'],
+          bareAc: 12,
+        },
         details: {
           combat: 'PV 24 · CA 15 · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 15 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +2, CON +2, INT +3, SAB +5, CAR +0 (treinadas: INT e SAB)',
@@ -690,6 +838,16 @@ const CLASSES_DATA = [
         quote: 'Não preciso de pergaminhos para lembrar que meu sangue queima.',
         personality: 'Orgulhoso, generoso e dramático como um pôr do sol. Faz questão de entrar por último e falar primeiro. Esconde de todos que já perdeu o controle do fogo uma vez, e que ainda sonha com as cinzas.',
         stats: { FOR: 8, DES: 14, CON: 13, INT: 11, SAB: 12, CAR: 17 },
+        gear: {
+          classKit: 'Lança, 2 adagas, foco arcano (cristal), Kit de Explorador de Masmorras',
+          classCoins: 28,
+          classGold: 50,
+          originKit: 'baralho, perfume, roupas finas',
+          originCoins: 29,
+          originGold: 50,
+          bareAc: 15,
+          bareAcNote: 'escamas dracônicas',
+        },
         details: {
           combat: 'PV 20 · CA 15 (escamas dracônicas) · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d6 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +2, CON +3, INT +0, SAB +1, CAR +5 (treinadas: CON e CAR)',
@@ -726,6 +884,16 @@ const CLASSES_DATA = [
         quote: 'A bruma tenta me prender, mas ela obedece quando eu ordeno.',
         personality: 'Voz baixa, olhar firme e um talento incômodo para terminar a frase dos outros. Cresceu em caravanas e negocia até com o destino. Precisa de silêncio para não ouvir pensamentos demais, por isso ama a neve.',
         stats: { FOR: 8, DES: 14, CON: 14, INT: 12, SAB: 10, CAR: 17 },
+        gear: {
+          classKit: 'Lança, 2 adagas, foco arcano (cristal), Kit de Explorador de Masmorras',
+          classCoins: 28,
+          classGold: 50,
+          originKit: 'Ferramentas de Navegador, 2 algibeiras, roupas de viagem',
+          originCoins: 22,
+          originGold: 50,
+          bareAc: 12,
+          bareAcNote: '15 com Armadura Arcana',
+        },
         details: {
           combat: 'PV 20 · CA 12 (15 com Armadura Arcana) · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d6 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +2, CON +4, INT +1, SAB +0, CAR +5 (treinadas: CON e CAR)',
@@ -763,6 +931,16 @@ const CLASSES_DATA = [
         quote: 'Antes que o trovão chegue, o estrago já foi feito.',
         personality: 'Enorme, tímide e cercade de pequenos desastres elétricos. Prefere sinais e tambor a palavras, e pede desculpas aos móveis que quebra. Quando enfim levanta a voz, até a chuva faz silêncio.',
         stats: { FOR: 8, DES: 15, CON: 13, INT: 10, SAB: 12, CAR: 17 },
+        gear: {
+          classKit: 'Lança, 2 adagas, foco arcano (cristal), Kit de Explorador de Masmorras',
+          classCoins: 28,
+          classGold: 50,
+          originKit: 'tambor, espelho, 2 fantasias, perfume, roupas de viagem',
+          originCoins: 11,
+          originGold: 50,
+          bareAc: 12,
+          bareAcNote: '15 com Armadura Arcana',
+        },
         details: {
           combat: 'PV 17 · CA 12 (15 com Armadura Arcana) · Iniciativa +2 · Deslocamento 10,5 m · Percepção Passiva 11 · Dados de Vida 3d6 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +2, CON +3, INT +0, SAB +1, CAR +5 (treinadas: CON e CAR)',
@@ -807,6 +985,15 @@ const CLASSES_DATA = [
         quote: 'Guardo segredos melhores que tesouros, e minha espada cobra o preço de cada erro.',
         personality: 'Elegante, curiosa e reservada, trocou os salões da família por ruínas e livros proibidos. Estuda o inimigo antes de sacar a espada e raramente perde uma aposta. Distrai-se com inscrições antigas nos piores momentos.',
         stats: { FOR: 17, DES: 12, CON: 13, INT: 15, SAB: 10, CAR: 8 },
+        gear: {
+          classKit: 'Cota de malha, espada grande, mangual, 8 azagaias, Kit de Explorador de Masmorras',
+          classCoins: 4,
+          classGold: 155,
+          originKit: 'xadrez-do-Dragão, perfume, roupas finas',
+          originCoins: 29,
+          originGold: 50,
+          bareAc: 11,
+        },
         details: {
           combat: 'PV 25 · CA 17 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d10 · Bônus de Proficiência +2',
           saves: 'FOR +5, DES +1, CON +3, INT +2, SAB +0, CAR −1 (treinadas: FOR e CON)',
@@ -846,6 +1033,16 @@ const CLASSES_DATA = [
         quote: 'Viva e deixe viver. Mas encoste em quem não pode se defender e conhecerá minhas duas lâminas.',
         personality: 'Orc criado pela família Evenwood, é irmão de coração de Rowan e se apresenta com o sobrenome cheio de orgulho. Bem-humorado, disciplinado e coruja com crianças. Não suporta valentões e nunca recusa um duelo justo.',
         stats: { FOR: 13, DES: 17, CON: 15, INT: 8, SAB: 12, CAR: 10 },
+        gear: {
+          classKit: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, Kit de Explorador de Masmorras',
+          classCoins: 11,
+          classGold: 155,
+          originKit: 'lança, arco curto, 20 flechas, Kit de Curandeiro, dados, aljava, roupas de viagem',
+          originCoins: 14,
+          originGold: 50,
+          originAttacks: ['Lança +3 (1d6+1 perfurante, arremesso 6/18 m)', 'Arco Curto +5 (1d6+3 perfurante, 24/96 m)'],
+          bareAc: 13,
+        },
         details: {
           combat: 'PV 28 · CA 15 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d10 · Bônus de Proficiência +2',
           saves: 'FOR +3, DES +3, CON +4, INT −1, SAB +1, CAR +0 (treinadas: FOR e CON)',
@@ -884,6 +1081,16 @@ const CLASSES_DATA = [
         quote: 'Julgo pelas ações e não erro uma flecha quando a liberdade está em jogo.',
         personality: 'Observadore e econômique com as palavras, conta as saídas de todo lugar em que entra. Roubou por fome, depois por hábito, e agora tenta equilibrar a balança. Tem um fraco por moedas brilhantes e causas perdidas.',
         stats: { FOR: 10, DES: 17, CON: 15, INT: 12, SAB: 13, CAR: 8 },
+        gear: {
+          classKit: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, Kit de Explorador de Masmorras',
+          classCoins: 11,
+          classGold: 155,
+          originKit: '2 adagas, Ferramentas de Ladrão, 2 algibeiras, pé de cabra, roupas de viagem',
+          originCoins: 16,
+          originGold: 50,
+          originAttacks: ['Adaga +5 (1d4+3 perfurante, arremesso 6/18 m)'],
+          bareAc: 13,
+        },
         details: {
           combat: 'PV 28 · CA 15 · Iniciativa +5 · Deslocamento 10,5 m · Percepção Passiva 13 · Dados de Vida 3d10 · Bônus de Proficiência +2',
           saves: 'FOR +2, DES +3, CON +4, INT +1, SAB +1, CAR −1 (treinadas: FOR e CON)',
@@ -930,6 +1137,15 @@ const CLASSES_DATA = [
         quote: 'Silêncio nos corredores, olhos nos pergaminhos e ferramentas sempre prontas.',
         personality: 'Metódica, irônica e apaixonada por bibliotecas alheias. Só rouba o que merece ser lido e devolve o que não presta. Carrega a culpa de um inocente condenado em seu lugar, e guarda o nome dele costurado na luva.',
         stats: { FOR: 8, DES: 17, CON: 13, INT: 15, SAB: 12, CAR: 10 },
+        gear: {
+          classKit: 'Armadura de couro, 2 adagas, espada curta, arco curto, 20 flechas, aljava, Ferramentas de Ladrão, Kit de Assaltante',
+          classCoins: 8,
+          classGold: 100,
+          originKit: 'Suprimentos de Calígrafo, lâmpada, 3 frascos de óleo, 12 folhas de pergaminho, roupas finas',
+          originCoins: 23,
+          originGold: 50,
+          bareAc: 13,
+        },
         details: {
           combat: 'PV 21 · CA 14 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +5, CON +1, INT +4, SAB +1, CAR +0 (treinadas: DES e INT)',
@@ -967,6 +1183,15 @@ const CLASSES_DATA = [
         quote: 'A justiça não pede licença ao tirano: às vezes ela entra pela janela.',
         personality: 'Serralheiro de mão cheia que cansou de fazer trancas para tiranos e passou a abri-las. Fala alto, trabalha em silêncio e avalia portas como outros avaliam vinho. Não perdoa quem lucra com o medo dos outros.',
         stats: { FOR: 13, DES: 17, CON: 14, INT: 13, SAB: 10, CAR: 8 },
+        gear: {
+          classKit: 'Armadura de couro, 2 adagas, espada curta, arco curto, 20 flechas, aljava, Ferramentas de Ladrão, Kit de Assaltante',
+          classCoins: 8,
+          classGold: 100,
+          originKit: 'Ferramentas de Ferreiro, 2 algibeiras, roupas de viagem',
+          originCoins: 32,
+          originGold: 50,
+          bareAc: 13,
+        },
         details: {
           combat: 'PV 27 · CA 14 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 12 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR +1, DES +5, CON +2, INT +3, SAB +0, CAR −1 (treinadas: DES e INT)',
@@ -1004,6 +1229,16 @@ const CLASSES_DATA = [
         quote: 'Faço amigos com facilidade e enfrento tiranos sem hesitar, mesmo desconfiando até da própria sombra.',
         personality: 'Simpátique com todo mundo e desconfiade de quase todos. Fugiu de um navio-prisão com a força da mente e ainda não sabe explicar como. Sente falta do mar e do irmão Evendur, com quem troca cartas cheias de piadas ruins.',
         stats: { FOR: 10, DES: 17, CON: 13, INT: 12, SAB: 15, CAR: 8 },
+        gear: {
+          classKit: 'Armadura de couro, 2 adagas, espada curta, arco curto, 20 flechas, aljava, Ferramentas de Ladrão, Kit de Assaltante',
+          classCoins: 8,
+          classGold: 100,
+          originKit: 'adaga, Ferramentas de Navegador, corda, roupas de viagem',
+          originCoins: 20,
+          originGold: 50,
+          originAttacks: ['Adaga +5 (1d4+3 perfurante, arremesso 6/18 m)'],
+          bareAc: 13,
+        },
         details: {
           combat: 'PV 21 · CA 14 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 16 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR +0, DES +5, CON +1, INT +3, SAB +2, CAR −1 (treinadas: DES e INT)',
@@ -1049,6 +1284,17 @@ const CLASSES_DATA = [
         quote: 'A academia me expulsou por ler o que temia. Agora só eu sei como fechar essas portas.',
         personality: 'Brilhante, impaciente e com três planos para cada problema, o terceiro sempre envolvendo fogo. Finge que não se importa com a expulsão, mas ainda usa o broche da academia. Respeita quem admite que não sabe.',
         stats: { FOR: 8, DES: 14, CON: 14, INT: 17, SAB: 12, CAR: 10 },
+        gear: {
+          classKit: '2 adagas, foco arcano (cajado), Kit de Erudito, livro de magias, túnica',
+          classCoins: 5,
+          classGold: 55,
+          originKit: 'cajado, Suprimentos de Calígrafo, livro de história, 8 folhas de pergaminho, túnica',
+          originCoins: 8,
+          originGold: 50,
+          originAttacks: ['Cajado +1 (1d6−1 contundente)'],
+          bareAc: 12,
+          bareAcNote: '15 com Armadura Arcana',
+        },
         details: {
           combat: 'PV 20 · CA 12 (15 com Armadura Arcana) · Iniciativa +4 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d6 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +2, CON +2, INT +5, SAB +3, CAR +0 (treinadas: INT e SAB)',
@@ -1086,6 +1332,16 @@ const CLASSES_DATA = [
         quote: 'Já vi como esta noite termina. Por isso trouxe uma segunda corda.',
         personality: 'Calmo, gentil e péssimo mentiroso: quando prevê algo ruim, o rosto entrega. Registra sonhos em um diário e anda pela mata como se lesse um livro. Tem medo do dia em que olhar para o futuro e não ver nada.',
         stats: { FOR: 8, DES: 15, CON: 13, INT: 17, SAB: 12, CAR: 10 },
+        gear: {
+          classKit: '2 adagas, foco arcano (cajado), Kit de Erudito, livro de magias, túnica',
+          classCoins: 5,
+          classGold: 55,
+          originKit: 'Suprimentos de Calígrafo, lâmpada, 3 frascos de óleo, 12 folhas de pergaminho, roupas finas',
+          originCoins: 23,
+          originGold: 50,
+          bareAc: 12,
+          bareAcNote: '15 com Armadura Arcana',
+        },
         details: {
           combat: 'PV 17 · CA 12 (15 com Armadura Arcana) · Iniciativa +2 · Deslocamento 10,5 m · Percepção Passiva 13 · Dados de Vida 3d6 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +2, CON +1, INT +5, SAB +3, CAR +0 (treinadas: INT e SAB)',
@@ -1122,6 +1378,16 @@ const CLASSES_DATA = [
         quote: 'Entalhei seu nome na minha muralha. Agora é problema meu manter você vivo.',
         personality: 'Pacífique e metódique, conversa com pedras enquanto grava runas. Mostra afeto consertando as coisas dos outros sem avisar. Esquece o plano no meio da luta, mas nunca esquece de proteger quem está ao lado.',
         stats: { FOR: 8, DES: 14, CON: 14, INT: 17, SAB: 12, CAR: 10 },
+        gear: {
+          classKit: '2 adagas, foco arcano (cajado), Kit de Erudito, livro de magias, túnica',
+          classCoins: 5,
+          classGold: 55,
+          originKit: 'Ferramentas de Pedreiro, 2 algibeiras, roupas de viagem',
+          originCoins: 32,
+          originGold: 50,
+          bareAc: 12,
+          bareAcNote: '15 com Armadura Arcana',
+        },
         details: {
           combat: 'PV 23 · CA 12 (15 com Armadura Arcana) · Iniciativa +2 · Deslocamento 9 m · Percepção Passiva 11 · Dados de Vida 3d6 · Bônus de Proficiência +2',
           saves: 'FOR −1, DES +2, CON +2, INT +5, SAB +3, CAR +0 (treinadas: INT e SAB)',
@@ -1165,6 +1431,16 @@ const CLASSES_DATA = [
         quote: 'O medo agita o pulso; a quietude encontra a brecha.',
         personality: 'Fez voto de falar só quando for indispensável, e conversa por sinais e pela flauta. Já foi o marinheiro mais briguento do porto, e a calma de hoje é treino diário. Seu silêncio consola mais do que muito discurso.',
         stats: { FOR: 12, DES: 17, CON: 13, INT: 10, SAB: 15, CAR: 8 },
+        gear: {
+          classKit: 'Lança, 5 adagas, flauta, Kit de Aventureiro',
+          classCoins: 11,
+          classGold: 50,
+          originKit: 'adaga, Ferramentas de Navegador, corda, roupas de viagem',
+          originCoins: 20,
+          originGold: 50,
+          bareAc: 15,
+          bareAcNote: 'Defesa sem Armadura',
+        },
         details: {
           combat: 'PV 21 · CA 15 (Defesa sem Armadura) · Iniciativa +3 · Deslocamento 12 m · Percepção Passiva 14 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR +3, DES +5, CON +1, INT +0, SAB +2, CAR −1 (treinadas: FOR e DES)',
@@ -1201,6 +1477,17 @@ const CLASSES_DATA = [
         quote: 'Nem a pedra fria nem a noite longa dobram uma mente firme.',
         personality: 'Firme, compassiva e sem nenhuma ilusão sobre a morte. Usa uma máscara branca ao lutar e a tira para curar, até mesmo inimigos rendidos. É perfeccionista e trata o próprio cansaço como falha de caráter.',
         stats: { FOR: 10, DES: 17, CON: 13, INT: 12, SAB: 15, CAR: 8 },
+        gear: {
+          classKit: 'Lança, 5 adagas, Suprimentos de Calígrafo, Kit de Aventureiro',
+          classCoins: 11,
+          classGold: 50,
+          originKit: 'arco curto, 20 flechas, Ferramentas de Cartógrafo, aljava, roupas de viagem, saco de dormir, tenda',
+          originCoins: 3,
+          originGold: 50,
+          originAttacks: ['Arco Curto +5 (1d6+3 perfurante, 24/96 m)'],
+          bareAc: 15,
+          bareAcNote: 'Defesa sem Armadura',
+        },
         details: {
           combat: 'PV 21 · CA 15 (Defesa sem Armadura) · Iniciativa +3 · Deslocamento 12 m · Percepção Passiva 14 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR +2, DES +5, CON +1, INT +1, SAB +2, CAR −1 (treinadas: FOR e DES)',
@@ -1240,6 +1527,16 @@ const CLASSES_DATA = [
         quote: 'Meu corpo é o único templo que não pode ser saqueado.',
         personality: 'Pequene, imóvel e fácil de esquecer em um canto, exatamente como prefere. Entalha bichinhos de madeira e os deixa nos bolsos de quem parece triste. Não aceita ordens, só pedidos, e guarda rancor com notável organização.',
         stats: { FOR: 10, DES: 17, CON: 13, INT: 12, SAB: 15, CAR: 8 },
+        gear: {
+          classKit: 'Lança, 5 adagas, Ferramentas de Entalhador, Kit de Aventureiro',
+          classCoins: 11,
+          classGold: 50,
+          originKit: '2 adagas, Ferramentas de Ladrão, baralho, 2 algibeiras, roupas de viagem, saco de dormir',
+          originCoins: 16,
+          originGold: 50,
+          bareAc: 15,
+          bareAcNote: 'Defesa sem Armadura',
+        },
         details: {
           combat: 'PV 21 · CA 15 (Defesa sem Armadura) · Iniciativa +3 · Deslocamento 12 m · Percepção Passiva 12 · Dados de Vida 3d8 · Bônus de Proficiência +2',
           saves: 'FOR +2, DES +5, CON +1, INT +1, SAB +2, CAR −1 (treinadas: FOR e DES)',
@@ -1284,6 +1581,15 @@ const CLASSES_DATA = [
         quote: 'Se eu cair aqui, que seja de frente e com o juramento intacto.',
         personality: 'Nobre no berço e no trato, cumpre a palavra dada mesmo quando custa caro. Inspira confiança imediata, embora seja dura demais consigo mesma. Canta baixinho ao polir a armadura e fica vermelha se alguém escuta.',
         stats: { FOR: 17, DES: 10, CON: 13, INT: 8, SAB: 12, CAR: 15 },
+        gear: {
+          classKit: 'Cota de malha, escudo, espada longa, 6 azagaias, símbolo sagrado, Kit de Sacerdote',
+          classCoins: 9,
+          classGold: 150,
+          originKit: 'xadrez-do-Dragão, perfume, roupas finas',
+          originCoins: 29,
+          originGold: 50,
+          bareAc: 10,
+        },
         details: {
           combat: 'PV 25 · CA 18 · Iniciativa +0 · Deslocamento 9 m · Percepção Passiva 11 · Dados de Vida 3d10 · Bônus de Proficiência +2',
           saves: 'FOR +3, DES +0, CON +1, INT −1, SAB +3, CAR +4 (treinadas: SAB e CAR)',
@@ -1322,6 +1628,16 @@ const CLASSES_DATA = [
         quote: 'Prometi guardar este caminho, mesmo que o sol nunca mais volte.',
         personality: 'Veterano cansado que segue em pé por pura promessa. Fala pouco do passado, dorme mal e acorda pronto. É severo com os cruéis, paciente com os assustados e secretamente louco por torta de maçã.',
         stats: { FOR: 17, DES: 10, CON: 14, INT: 8, SAB: 12, CAR: 14 },
+        gear: {
+          classKit: 'Cota de malha, escudo, espada longa, 6 azagaias, símbolo sagrado, Kit de Sacerdote',
+          classCoins: 9,
+          classGold: 150,
+          originKit: 'lança, arco curto, 20 flechas, Kit de Curandeiro, baralho, aljava, roupas de viagem',
+          originCoins: 14,
+          originGold: 50,
+          originAttacks: ['Lança +5 (1d6+3 perfurante, arremesso 6/18 m)', 'Arco Curto +2 (1d6 perfurante, 24/96 m)'],
+          bareAc: 10,
+        },
         details: {
           combat: 'PV 34 · CA 18 · Iniciativa +0 · Deslocamento 9 m · Percepção Passiva 13 · Dados de Vida 3d10 · Bônus de Proficiência +2',
           saves: 'FOR +3, DES +0, CON +2, INT −1, SAB +3, CAR +4 (treinadas: SAB e CAR)',
@@ -1361,6 +1677,15 @@ const CLASSES_DATA = [
         quote: 'Dizem que nasci das trevas. Por isso aprendi a acender velas.',
         personality: 'Radiante e teimose, decidiu que sua origem não escreve seu destino. Planta flores nos chifres da armadura e toca alaúde nas noites ruins. Perdoa rápido demais, menos a si mesme.',
         stats: { FOR: 17, DES: 10, CON: 13, INT: 8, SAB: 12, CAR: 15 },
+        gear: {
+          classKit: 'Cota de malha, escudo, espada longa, 6 azagaias, símbolo sagrado, Kit de Sacerdote',
+          classCoins: 9,
+          classGold: 150,
+          originKit: 'alaúde, espelho, 2 fantasias, perfume, roupas de viagem',
+          originCoins: 11,
+          originGold: 50,
+          bareAc: 10,
+        },
         details: {
           combat: 'PV 25 · CA 18 · Iniciativa +0 · Deslocamento 9 m · Percepção Passiva 11 · Dados de Vida 3d10 · Bônus de Proficiência +2',
           saves: 'FOR +3, DES +0, CON +1, INT −1, SAB +3, CAR +4 (treinadas: SAB e CAR)',
@@ -1406,6 +1731,16 @@ const CLASSES_DATA = [
         quote: 'O sangue na neve seca devagar, e sempre aponta o covil.',
         personality: 'Miúda, destemida e inseparável de Cinza, a loba que monta como se fosse um pônei. Fala com animais em tom normal e com nobres em tom de bronca. Tem riso fácil, faro excelente e zero senso de perigo.',
         stats: { FOR: 12, DES: 17, CON: 13, INT: 8, SAB: 15, CAR: 10 },
+        gear: {
+          classKit: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, foco druídico (ramo de visco), Kit de Aventureiro',
+          classCoins: 7,
+          classGold: 150,
+          originKit: 'arco curto, 20 flechas, Ferramentas de Cartógrafo, aljava, roupas de viagem, saco de dormir, tenda',
+          originCoins: 3,
+          originGold: 50,
+          originAttacks: ['Arco Curto +7 (1d6+3 perfurante, 24/96 m)'],
+          bareAc: 13,
+        },
         details: {
           combat: 'PV 25 · CA 15 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 14 · Dados de Vida 3d10 · Bônus de Proficiência +2',
           saves: 'FOR +3, DES +5, CON +1, INT −1, SAB +2, CAR +0 (treinadas: FOR e DES)',
@@ -1443,6 +1778,16 @@ const CLASSES_DATA = [
         quote: 'Não acenda fogueira à noite se quiser ver o próximo dia.',
         personality: 'Ex-contrabandista paranoico que transformou a paranoia em profissão. Dorme sentado, come frio e conhece cada trilha do pinhal pelo cheiro. Reclama do grupo o tempo inteiro e é sempre o último a recuar.',
         stats: { FOR: 12, DES: 17, CON: 14, INT: 8, SAB: 14, CAR: 10 },
+        gear: {
+          classKit: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, foco druídico (ramo de visco), Kit de Aventureiro',
+          classCoins: 7,
+          classGold: 150,
+          originKit: '2 adagas, Ferramentas de Ladrão, 2 algibeiras, pé de cabra, roupas de viagem',
+          originCoins: 16,
+          originGold: 50,
+          originAttacks: ['Adaga +5 (1d4+3 perfurante, arremesso 6/18 m)'],
+          bareAc: 13,
+        },
         details: {
           combat: 'PV 31 · CA 15 · Iniciativa +7 · Deslocamento 9 m · Percepção Passiva 14 · Dados de Vida 3d10 · Bônus de Proficiência +2',
           saves: 'FOR +3, DES +5, CON +2, INT −1, SAB +2, CAR +0 (treinadas: FOR e DES)',
@@ -1481,6 +1826,16 @@ const CLASSES_DATA = [
         quote: 'Uma flecha bem posta poupa dez golpes no escuro.',
         personality: 'Voltou de um passeio de uma tarde em Faéria e descobriu que dez anos tinham passado. Desde então vive sem pressa, com um encanto meio triste e uma mira assustadora. Guarda promessas como quem guarda relíquias.',
         stats: { FOR: 12, DES: 17, CON: 13, INT: 8, SAB: 15, CAR: 10 },
+        gear: {
+          classKit: 'Armadura de couro batido, cimitarra, espada curta, arco longo, 20 flechas, aljava, foco druídico (ramo de visco), Kit de Aventureiro',
+          classCoins: 7,
+          classGold: 150,
+          originKit: '2 adagas, Ferramentas de Ladrão, baralho, 2 algibeiras, roupas de viagem, saco de dormir',
+          originCoins: 16,
+          originGold: 50,
+          originAttacks: ['Adaga +5 (1d4+3 perfurante, arremesso 6/18 m)'],
+          bareAc: 13,
+        },
         details: {
           combat: 'PV 25 · CA 15 · Iniciativa +3 · Deslocamento 9 m · Percepção Passiva 16 · Dados de Vida 3d10 · Bônus de Proficiência +2',
           saves: 'FOR +3, DES +5, CON +1, INT −1, SAB +2, CAR +0 (treinadas: FOR e DES)',
@@ -2447,7 +2802,7 @@ function renderCharactersView() {
                   class="btn ${isSelected || claimedByOther ? '' : 'btn-crimson'}"
                   ${claimedByOther ? 'disabled' : ''}
                   style="width: 100%;"
-                  onclick="chooseCharacter('${cls.id}', '${char.id}')"
+                  onclick="openGearDialog('${cls.id}', '${char.id}')"
                 >
                   ${claimedByOther ? 'Indisponível' : isSelected ? 'Escolhido' : 'Escolher Personagem'}
                 </button>
@@ -2467,8 +2822,152 @@ function renderCharactersView() {
   animateStatBars(container);
 }
 
+/* Equipamento inicial: pacote pronto ("kit") ou dinheiro ("gold"), separadamente
+   para a classe e para o antecedente, como no Livro do Jogador. */
+const DEFAULT_GEAR = { cls: 'kit', origin: 'kit' };
+
+function normalizeGear(gear) {
+  return {
+    cls: gear?.cls === 'gold' ? 'gold' : 'kit',
+    origin: gear?.origin === 'gold' ? 'gold' : 'kit',
+  };
+}
+
+const plainText = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+const upperFirst = (s) => s[0].toUpperCase() + s.slice(1);
+
+// Devolve o personagem com CA, ataques e equipamento de acordo com a escolha
+function applyGear(char, rawGear) {
+  const g = char.gear;
+  if (!g || !char.details) return char;
+  const gear = normalizeGear(rawGear);
+  const hasClassKit = gear.cls === 'kit';
+  const hasOriginKit = gear.origin === 'kit';
+  const items = [hasClassKit ? g.classKit : '', hasOriginKit ? g.originKit : ''].filter(Boolean);
+  const coins = (hasClassKit ? g.classCoins : g.classGold) + (hasOriginKit ? g.originCoins : g.originGold);
+
+  // Ataques que não dependem de comprar arma continuam sempre na ficha
+  const natural = /^(Golpe dançante|Ataque Desarmado|Lâmina Psíquica)|arma de pacto/;
+  const owned = plainText(items.join(' '));
+  const mainAttacks = char.details.attacks
+    .replace(/\.$/, '')
+    .split(/; (?![^(]*\))/)
+    .filter((a) => natural.test(a) || owned.includes(plainText(a.split(/ [+−]\d/)[0])));
+  const spareAttacks = hasOriginKit ? g.originAttacks || [] : [];
+  if (mainAttacks.length + spareAttacks.length === 0) {
+    const str = calcMod(char.stats.FOR);
+    mainAttacks.push(`Ataque Desarmado ${str + 2 >= 0 ? '+' : '−'}${Math.abs(str + 2)} (${Math.max(0, 1 + str)} contundente)`);
+  }
+
+  const ac = hasClassKit ? char.ac : g.bareAc;
+  const combat = hasClassKit
+    ? char.details.combat
+    : char.details.combat.replace(/CA \d+( \([^)]*\))?/, `CA ${ac}${g.bareAcNote ? ` (${g.bareAcNote})` : ''}`);
+  const equipment = `${upperFirst([...items, `${coins} PO`].join('; '))}.`;
+
+  return {
+    ...char,
+    ac,
+    coins,
+    mainAttacks,
+    spareAttacks,
+    details: { ...char.details, combat, equipment, attacks: `${[...mainAttacks, ...spareAttacks].join('; ')}.` },
+  };
+}
+
+function gearOption(group, value, title, text, checked) {
+  return `
+    <label class="gear-option">
+      <input type="radio" name="gear-${group}" value="${value}" ${checked ? 'checked' : ''} />
+      <span class="gear-option-body">
+        <strong>${title}</strong>
+        <span>${escapeHtml(text)}</span>
+      </span>
+    </label>
+  `;
+}
+
+// editOnly: já é o personagem da pessoa e ela só quer trocar o equipamento
+function openGearDialog(classId, characterId, editOnly = false) {
+  if (state.isTransitioning || isChoosing) return;
+  const cls = CLASSES_DATA.find((c) => c.id === classId);
+  const char = cls?.characters.find((ch) => ch.id === characterId);
+  if (!char) return;
+  if (!char.gear) {
+    chooseCharacter(classId, characterId);
+    return;
+  }
+
+  const g = char.gear;
+  const current =
+    state.chosenCharacter?.characterId === characterId ? normalizeGear(state.chosenCharacter.gear) : DEFAULT_GEAR;
+  const coinsText = (n) => (n >= 0 ? ` e ${n} PO` : `. Custa ${-n} PO a mais, pagas com o dinheiro do antecedente`);
+  const dialog = document.getElementById('gear-dialog');
+
+  dialog.innerHTML = `
+    <form method="dialog" class="gear-form">
+      <h2 id="gear-title">Equipamento de ${escapeHtml(char.name)}</h2>
+      <p class="gear-intro">Pegue o material pronto ou fique com o dinheiro para fazer suas próprias compras.</p>
+
+      <fieldset class="gear-group">
+        <legend>Da classe: ${cls.name}</legend>
+        ${gearOption('cls', 'kit', 'Material básico', `${upperFirst(g.classKit)}${coinsText(g.classCoins)}.`, current.cls === 'kit')}
+        ${gearOption('cls', 'gold', `${g.classGold} PO em dinheiro`, 'Nenhum item. Você compra tudo.', current.cls === 'gold')}
+      </fieldset>
+
+      <fieldset class="gear-group">
+        <legend>Do antecedente: ${escapeHtml(char.background)}</legend>
+        ${gearOption('origin', 'kit', 'Material básico', `${upperFirst(g.originKit)}${coinsText(g.originCoins)}.`, current.origin === 'kit')}
+        ${gearOption('origin', 'gold', `${g.originGold} PO em dinheiro`, 'Nenhum item. Você compra tudo.', current.origin === 'gold')}
+      </fieldset>
+
+      <p id="gear-summary" class="gear-summary" aria-live="polite"></p>
+
+      <div class="gear-actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+        <button type="submit" class="btn btn-crimson">${editOnly ? 'Salvar equipamento' : `Escolher ${escapeHtml(char.name)}`}</button>
+      </div>
+    </form>
+  `;
+
+  const form = dialog.querySelector('form');
+  const readGear = () => {
+    const data = new FormData(form);
+    return normalizeGear({ cls: data.get('gear-cls'), origin: data.get('gear-origin') });
+  };
+  const updateSummary = () => {
+    const gear = readGear();
+    const result = applyGear(char, gear);
+    const missing =
+      gear.cls === 'gold'
+        ? ` Compre armas${result.ac < char.ac ? ', armadura' : ''}${classId === 'mago' ? ', livro de magias' : ''} e o que mais precisar antes da aventura.`
+        : '';
+    dialog.querySelector('#gear-summary').innerHTML =
+      `Você começa com <strong>${result.coins} PO</strong> e <strong>CA ${result.ac}</strong>.${missing}`;
+  };
+  updateSummary();
+  form.addEventListener('change', updateSummary);
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  form.addEventListener('submit', () => {
+    const gear = readGear();
+    if (editOnly) {
+      state.chosenCharacter = { classId, characterId, gear };
+      // A tela é redesenhada: preserva o que foi digitado e ainda não foi salvo
+      state.playerName = document.getElementById('player-name-input')?.value ?? state.playerName;
+      state.playerNotes = document.getElementById('player-notes-input')?.value ?? state.playerNotes;
+      saveCharacter();
+      renderSelectedView();
+      showToast('Equipamento atualizado!');
+    } else {
+      chooseCharacter(classId, characterId, gear);
+    }
+  });
+  dialog.showModal();
+}
+
 let isChoosing = false;
-async function chooseCharacter(classId, characterId) {
+async function chooseCharacter(classId, characterId, gear = DEFAULT_GEAR) {
   if (state.isTransitioning || isChoosing) return;
 
   // Com a mesa conectada, a escolha só vale depois que o banco confirma a reserva
@@ -2486,7 +2985,7 @@ async function chooseCharacter(classId, characterId) {
     }
   }
 
-  state.chosenCharacter = { classId, characterId };
+  state.chosenCharacter = { classId, characterId, gear: normalizeGear(gear) };
   saveCharacter();
   updateSelectedDot();
   GothicAudio.playSealStamp();
@@ -2549,8 +3048,9 @@ function renderSelectedView() {
   }
 
   const cls = CLASSES_DATA.find((c) => c.id === state.chosenCharacter.classId);
-  const char = cls?.characters.find((ch) => ch.id === state.chosenCharacter.characterId);
-  if (!cls || !char) return;
+  const baseChar = cls?.characters.find((ch) => ch.id === state.chosenCharacter.characterId);
+  if (!cls || !baseChar) return;
+  const char = applyGear(baseChar, state.chosenCharacter.gear);
 
   const [top1, top2] = getTopTwoKeys(char.stats);
   const info1 = ATTRIBUTES_MAP[top1];
@@ -2641,7 +3141,15 @@ function renderSelectedView() {
           </div>
 
           <div class="actions-row">
-            <button type="button" class="btn btn-crimson" onclick="copyCharacterSummary()">
+            <button id="sheet-btn" type="button" class="btn btn-crimson" onclick="downloadOfficialSheet()">
+              Baixar Ficha Oficial (PDF)
+            </button>
+            ${baseChar.gear ? `
+              <button type="button" class="btn" onclick="openGearDialog('${cls.id}', '${char.id}', true)">
+                Trocar Equipamento
+              </button>
+            ` : ''}
+            <button type="button" class="btn" onclick="copyCharacterSummary()">
               Copiar Resumo
             </button>
             <button type="button" class="btn" onclick="switchTab('party')">
@@ -2952,11 +3460,38 @@ function setSyncPill(mode, label) {
   text.textContent = label;
 }
 
+async function downloadOfficialSheet() {
+  const btn = document.getElementById('sheet-btn');
+  const cls = CLASSES_DATA.find((c) => c.id === state.chosenCharacter?.classId);
+  const base = cls?.characters.find((ch) => ch.id === state.chosenCharacter.characterId);
+  if (!btn || !base || btn.disabled) return;
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Escrevendo a ficha...';
+  try {
+    const { downloadSheet } = await import('./ficha.js');
+    await downloadSheet({
+      char: applyGear(base, state.chosenCharacter.gear),
+      cls,
+      playerName: document.getElementById('player-name-input')?.value ?? state.playerName,
+      playerNotes: document.getElementById('player-notes-input')?.value ?? state.playerNotes,
+    });
+    showToast('Ficha pronta! Ela continua editável.');
+  } catch (e) {
+    console.warn('Falha ao gerar a ficha:', e);
+    showToast('Não consegui gerar a ficha. Confira a internet e tente de novo.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+}
+
 function copyCharacterSummary() {
   if (!state.chosenCharacter) return;
   const cls = CLASSES_DATA.find((c) => c.id === state.chosenCharacter.classId);
-  const char = cls?.characters.find((ch) => ch.id === state.chosenCharacter.characterId);
-  if (!cls || !char) return;
+  const baseChar = cls?.characters.find((ch) => ch.id === state.chosenCharacter.characterId);
+  if (!cls || !baseChar) return;
+  const char = applyGear(baseChar, state.chosenCharacter.gear);
 
   const statsLine = STAT_KEYS.map(
     (key) => `${key} ${char.stats[key]} (${formatMod(char.stats[key])})`
