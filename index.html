@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crônicas das Brumas — D&amp;D 5e</title>
 
-  <!-- Fontes de Alta Legibilidade (Clima Medieval Sombrio + Conforto em Tela Escura) -->
+  <!-- Grenze Gotisch (títulos góticos) + Grenze (texto medieval legível) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400..800&family=Grenze:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
     rel="stylesheet"
   />
 
@@ -17,47 +17,20 @@
 </head>
 <body>
 
-  <!-- Cenário Fixo de Baróvia: Lua, Castelo Ravenloft, Pinheiros e Corvos -->
+  <!-- Cenário animado de Baróvia: lua, castelo, florestas, névoa e morcegos -->
   <div class="world-backdrop" aria-hidden="true">
-    <svg class="world-skyline" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice">
-      <defs>
-        <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#f2eadb" stop-opacity="0.22" />
-          <stop offset="50%" stop-color="#d4c9b5" stop-opacity="0.06" />
-          <stop offset="100%" stop-color="#0e0c0d" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-
-      <!-- Lua cheia enevoada -->
-      <circle cx="1080" cy="180" r="170" fill="url(#moonHalo)" />
-      <circle cx="1080" cy="180" r="48" fill="#efe6d4" opacity="0.2" />
-
-      <!-- Corvos distantes -->
-      <path class="raven-flight" d="M220 210 q8 -8 16 0 q8 -8 16 0 q-8 -2 -16 3 q-8 -5 -16 -3 z" fill="#090708" opacity="0.72" />
-      <path class="raven-flight r2" d="M520 265 q7 -7 14 0 q7 -7 14 0 q-7 -2 -14 3 q-7 -5 -14 -3 z" fill="#090708" opacity="0.65" />
-      <path class="raven-flight r3" d="M820 175 q6 -6 12 0 q6 -6 12 0 q-6 -1.5 -12 2.5 q-6 -4 -12 -2.5 z" fill="#090708" opacity="0.6" />
-
-      <!-- Montanha e silhueta do Castelo Ravenloft -->
-      <path
-        d="M840 820 L900 680 L965 620 L1000 580 L1018 580 L1018 525 L1026 485 L1035 525 L1035 562 L1064 562 L1064 495 L1073 442 L1082 495 L1082 544 L1108 544 L1108 475 L1118 422 L1128 475 L1128 540 L1158 540 L1158 492 L1166 456 L1175 492 L1175 560 L1202 560 L1202 522 L1210 490 L1219 522 L1219 595 L1265 628 L1340 700 L1440 820 Z"
-        fill="#080607"
-        opacity="0.92"
-      />
-      <!-- Janela carmesim discreta -->
-      <rect x="1114" y="492" width="6" height="12" fill="#9e252e" opacity="0.58" />
-
-      <!-- Pinheiros secos de Svalich -->
-      <path
-        d="M0 820 L0 685 L22 715 L36 645 L58 702 L82 618 L108 705 L132 652 L162 722 L198 638 L228 712 L268 670 L306 745 L355 710 L420 820 Z"
-        fill="#080607"
-        opacity="0.9"
-      />
-      <path
-        d="M1190 820 L1235 725 L1268 755 L1292 678 L1322 742 L1356 692 L1392 752 L1440 705 L1440 820 Z"
-        fill="#070607"
-        opacity="0.94"
-      />
-    </svg>
+    <div class="scene-moon"></div>
+    <div class="scene-lightning"></div>
+    <span class="bat b1"><svg viewBox="0 0 64 30" fill="currentColor"><path d="M32 9l2-5 2 4c5 0 9-3 12-7 6 3 12 9 15 17-5-2-9-1-12 3-3-3-7-2-10 2-3 0-6 2-9 6-3-4-6-6-9-6-3-4-7-5-10-2-3-4-7-5-12-3C4 10 10 4 16 1c3 4 7 7 12 7l2-4z"/></svg></span>
+    <span class="bat b2"><svg viewBox="0 0 64 30" fill="currentColor"><path d="M32 9l2-5 2 4c5 0 9-3 12-7 6 3 12 9 15 17-5-2-9-1-12 3-3-3-7-2-10 2-3 0-6 2-9 6-3-4-6-6-9-6-3-4-7-5-10-2-3-4-7-5-12-3C4 10 10 4 16 1c3 4 7 7 12 7l2-4z"/></svg></span>
+    <span class="bat b3"><svg viewBox="0 0 64 30" fill="currentColor"><path d="M32 9l2-5 2 4c5 0 9-3 12-7 6 3 12 9 15 17-5-2-9-1-12 3-3-3-7-2-10 2-3 0-6 2-9 6-3-4-6-6-9-6-3-4-7-5-10-2-3-4-7-5-12-3C4 10 10 4 16 1c3 4 7 7 12 7l2-4z"/></svg></span>
+    <span class="bat b4"><svg viewBox="0 0 64 30" fill="currentColor"><path d="M32 9l2-5 2 4c5 0 9-3 12-7 6 3 12 9 15 17-5-2-9-1-12 3-3-3-7-2-10 2-3 0-6 2-9 6-3-4-6-6-9-6-3-4-7-5-10-2-3-4-7-5-12-3C4 10 10 4 16 1c3 4 7 7 12 7l2-4z"/></svg></span>
+    <img class="scene-layer scene-castle" src="assets/castelo.svg" alt="" />
+    <div class="fog-bank f1"></div>
+    <img class="scene-layer scene-forest-far" src="assets/floresta-longe.svg" alt="" />
+    <div class="fog-bank f2"></div>
+    <img class="scene-layer scene-forest-near" src="assets/floresta-perto.svg" alt="" />
+    <div class="fog-bank f3"></div>
   </div>
   <div class="grain-overlay" aria-hidden="true"></div>
   <div class="vignette-overlay" aria-hidden="true"></div>
@@ -121,9 +94,20 @@
          ABA 1: GUIA RÁPIDO
          ===================================================================== -->
     <section id="view-guide" class="view-section active" aria-labelledby="guide-title">
-      <article class="tome-card intro-box">
+      <div class="hero">
+        <h1><span>Crônicas</span><span>das Brumas</span></h1>
+        <p>
+          A névoa se fechou atrás de você e a estrada para casa sumiu. No alto do penhasco, uma janela vermelha acabou de acender.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-crimson" onclick="switchTab('classes')">Escolher minha classe</button>
+          <button type="button" class="btn" onclick="document.getElementById('guide-start').scrollIntoView({ behavior: 'smooth' })">Primeira vez? Leia o guia</button>
+        </div>
+      </div>
+
+      <article id="guide-start" class="tome-card intro-box">
         <span class="test-badge">✦ Teste de Modificação Ativo</span>
-        <h1 id="guide-title">Colinha Rápida de Atributos</h1>
+        <h2 id="guide-title">Colinha Rápida de Atributos</h2>
         <p>
           Se este é o seu primeiro personagem em D&amp;D, comece por aqui. Os seis atributos abaixo mostram no que o seu herói é mais forte, ágil ou persuasivo — basta entender a ideia geral de cada sigla para escolher sua classe e personagem com segurança.
         </p>
@@ -238,7 +222,7 @@
       </div>
 
       <div class="cta-center">
-        <button type="button" class="btn btn-crimson" onclick="switchTab('classes')" style="padding: 13px 32px; font-size: 0.98rem;">
+        <button type="button" class="btn btn-crimson" onclick="switchTab('classes')">
           Explorar as Classes →
         </button>
       </div>
@@ -320,14 +304,15 @@
       </div>
 
       <p style="font-size: 0.94rem; color: var(--ink-secondary); margin-bottom: 14px;">
-        <strong>Status atual:</strong> <span id="modal-firebase-status" style="color: var(--brass);">Modo Local</span>
+        <strong>Status atual:</strong> <span id="modal-firebase-status" style="color: var(--moon);">Modo Local</span>
       </p>
 
-      <h3 style="font-size: 1rem; color: var(--brass); margin: 12px 0 6px;">1. Estrutura de Pastas (Vercel)</h3>
+      <h3 style="font-size: 1rem; color: var(--moon); margin: 12px 0 6px;">1. Estrutura de Pastas (Vercel)</h3>
       <div class="code-box">
         <pre>/
 ├── index.html          (estrutura da página)
 ├── styles.css          (estilos visuais e animações)
+├── assets/             (ilustrações do cenário)
 ├── script.js           (lógica, dados e áudio)
 ├── firebase.js         (módulo opcional Firebase)
 ├── vercel.json         (cache de imagens e segurança)
@@ -335,7 +320,7 @@
 └── images/             (ex.: barbaro-1.png, mago-2.png...)</pre>
       </div>
 
-      <h3 style="font-size: 1rem; color: var(--brass); margin: 12px 0 4px;">2. vercel.json</h3>
+      <h3 style="font-size: 1rem; color: var(--moon); margin: 12px 0 4px;">2. vercel.json</h3>
       <div class="code-box">
         <button type="button" class="btn btn-ghost copy-mini-btn" onclick="copyTextSnippet('vercel-json-code', 'vercel.json copiado!')">Copiar</button>
         <pre id="vercel-json-code">{
@@ -358,7 +343,7 @@
 }</pre>
       </div>
 
-      <h3 style="font-size: 1rem; color: var(--brass); margin: 12px 0 4px;">3. firestore.rules</h3>
+      <h3 style="font-size: 1rem; color: var(--moon); margin: 12px 0 4px;">3. firestore.rules</h3>
       <div class="code-box">
         <button type="button" class="btn btn-ghost copy-mini-btn" onclick="copyTextSnippet('firestore-rules-code', 'firestore.rules copiado!')">Copiar</button>
         <pre id="firestore-rules-code">rules_version = '2';
@@ -375,12 +360,12 @@ service cloud.firestore {
 }</pre>
       </div>
 
-      <h3 style="font-size: 1rem; color: var(--brass); margin: 12px 0 6px;">4. Checklist para Publicar</h3>
+      <h3 style="font-size: 1rem; color: var(--moon); margin: 12px 0 6px;">4. Checklist para Publicar</h3>
       <ol style="padding-left: 20px; font-size: 0.92rem; color: var(--ink-secondary); display: flex; flex-direction: column; gap: 6px;">
         <li>No <strong>Firebase Console</strong>, ative <em>Authentication</em> (Anônimo ou Google) e <em>Cloud Firestore</em>.</li>
         <li>Copie as chaves do app web para o bloco <code>STANDALONE_FIREBASE_CONFIG</code> no topo de <code>script.js</code>.</li>
         <li>Cole as regras acima na aba <em>Regras</em> do Firestore e publique.</li>
-        <li>Suba a pasta com <code>index.html</code>, <code>styles.css</code>, <code>script.js</code>, <code>firebase.js</code>, <code>vercel.json</code> e <code>images/</code> na <strong>Vercel</strong> (deploy estático direto).</li>
+        <li>Suba a pasta com <code>index.html</code>, <code>styles.css</code>, <code>script.js</code>, <code>firebase.js</code>, <code>vercel.json</code>, <code>assets/</code> e <code>images/</code> na <strong>Vercel</strong> (deploy estático direto).</li>
       </ol>
     </div>
   </div>

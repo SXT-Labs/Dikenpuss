@@ -1512,52 +1512,46 @@ const CLASSES_DATA = [
 /* =====================================================================
  * 3. RENDERIZAÇÃO DE RETRATOS (FUNÇÕES ISOLADAS)
  * ===================================================================== */
+const PORTRAIT_SCENES = ['castelo', 'floresta-perto', 'cemiterio'];
+
+const ARCH_OUTLINE = `
+  <svg class="arch-outline" viewBox="0 0 300 400" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+    <path d="M1.5 398.5V150Q15 49 150 1.5Q285 49 298.5 150V398.5Z" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+    <path d="M10 391V153Q23 58 150 12Q277 58 290 153V391Z" stroke-width="1" opacity="0.55" vector-effect="non-scaling-stroke" />
+  </svg>
+`;
+
+// Enquanto não houver foto em CHARACTER_IMAGES, mostra uma cena com o emblema da classe
 function buildPortraitPlaceholderMarkup(characterId, classId) {
-  const iconSvg = CLASS_ICONS[classId] || '';
+  const n = parseInt(characterId.split('-')[1], 10) || 1;
+  const scene = PORTRAIT_SCENES[(n - 1) % PORTRAIT_SCENES.length];
   return `
-    <div class="portrait-placeholder">
-      <div class="portrait-watermark" aria-hidden="true">${iconSvg}</div>
-      <span class="portrait-label">Espaço para Retrato</span>
-      <span class="portrait-id-tag">${characterId}</span>
-    </div>
+    <div class="arch-moon"></div>
+    <img class="arch-scene is-${scene}" src="assets/${scene}.svg" alt="" loading="lazy" />
+    <div class="arch-emblem" aria-hidden="true">${CLASS_ICONS[classId] || ''}</div>
+    <div class="arch-fog"></div>
   `;
 }
 
 function renderCharacterPortrait(character, cls) {
   const rawUrl = CHARACTER_IMAGES[character.id];
   const imageUrl = typeof rawUrl === 'string' ? rawUrl.trim() : '';
-
-  if (imageUrl) {
-    return `
-      <div class="tarokka-portrait">
-        <div class="tarokka-frame-inner has-image">
-          <img
-            class="portrait-img"
-            src="${imageUrl}"
-            alt="Retrato de ${character.name} (${cls.name})"
-            loading="lazy"
-            onerror="handlePortraitError(this, '${character.id}', '${cls.id}')"
-          />
-        </div>
-      </div>
-    `;
-  }
-
-  return `
-    <div class="tarokka-portrait">
-      <div class="tarokka-frame-inner">
-        ${buildPortraitPlaceholderMarkup(character.id, cls.id)}
-      </div>
-    </div>
-  `;
+  const inner = imageUrl
+    ? `<img
+        class="portrait-img"
+        src="${imageUrl}"
+        alt="Retrato de ${character.name} (${cls.name})"
+        loading="lazy"
+        onerror="handlePortraitError(this, '${character.id}')"
+      />`
+    : buildPortraitPlaceholderMarkup(character.id, cls.id);
+  return `<div style="position: relative;"><div class="arch-window">${inner}</div>${ARCH_OUTLINE}</div>`;
 }
 
 function handlePortraitError(img, charId) {
-  const inner = img.closest('.tarokka-frame-inner');
+  const inner = img.closest('.arch-window');
   if (!inner) return;
-  inner.classList.remove('has-image');
-  const classId = charId.split('-')[0];
-  inner.innerHTML = buildPortraitPlaceholderMarkup(charId, classId);
+  inner.innerHTML = buildPortraitPlaceholderMarkup(charId, charId.split('-')[0]);
 }
 
 /* =====================================================================
@@ -1881,8 +1875,8 @@ const CLASS_ICONS = {
 function getWaxSealSvg(stampNow = false) {
   return `
     <svg class="wax-seal-floating ${stampNow ? 'stamp-now' : ''}" viewBox="0 0 80 80" aria-label="Escolhido">
-      <path d="M40 5 C49 4, 56 10, 64 14 C71 18, 76 26, 75 35 C74 44, 77 52, 70 60 C63 68, 55 75, 45 75 C35 75, 25 76, 17 69 C9 62, 5 52, 6 42 C7 32, 4 23, 12 16 C20 9, 30 6, 40 5 Z" fill="#8b1e26" stroke="#c93842" stroke-width="2" />
-      <circle cx="40" cy="40" r="22" fill="none" stroke="#d6ae65" stroke-width="1.2" opacity="0.7" />
+      <path d="M40 5 C49 4, 56 10, 64 14 C71 18, 76 26, 75 35 C74 44, 77 52, 70 60 C63 68, 55 75, 45 75 C35 75, 25 76, 17 69 C9 62, 5 52, 6 42 C7 32, 4 23, 12 16 C20 9, 30 6, 40 5 Z" fill="#a3182a" stroke="#d42f43" stroke-width="2" />
+      <circle cx="40" cy="40" r="22" fill="none" stroke="#f3c3c9" stroke-width="1.2" opacity="0.7" />
       <path d="M40 24 L43 35 L54 35 L45 42 L48 53 L40 46 L32 53 L35 42 L26 35 L37 35 Z" fill="#f2eadb" opacity="0.88" />
     </svg>
   `;
@@ -1982,6 +1976,8 @@ function updateTabIndicator(tabName) {
   const activeBtn = document.getElementById(`tab-btn-${tabName}`);
   const indicator = document.getElementById('tab-indicator');
   if (!activeBtn || !indicator) return;
+  const wrap = activeBtn.closest('.nav-wrapper');
+  wrap?.scrollTo({ left: activeBtn.offsetLeft - (wrap.clientWidth - activeBtn.offsetWidth) / 2, behavior: 'smooth' });
   indicator.style.width = `${activeBtn.offsetWidth}px`;
   indicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
 }
@@ -2025,6 +2021,7 @@ function switchTab(targetTab, options = {}) {
       v.className = 'view-section';
     });
     state.activeTab = targetTab;
+    updateSceneDim();
     renderTarget();
     views[targetTab].classList.add('active');
     window.scrollTo({ top: 0 });
@@ -2050,6 +2047,7 @@ function switchTab(targetTab, options = {}) {
   setTimeout(() => {
     outEl.className = 'view-section';
     state.activeTab = targetTab;
+    updateSceneDim();
     state.confirmingClear = false;
     renderTarget();
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -2244,14 +2242,54 @@ function renderCharMetaPills(char) {
     const neutralCls = char.isNeutral ? ' is-neutral' : '';
     pills.push(`<span class="meta-pill is-pronoun${neutralCls}">${escapeHtml(char.pronouns)}</span>`);
   }
-  if (char.level) pills.push(`<span class="meta-pill tabular">Nível ${char.level}</span>`);
   if (char.race) pills.push(`<span class="meta-pill">${escapeHtml(char.race)}</span>`);
-  if (char.hp) pills.push(`<span class="meta-pill tabular">${char.hp} PV</span>`);
-  if (char.ac) pills.push(`<span class="meta-pill tabular">CA ${char.ac}</span>`);
   if (char.subclass) pills.push(`<span class="meta-pill">${escapeHtml(char.subclass)}</span>`);
   if (char.background) pills.push(`<span class="meta-pill">${escapeHtml(char.background)}</span>`);
   if (!pills.length) return '';
   return `<div class="char-meta-row">${pills.join('')}</div>`;
+}
+
+let vitalSeq = 0;
+// Nível, vida e CA em medidores separados. O número é texto real; o desenho é decorativo.
+function renderCharVitals(char) {
+  const id = `vital-${++vitalSeq}`;
+  const HEART = 'M40 72C18 55 5 42 5 26C5 14 14 7 23 7C31 7 37 11 40 18C43 11 49 7 57 7C66 7 75 14 75 26C75 42 62 55 40 72Z';
+  const SHIELD = 'M40 4C49 10 60 13 72 13C73 42 64 63 40 76C16 63 7 42 8 13C20 13 31 10 40 4Z';
+  const items = [];
+  if (char.level) items.push(['level', char.level, 'Nível', `
+    <g class="level-ring" fill="none" stroke="#b7c9d9">
+      <circle cx="40" cy="40" r="37" stroke-width="1.4" stroke-dasharray="2 6.3" opacity="0.8" />
+    </g>
+    <path d="M40 8L68 24V56L40 72L12 56V24Z" fill="#22303d" stroke="#b7c9d9" stroke-width="2" />
+    <path d="M40 8L60 51H20ZM12 24L20 51L40 72L60 51L68 24M12 56L20 51M68 56L60 51" fill="none" stroke="#b7c9d9" stroke-width="1" opacity="0.38" />`]);
+  if (char.hp) items.push(['hp', char.hp, 'Pontos de Vida', `
+    <clipPath id="${id}-h"><path d="${HEART}" /></clipPath>
+    <path d="${HEART}" fill="#2c0a11" />
+    <g clip-path="url(#${id}-h)">
+      <path class="blood-wave" d="M0 24q10 -6 20 0t20 0t20 0t20 0t20 0t20 0V80H0Z" fill="#b81d31" />
+    </g>
+    <path d="${HEART}" fill="none" stroke="#f0707f" stroke-width="2" />`]);
+  if (char.ac) items.push(['ac', char.ac, 'Classe de Armadura', `
+    <clipPath id="${id}-s"><path d="${SHIELD}" /></clipPath>
+    <path d="${SHIELD}" fill="#3a4d60" />
+    <g clip-path="url(#${id}-s)">
+      <path d="M40 0H80V80H40Z" fill="#2b3b4b" />
+      <path class="shield-glint" d="M0 -10H16L-8 90H-24Z" fill="#fff" opacity="0.28" />
+    </g>
+    <path d="${SHIELD}" fill="none" stroke="#dbe5ed" stroke-width="2.2" />`]);
+  if (!items.length) return '';
+  return `<div class="vitals">${items
+    .map(
+      ([key, value, label, art]) => `
+        <div class="vital vital-${key}">
+          <div class="vital-shape">
+            <svg viewBox="0 0 80 80" aria-hidden="true">${art}</svg>
+            <span class="vital-num tabular">${value}</span>
+          </div>
+          <span class="vital-label">${label}</span>
+        </div>`
+    )
+    .join('')}</div>`;
 }
 
 function renderCharPersonality(char) {
@@ -2381,6 +2419,8 @@ function renderCharactersView() {
                 <div class="char-epithet">${char.epithet}</div>
                 ${renderCharMetaPills(char)}
               </div>
+
+              ${renderCharVitals(char)}
 
               <blockquote class="char-quote">“${char.quote}”</blockquote>
               ${renderCharPersonality(char)}
@@ -2514,6 +2554,7 @@ function renderSelectedView() {
 
         <div class="selected-info">
           ${renderCharMetaPills(char)}
+          ${renderCharVitals(char)}
           <blockquote class="char-quote" style="font-size: 1.08rem;">“${char.quote}”</blockquote>
           ${renderCharPersonality(char)}
 
@@ -2748,11 +2789,11 @@ function renderPartyView() {
                       <div class="char-epithet">${cls.name} · ${char.epithet}</div>
                     </div>
                     <div style="font-family: var(--font-ui); font-size: 0.9rem; color: var(--ink-primary);">
-                      <strong>Jogador:</strong> ${escapeHtml(m.playerName || 'Anônimo')} ${isMine ? '<span style="color:var(--brass);">(Você)</span>' : ''}
+                      <strong>Jogador:</strong> ${escapeHtml(m.playerName || 'Anônimo')} ${isMine ? '<span style="color:var(--moon);">(Você)</span>' : ''}
                     </div>
                     ${
                       m.playerNotes
-                        ? `<p style="font-size: 0.88rem; color: var(--ink-secondary); border-left: 2px solid var(--brass-dim); padding-left: 8px;">${escapeHtml(m.playerNotes)}</p>`
+                        ? `<p style="font-size: 0.88rem; color: var(--ink-secondary); border-left: 2px solid var(--moon-dim); padding-left: 8px;">${escapeHtml(m.playerNotes)}</p>`
                         : ''
                     }
                   </article>
@@ -2965,9 +3006,46 @@ function initAshParticles() {
 }
 
 /* =====================================================================
+ * 11.1 CENÁRIO: PARALAXE, ESCURECIMENTO AO ROLAR E GOTA NOS BOTÕES
+ * ===================================================================== */
+function updateSceneDim() {
+  const scene = document.querySelector('.world-backdrop');
+  if (!scene) return;
+  const progress = Math.min(1, window.scrollY / (window.innerHeight * 0.7));
+  scene.style.setProperty('--scene-dim', state.activeTab === 'guide' ? (progress * 0.72).toFixed(2) : '0.72');
+}
+
+function initScene() {
+  updateSceneDim();
+  window.addEventListener('scroll', updateSceneDim, { passive: true });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const scene = document.querySelector('.world-backdrop');
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    scene.style.setProperty('--px', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+    scene.style.setProperty('--py', ((e.clientY / window.innerHeight - 0.5) * 0.4).toFixed(3));
+  }, { passive: true });
+
+  document.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest('.btn');
+    if (!btn) return;
+    const box = btn.getBoundingClientRect();
+    const drop = document.createElement('span');
+    drop.className = 'click-ripple';
+    drop.style.left = `${e.clientX - box.left}px`;
+    drop.style.top = `${e.clientY - box.top}px`;
+    drop.addEventListener('animationend', () => drop.remove());
+    btn.appendChild(drop);
+  });
+}
+
+/* =====================================================================
  * 12. INICIALIZAÇÃO
  * ===================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
+  initScene();
   renderGuideAttributes();
   loadPlayerMeta();
   loadSavedCharacter();
@@ -2990,6 +3068,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Posiciona indicador deslizante na aba inicial após o layout carregar
   requestAnimationFrame(() => updateTabIndicator('guide'));
-  setTimeout(() => updateTabIndicator('guide'), 180);
+  setTimeout(() => updateTabIndicator(state.activeTab), 180);
+  document.fonts?.ready.then(() => updateTabIndicator(state.activeTab));
 });
 
