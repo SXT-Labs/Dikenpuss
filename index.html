@@ -85,6 +85,12 @@
         <span class="brand-sub">Dungeons and Dragons 5.5</span>
       </button>
 
+      <button id="sync-status-pill" type="button" class="sync-pill" aria-describedby="sync-tip">
+        <span class="sync-dot" aria-hidden="true"></span>
+        <span id="sync-status-text">Local</span>
+        <span id="sync-tip" class="sync-tip" role="tooltip"><strong></strong><span></span></span>
+      </button>
+
       <div class="nav-wrapper">
         <nav class="tabs-nav" aria-label="Navegação principal">
           <button id="tab-btn-guide" type="button" class="tab-btn active" data-action="switch-tab" data-tab="guide">
@@ -108,10 +114,6 @@
       </div>
 
       <div class="header-actions">
-        <span id="sync-status-pill" class="sync-pill" title="Status de sincronização">
-          <span class="sync-dot" aria-hidden="true"></span>
-          <span id="sync-status-text">Modo Local</span>
-        </span>
         <button type="button" class="memorial-btn" data-action="open-memorial">Sempre aqui</button>
         <button id="audio-toggle-btn" type="button" class="audio-btn" data-action="toggle-audio" aria-pressed="false">
           <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>

@@ -38,7 +38,6 @@ const FIREBASE_CONFIG = {
 };
 
 if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
-  setSyncPill('syncing', 'Conectando...');
   try {
     const app = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app);
@@ -81,7 +80,7 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
           collection(db, 'mesas', table, 'personagens'),
           (snap) => {
             state.partyMembers = snap.docs.map((d) => ({ ...d.data(), campaignCode: table }));
-            setSyncPill('online', 'Mesa conectada');
+            setSyncPill('online');
             refreshPartyViews();
             const removed = snap.docChanges().some(
               (c) =>
@@ -97,7 +96,7 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
           },
           (err) => {
             console.warn('Erro ao acompanhar a mesa:', err);
-            setSyncPill('local', 'Mesa fora do ar');
+            setSyncPill('local');
             reject(err);
           }
         );
@@ -290,6 +289,6 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
     }
   } catch (e) {
     console.warn('Mesa compartilhada indisponível:', e);
-    setSyncPill('local', 'Mesa fora do ar');
+    setSyncPill('local');
   }
 }

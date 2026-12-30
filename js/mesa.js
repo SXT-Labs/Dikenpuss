@@ -68,14 +68,62 @@ export function refreshPartyViews(force = false) {
   }
 }
 
-export function setSyncPill(mode, label) {
+// Aviso da conexão ao lado do título: texto curto, e o balão com uma piada sorteada a cada visita do mouse
+const SYNC_STATES = {
+  online: {
+    label: 'Conectado',
+    title: 'Mesa conectada',
+    jokes: [
+      'Strahd também está online. Ele visualizou e não respondeu.',
+      'Os corvos estão entregando os dados. Alguns até chegam inteiros.',
+      'Conexão mais estável que o plano do seu grupo.',
+      'O sinal em Baróvia é ótimo. Sair de lá é que é difícil.',
+      'Tirou 20 no teste de Wi-Fi.',
+      'Todos à mesa. O bardo já está dando em cima da taverneira.',
+      'O Mestre está vendo tudo. E sorrindo. Desconfie.',
+      'Conectado. Agora só falta marcar um dia em que todo mundo possa.',
+    ],
+  },
+  syncing: {
+    label: 'Conectando',
+    title: 'Chamando a mesa...',
+    jokes: ['O corvo-correio está procurando o endereço.', 'Rolando iniciativa contra o Wi-Fi.'],
+  },
+  local: {
+    label: 'Desconectado',
+    title: 'Mesa fora do ar',
+    jokes: [
+      'A névoa engoliu o sinal. Atualize a página para tentar de novo.',
+      'Falha crítica no teste de internet. Atualize a página para rolar outra vez.',
+    ],
+  },
+};
+let syncMode = 'local';
+
+export function setSyncPill(mode) {
+  syncMode = mode;
   const pill = document.getElementById('sync-status-pill');
-  const text = document.getElementById('sync-status-text');
-  if (!pill || !text) return;
-  pill.classList.remove('online', 'syncing');
-  if (mode === 'online') pill.classList.add('online');
-  if (mode === 'syncing') pill.classList.add('syncing');
-  text.textContent = label;
+  pill.classList.toggle('online', mode === 'online');
+  pill.classList.toggle('syncing', mode === 'syncing');
+  document.getElementById('sync-status-text').textContent = SYNC_STATES[mode].label;
+  tellSyncJoke();
+}
+
+function tellSyncJoke() {
+  const { title, jokes } = SYNC_STATES[syncMode];
+  const [heading, joke] = document.getElementById('sync-tip').children;
+  const others = jokes.filter((text) => text !== joke.textContent);
+  heading.textContent = title;
+  joke.textContent = others[Math.floor(Math.random() * others.length)];
+}
+
+export function initSyncPill() {
+  const pill = document.getElementById('sync-status-pill');
+  setSyncPill('syncing');
+  pill.addEventListener('mouseenter', tellSyncJoke);
+  pill.addEventListener('focus', () => {
+    if (!pill.matches(':hover')) tellSyncJoke();
+  });
 }
 
 export async function savePlayerMetaNow() {

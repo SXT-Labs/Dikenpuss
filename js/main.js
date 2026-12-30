@@ -6,7 +6,7 @@ import { handlePortraitError } from './componentes.js';
 import { handleClearChoice, openGearDialog } from './escolha.js';
 import { loadPlayerMeta, loadSavedCharacter, resetForLaunch, state, updatePlayerMeta } from './estado.js';
 import { openMemorial } from './janelas.js';
-import { savePlayerMetaNow, updateCampaignCode } from './mesa.js';
+import { initSyncPill, savePlayerMetaNow, setSyncPill, updateCampaignCode } from './mesa.js';
 import { initHistory, registerTabs, renderTab, switchTab, updateTabIndicator } from './navegacao.js';
 import { copyRecoveryCode, openRecovery } from './recuperacao.js';
 import { renderClassesGrid } from './telas/classes.js';
@@ -100,6 +100,7 @@ loadPlayerMeta();
 loadSavedCharacter();
 initHistory();
 initAshParticles();
+initSyncPill();
 
 // O sublinhado do menu depende da largura das letras: mede de novo quando a fonte chega
 updateTabIndicator();
@@ -107,4 +108,7 @@ window.addEventListener('resize', updateTabIndicator);
 document.fonts?.ready.then(updateTabIndicator);
 
 // Por último e à parte: sem internet ou sem Firebase, o site segue em Modo Local
-import('./firebase.js').catch((e) => console.warn('Mesa compartilhada indisponível:', e));
+import('./firebase.js').catch((e) => {
+  console.warn('Mesa compartilhada indisponível:', e);
+  setSyncPill('local');
+});

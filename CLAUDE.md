@@ -97,6 +97,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - `GothicAudio` — síntese procedural de ambiente e efeitos sonoros via Web Audio API.
 - `switchTab()` / `releaseBats()` — troca de página com véu de bruma sutil e revoada de morcegos no sentido da navegação.
 - `recordRoute()` / `handlePopState()` — cada tela é uma entrada no histórico do navegador; o Voltar passa pelas telas, fecha janelas abertas e devolve a rolagem. Navegue sempre por `switchTab()`; use `replace: true` para trocas dentro da mesma tela.
+- `setSyncPill()` (`js/mesa.js`) — aviso da conexão ao lado do título (no celular, só a bolinha) e balão com piada sorteada de `SYNC_STATES`.
 - `askConfirm()` — janela de confirmação ao limpar ou trocar de personagem. `genderWord(char, 'escolhid')` faz a concordância com os pronomes: use em todo texto sobre um personagem.
 - `searchAll()` — busca sem acento, gênero ou plural, com tolerância a uma letra errada. Ao criar uma raça nova, inclua os outros nomes dela em `RACE_ALIASES`.
 - `openMemorial()` — homenagem *"Sempre aqui"* (botão branco na barra). O visual claro e angelical destoa do site de propósito, a pedido do usuário.
