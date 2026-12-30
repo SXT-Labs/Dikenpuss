@@ -9,7 +9,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - **Projeto:** `Site-Campe-es-RPG` — seletor de personagens de **D&D 5e** com estética gótica inspirada em *A Maldição de Strahd* (Baróvia), intitulado **Crônicas das Brumas**.
 - **Idioma:** Português do Brasil (interface, conteúdo, commits e respostas ao usuário).
 - **Stack:** HTML5, CSS3, SVG, Web Audio API e JavaScript vanilla em **módulos ES** (pasta [`js/`](js)), sem bundler, framework, `package.json` ou etapa de build.
-- **Hospedagem:** Vercel (o GitHub Pages está desligado).
+- **Site publicado:** https://bcnl-rpg.vercel.app/ (Vercel; o GitHub Pages está desligado).
 
 ---
 
@@ -167,7 +167,6 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
 - **Imagens dos personagens:** o usuário gera os retratos no Gemini, em lotes, e envia. Já no site: Bárbaro, Bardo, Bruxo, Clérigo, Druida e Feiticeiro completos (18); os demais têm entrada vazia em `CHARACTER_IMAGES` e usam a cena provisória. Ao receber, recortar em 3:4, salvar em WebP (qualidade 84, 864×1152) em `assets/retratos/{id}.webp` e preencher `CHARACTER_IMAGES` (`js/dados/retratos.js`).
 - **Firebase:** ligado ao projeto `maldicaodestrahd` (plano grátis Spark), com login anônimo, Firestore e regras publicadas e testadas. Se `firestore.rules` mudar, o usuário precisa colar de novo no Console. Para testes, use outro código de mesa (ex.: `teste-tecnico`) e apague o que criar.
 - **Ficha em PDF:** ao trocar magias, ataques ou textos das fichas, confira se `js/ficha.js` ainda reconhece tudo (magia nova precisa entrar em `SPELLS`; `fillSheet` devolve em `overflow` os campos onde o texto não coube). Aparência e alinhamento ficam em branco para o jogador.
-- **Endereço na Vercel:** ainda não está anotado aqui; pedir ao usuário.
 
 ---
 

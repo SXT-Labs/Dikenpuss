@@ -1,5 +1,7 @@
 # Crônicas das Brumas
 
+**Acesse o site:** https://bcnl-rpg.vercel.app/
+
 Site para escolher personagens prontos de D&D 5e, inspirado em *A Maldição de Strahd*: 12 classes, 36 personagens de nível 3, ficha oficial em PDF e mesa compartilhada em tempo real.
 
 HTML, CSS e JavaScript puros, sem etapa de build. Para rodar no computador:
