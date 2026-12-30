@@ -40,14 +40,14 @@ const CHARACTER_IMAGES = {
   "clerigo-3": "assets/retratos/clerigo-3.webp", // Enialis Meliamne — Luz-da-Aurora (elu/delu)
 
   // Druida
-  "druida-1": "", // Bóris Micélio — Raiz-Torta (ele/dele)
-  "druida-2": "", // Nadja Presa-Mansa — Da Serra Fria (ela/dela)
-  "druida-3": "", // Cedro Sete-Estrelo — Musgo-Velho (elu/delu)
+  "druida-1": "assets/retratos/druida-1.webp", // Bóris Micélio — Raiz-Torta (ele/dele)
+  "druida-2": "assets/retratos/druida-2.webp", // Nadja Presa-Mansa — Da Serra Fria (ela/dela)
+  "druida-3": "assets/retratos/druida-3.webp", // Cedro Sete-Estrelo — Musgo-Velho (elu/delu)
 
   // Feiticeiro
-  "feiticeiro-1": "", // Ignácio Rubravalle — Sangue-de-Brasa (ele/dele)
-  "feiticeiro-2": "", // Sofia Veio-de-Prata — Neblina-Alva (ela/dela)
-  "feiticeiro-3": "", // Ariel Calatrovão — Tempestade-Muda (elu/delu)
+  "feiticeiro-1": "assets/retratos/feiticeiro-1.webp", // Ignácio Rubravalle — Sangue-de-Brasa (ele/dele)
+  "feiticeiro-2": "assets/retratos/feiticeiro-2.webp", // Sofia Veio-de-Prata — Neblina-Alva (ela/dela)
+  "feiticeiro-3": "assets/retratos/feiticeiro-3.webp", // Ariel Calatrovão — Tempestade-Muda (elu/delu)
 
   // Guerreiro
   "guerreiro-1": "", // Seraphina Falone — Lâmina-de-Segredos (ela/dela)
@@ -4022,7 +4022,7 @@ async function downloadOfficialSheet() {
   btn.textContent = 'Escrevendo a ficha...';
   let sheet = null;
   try {
-    sheet = await import('./ficha.js?v=20261230f');
+    sheet = await import('./ficha.js?v=20261230g');
     const { lostSymbols } = await sheet.downloadSheet({
       char: applyGear(base, state.chosenCharacter.gear),
       cls,
