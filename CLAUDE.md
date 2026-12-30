@@ -55,7 +55,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 ## 5. Arquitetura da Aplicação
 
 ### Abas principais (`switchTab`)
-1. **Guia Rápido** (`#view-guide`) — explicação dos 6 atributos, tabela/fórmula `(Valor − 10) ÷ 2`, mini glossário (`PV`, `CA`, Proficiência, Iniciativa) e simulador de `d20` (`rollFateDie`).
+1. **Guia Rápido** (`#view-guide`) — explicação dos 6 atributos, tabela/fórmula `(Valor − 10) ÷ 2`, mini glossário (`PV`, `CA`, Proficiência, Iniciativa), seção *Magia Sem Mistério* (espaços, atributo de conjuração, CD etc.), comparação entre Mago, Feiticeiro e Bruxo e simulador de `d20` (`rollFateDie`).
 2. **Classes** (`#view-classes`) — lista as 12 classes com busca por texto e filtro por papel (*Linha de Frente*, *Conjurador*, *Suporte*, *Especialista*).
 3. **Personagens** (`#view-characters`) — 3 personagens por classe com cartões interativos, atributos e cartão cinza "Escolhido por…" quando outra pessoa já pegou.
 4. **Meu Personagem** (`#view-selected`) — ficha resumida da escolha atual, barras de atributos, dois maiores trunfos, detalhes completos da ficha (quando presentes), nome/anotações do jogador e botão de copiar resumo.

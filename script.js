@@ -408,7 +408,7 @@ const CLASSES_DATA = [
   {
     id: 'bruxo', roman: 'III', name: 'Bruxo', role: 'Conjurador',
     primaryStats: ['CAR', 'CON'],
-    description: 'Alma ligada a um pacto antigo e silencioso. Empunha poderes sombrios cobrados por entidades além das brumas.',
+    description: 'Alma ligada a um pacto antigo e silencioso. Empunha poderes sombrios cobrados por entidades além das brumas. Entre os conjuradores, é quem ganhou a magia num pacto: tem poucos espaços, mas fortes, e os recupera até num descanso curto.',
     characters: [
       {
         id: 'bruxo-1',
@@ -879,7 +879,7 @@ const CLASSES_DATA = [
   {
     id: 'feiticeiro', roman: 'VI', name: 'Feiticeiro', role: 'Conjurador',
     primaryStats: ['CAR', 'CON'],
-    description: 'Portador de magia inata no sangue, moldando fogo, névoa e relâmpagos pela pura força do instinto.',
+    description: 'Portador de magia inata no sangue, moldando fogo, névoa e relâmpagos pela pura força do instinto. Entre os conjuradores, é quem nasceu com a magia: conhece menos feitiços, mas consegue alterar como eles funcionam.',
     characters: [
       {
         id: 'feiticeiro-1',
@@ -1358,7 +1358,7 @@ const CLASSES_DATA = [
   {
     id: 'mago', roman: 'IX', name: 'Mago', role: 'Conjurador',
     primaryStats: ['INT', 'CON'],
-    description: 'Erudito incansável que estuda tomos proibidos e decifra a mecânica oculta das maldições antigas.',
+    description: 'Erudito incansável que estuda tomos proibidos e decifra a mecânica oculta das maldições antigas. Entre os conjuradores, é quem aprendeu a magia nos livros: tem a maior variedade e troca as magias preparadas a cada noite de descanso.',
     characters: [
       {
         id: 'mago-1',
