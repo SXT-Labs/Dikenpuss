@@ -26,9 +26,24 @@ export function renderGuideAttributes() {
 
 let diceSpinInterval = null;
 
+// Sorteio de 1 a 20 com o gerador de segurança do navegador, em que cada face tem a mesma chance.
+// 256 não divide por 20: os números de 240 em diante são descartados para não favorecer as faces baixas.
+export function rollD20() {
+  const byte = new Uint8Array(1);
+  do crypto.getRandomValues(byte); while (byte[0] >= 240);
+  return (byte[0] % 20) + 1;
+}
+
+// Face de passagem durante o giro: nunca repete a que já está à mostra, para o dado não parecer travado
+function nextSpinFace(shown) {
+  let face = rollD20();
+  while (face === shown) face = rollD20();
+  return face;
+}
+
 export function rollFateDie() {
   const mod = parseInt(document.getElementById('d20-mod').value, 10) || 0;
-  const finalRoll = Math.floor(Math.random() * 20) + 1;
+  const finalRoll = rollD20();
   const total = finalRoll + mod;
   const isCrit = finalRoll === 20;
   const isFail = finalRoll === 1;
@@ -44,7 +59,7 @@ export function rollFateDie() {
   clearInterval(diceSpinInterval);
   let ticks = 0;
   diceSpinInterval = setInterval(() => {
-    face.textContent = Math.floor(Math.random() * 20) + 1;
+    face.textContent = nextSpinFace(Number(face.textContent));
     GothicAudio.playDiceTick();
     ticks++;
     if (ticks >= 7) {
