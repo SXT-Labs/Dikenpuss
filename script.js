@@ -30,13 +30,13 @@ const CHARACTER_IMAGES = {
   "bardo-3": "", // Jari Bomcaneco — Da Taverna Queimada (elu/delu)
 
   // Bruxo
-  "bruxo-1": "", // Morian Novenoites — Do Poço Seco (ele/dele)
-  "bruxo-2": "", // Catarina Cinzamar — Pacto-de-Cinzas (ela/dela)
+  "bruxo-1": "assets/retratos/bruxo-1.webp", // Morian Novenoites — Do Poço Seco (ele/dele)
+  "bruxo-2": "assets/retratos/bruxo-2.webp", // Catarina Cinzamar — Pacto-de-Cinzas (ela/dela)
   "bruxo-3": "", // Vesper Semninho — Mão-de-Corvo (elu/delu)
 
   // Clérigo
   "clerigo-1": "", // Euphemia Greenbottle — Mãos-de-Mel (ela/dela)
-  "clerigo-2": "", // Barendd Holderhek — Martelo-do-Arquivo (ele/dele)
+  "clerigo-2": "assets/retratos/clerigo-2.webp", // Barendd Holderhek — Martelo-do-Arquivo (ele/dele)
   "clerigo-3": "", // Enialis Meliamne — Luz-da-Aurora (elu/delu)
 
   // Druida
@@ -2470,8 +2470,8 @@ function navTabOf(tabName) {
   return tabName === 'story' ? state.storyFrom : tabName;
 }
 
-function updateTabIndicator(tabName) {
-  const activeBtn = document.getElementById(`tab-btn-${navTabOf(tabName)}`);
+function updateTabIndicator() {
+  const activeBtn = document.querySelector('.tab-btn.active');
   const indicator = document.getElementById('tab-indicator');
   if (!activeBtn || !indicator) return;
   const wrap = activeBtn.closest('.nav-wrapper');
@@ -2632,7 +2632,7 @@ function switchTab(targetTab, options = {}) {
   // Atualiza estado da navegação e indicador deslizante imediatamente
   document.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.remove('active'));
   document.getElementById(`tab-btn-${navTabOf(targetTab)}`)?.classList.add('active');
-  updateTabIndicator(targetTab);
+  updateTabIndicator();
 
   if (reduced || options.instant || prevTab === targetTab) {
     Object.values(views).forEach((v) => {
@@ -4022,7 +4022,7 @@ async function downloadOfficialSheet() {
   btn.textContent = 'Escrevendo a ficha...';
   let sheet = null;
   try {
-    sheet = await import('./ficha.js?v=20261230d');
+    sheet = await import('./ficha.js?v=20261230e');
     const { lostSymbols } = await sheet.downloadSheet({
       char: applyGear(base, state.chosenCharacter.gear),
       cls,
@@ -4110,7 +4110,7 @@ function initAshParticles() {
   resize();
   window.addEventListener('resize', () => {
     resize();
-    updateTabIndicator(state.activeTab);
+    updateTabIndicator();
   });
 
   const count = Math.min(42, Math.floor(window.innerWidth / 34));
@@ -4215,8 +4215,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Posiciona indicador deslizante na aba inicial após o layout carregar
-  requestAnimationFrame(() => updateTabIndicator(state.activeTab));
-  setTimeout(() => updateTabIndicator(state.activeTab), 180);
-  document.fonts?.ready.then(() => updateTabIndicator(state.activeTab));
+  requestAnimationFrame(() => updateTabIndicator());
+  setTimeout(() => updateTabIndicator(), 180);
+  document.fonts?.ready.then(() => updateTabIndicator());
 });
 
