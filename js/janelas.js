@@ -28,6 +28,16 @@ export function askConfirm({ title, text, confirmLabel }) {
   });
 }
 
+// Confirma antes de largar o personagem atual (mine) por outro; sem troca, já devolve true
+export function askSwap(mine, next) {
+  if (!mine || mine.id === next.id) return Promise.resolve(true);
+  return askConfirm({
+    title: `Trocar ${mine.name} por ${next.name}?`,
+    text: `Você já escolheu ${mine.name}. Se continuar e confirmar a nova escolha, ${mine.name} fica livre para outra pessoa.`,
+    confirmLabel: 'Quero trocar',
+  });
+}
+
 // Homenagem "Sempre aqui"; tocar fora da carta também fecha
 export function openMemorial() {
   const dialog = document.getElementById('memorial-dialog');

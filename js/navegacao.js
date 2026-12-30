@@ -91,13 +91,14 @@ function handlePopState(event) {
     return;
   }
   // Com uma janela aberta, Voltar só fecha a janela
-  const dialog = document.querySelector('dialog[open]');
+  const dialogs = [...document.querySelectorAll('dialog[open]')];
+  const dialog = dialogs.at(-1);
   if (dialog && event.state.index < currentRoute.index) {
     dialog.close();
     history.pushState(currentRoute, '');
     return;
   }
-  dialog?.close();
+  dialogs.forEach((d) => d.close());
   if (state.isTransitioning) {
     hasPendingRoute = true;
     return;

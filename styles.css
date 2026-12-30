@@ -2189,7 +2189,9 @@ main.container { overflow-x: clip; }
 /* =========================================================================
  * 19. PERSONAGEM JÁ ESCOLHIDO POR OUTRA PESSOA
  * ========================================================================= */
-.char-card.is-claimed > *:not(.sheet-toggle) { filter: grayscale(1); opacity: 0.5; }
+/* Os botões que ainda funcionam (História e Recuperar) ficam com a cor normal */
+.char-card.is-claimed > *:not(.sheet-toggle, .card-actions),
+.char-card.is-claimed .btn:disabled { filter: grayscale(1); opacity: 0.5; }
 .char-card.is-claimed > .portrait-wrap { opacity: 1; }
 .char-card.is-claimed .arch-window { opacity: 0.4; }
 .char-card.is-claimed .claimed-badge { font-size: 1rem; border-color: var(--ink-secondary); }
@@ -2257,6 +2259,16 @@ main.container { overflow-x: clip; }
 }
 .gear-name { margin: 16px 0 18px; }
 .field-hint { margin-top: 6px; font-size: 0.95rem; color: var(--candle); }
+/* Código de recuperação */
+#recovery-box:empty { display: none; }
+.recovery-box { padding: 14px 16px; background: #0c1219; border: 1px solid var(--moon-line); border-radius: var(--radius); }
+.recovery-box strong { color: var(--moon); }
+.recovery-box p { font-size: 0.98rem; color: var(--ink-secondary); }
+.recovery-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 6px 0 10px; }
+.recovery-code { font-size: 1.35rem; font-weight: 600; letter-spacing: 0.06em; }
+.recovery-input { text-transform: uppercase; letter-spacing: 0.06em; }
+#recovery-dialog .field-label { margin-top: 12px; }
+#recovery-dialog .field-hint:empty { display: none; }
 .confirm-dialog { width: min(480px, calc(100vw - 28px)); }
 .confirm-dialog p { margin: 10px 0 14px; line-height: 1.5; color: var(--ink-secondary); }
 

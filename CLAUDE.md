@@ -36,6 +36,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 | `js/equipamento.js` | Cálculo de CA, ataques e moedas conforme o equipamento (`applyGear`). |
 | `js/janelas.js` | Confirmação (`askConfirm`) e homenagem (`openMemorial`). |
 | `js/busca.js` | Busca por classe, raça e personagem. |
+| `js/recuperacao.js` | Código de recuperação: mostrar, copiar e recuperar o personagem em outro aparelho. |
 | `js/mesa.js` | Regras da mesa compartilhada: reserva perdida, troca de código e atualização ao vivo. |
 | `js/firebase.js` | `FIREBASE_CONFIG`, login anônimo e Cloud Firestore. Carregado por último; se falhar, o site segue em Modo Local. |
 | `js/ficha.js` | Preenche a ficha oficial em PDF (carregado só no clique): `buildSheetData` / `fillSheet` / `downloadSheet`. |
@@ -107,8 +108,9 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 ### Persistência
 - **Modo Local (`localStorage`):** chaves `cronicas_brumas_character_v2` e `cronicas_brumas_meta_v1`.
-- A escolha de equipamento fica só em `localStorage` (`gear` dentro da escolha); escolhas antigas sem `gear` valem como material básico. Não envie `gear` ao Firestore: as regras só aceitam os campos atuais.
-- **Mesa conectada:** login anônimo + Firestore em `mesas/{código}/personagens/{characterId}`. Um documento por personagem, então só existe um dono; a troca é feita em transação. Quem limpar os dados do navegador perde a posse: o Mestre libera apagando o documento no Console.
+- A escolha de equipamento fica só em `localStorage` (`gear` dentro da escolha); escolhas antigas sem `gear` valem como material básico. Não envie `gear` para `personagens` no Firestore: as regras não aceitam. A cópia dele para recuperação vai em `codigos`.
+- **Mesa conectada:** login anônimo + Firestore em `mesas/{código}/personagens/{characterId}`. Um documento por personagem, então só existe um dono; a troca é feita em transação. Quem limpar os dados do navegador ou trocar de aparelho recupera a posse com o código de recuperação; sem ele, o Mestre libera apagando o documento no Console.
+- **Código de recuperação:** um por pessoa, guardado em `mesas/{código}/codigos/{characterId}` (`uid`, `codigo`, `equipamento`; só o dono lê). Para recuperar, o site grava o código digitado em `mesas/{código}/provas/{uid}` e troca o `uid` dos dois documentos no mesmo lote. A conferência é toda das regras. **Nunca** compare o código com `request.resource.data`: o Firestore completa campos omitidos com o valor antigo, e isso deixaria roubar personagens. Se as regras publicadas forem antigas, o código só não aparece.
 - **Importante:** preserve sempre os IDs das classes (`barbaro`, `clerigo`, etc.) e personagens (`clerigo-1`, `mago-3`, etc.) para não quebrar escolhas salvas em `localStorage` ou Firestore.
 
 ---
@@ -168,7 +170,7 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
 ## 7. Pendências e Pontos de Atenção
 
 - **Imagens dos personagens:** o usuário gera os retratos no Gemini, em lotes, e envia. Já no site: Bárbaro, Bardo, Bruxo, Clérigo, Druida e Feiticeiro completos (18); os demais têm entrada vazia em `CHARACTER_IMAGES` e usam a cena provisória. Ao receber, recortar em 3:4, salvar em WebP (qualidade 84, 864×1152) em `assets/retratos/{id}.webp` e preencher `CHARACTER_IMAGES` (`js/dados/retratos.js`).
-- **Firebase:** ligado ao projeto `maldicaodestrahd` (plano grátis Spark), com login anônimo, Firestore e regras publicadas e testadas. Se `firestore.rules` mudar, o usuário precisa colar de novo no Console. Para testes, use outro código de mesa (ex.: `teste-tecnico`) e apague o que criar.
+- **Firebase:** ligado ao projeto `maldicaodestrahd` (plano grátis Spark), com login anônimo e Firestore. **As regras com `codigos` e `provas` ainda precisam ser coladas no Console** (tire este aviso quando o usuário confirmar). Se `firestore.rules` mudar, o usuário precisa colar de novo no Console. Para testes, use outro código de mesa (ex.: `teste-tecnico`) e apague o que criar.
 - **Ficha em PDF:** ao trocar magias, ataques ou textos das fichas, confira se `js/ficha.js` ainda reconhece tudo (magia nova precisa entrar em `SPELLS`; `fillSheet` devolve em `overflow` os campos onde o texto não coube). Aparência e alinhamento ficam em branco para o jogador.
 
 ---

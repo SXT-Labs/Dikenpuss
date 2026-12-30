@@ -7,6 +7,7 @@ import { ATTRIBUTES_MAP, STAT_KEYS } from '../dados/atributos.js';
 import { getWaxSealSvg } from '../dados/icones.js';
 import { applyGear } from '../equipamento.js';
 import { chosenHero, genderWord, state } from '../estado.js';
+import { renderRecoveryBox } from '../recuperacao.js';
 import { copyText, escapeHtml, formatMod, getTopTwoKeys, showToast } from '../util.js';
 export function renderSelectedView() {
   const container = document.getElementById('view-selected');
@@ -18,6 +19,9 @@ export function renderSelectedView() {
         <p>Explore as 12 classes e sele seu herói para exibir a ficha resumida aqui.</p>
         <button type="button" class="btn btn-crimson" data-action="switch-tab" data-tab="classes">
           Explorar as Classes →
+        </button>
+        <button type="button" class="btn btn-ghost" data-action="open-recovery">
+          Já escolhi em outro aparelho
         </button>
       </div>
     `;
@@ -117,6 +121,8 @@ export function renderSelectedView() {
               </button>
             </div>
           </div>
+
+          <div id="recovery-box">${renderRecoveryBox()}</div>
 
           <div class="actions-row">
             <button id="sheet-btn" type="button" class="btn btn-crimson" data-action="download-sheet">

@@ -17,6 +17,8 @@ export const state = {
   chosenCharacter: null,
   playerName: '',
   playerNotes: '',
+  recoveryCode: '',
+  recoverySavedFor: null, // personagem cujo código já está guardado na mesa
   campaignCode: 'barovia-principal',
   partyMembers: [],
   currentUser: null,
@@ -86,6 +88,7 @@ export function loadPlayerMeta() {
     const parsed = JSON.parse(raw);
     if (typeof parsed.playerName === 'string') state.playerName = parsed.playerName;
     if (typeof parsed.playerNotes === 'string') state.playerNotes = parsed.playerNotes;
+    if (typeof parsed.recoveryCode === 'string') state.recoveryCode = parsed.recoveryCode;
     if (typeof parsed.campaignCode === 'string' && parsed.campaignCode.trim()) {
       state.campaignCode = parsed.campaignCode.trim();
     }
@@ -102,6 +105,7 @@ export function savePlayerMetaLocal() {
         playerName: state.playerName,
         playerNotes: state.playerNotes,
         campaignCode: state.campaignCode,
+        recoveryCode: state.recoveryCode,
       })
     );
   } catch (e) {

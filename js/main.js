@@ -7,6 +7,7 @@ import { loadPlayerMeta, loadSavedCharacter, state, updatePlayerMeta } from './e
 import { openMemorial } from './janelas.js';
 import { savePlayerMetaNow, updateCampaignCode } from './mesa.js';
 import { initHistory, registerTabs, renderTab, switchTab, updateTabIndicator } from './navegacao.js';
+import { copyRecoveryCode, openRecovery } from './recuperacao.js';
 import { renderClassesGrid } from './telas/classes.js';
 import { renderGuideAttributes, rollFateDie } from './telas/guia.js';
 import { closeStory, openStory, readStoryOf, renderStoryView } from './telas/historia.js';
@@ -40,6 +41,8 @@ const ACTIONS = {
   'choose-character': ({ id }) => openGearDialog(id),
   'edit-gear': ({ id }) => openGearDialog(id, true),
   'clear-choice': handleClearChoice,
+  'open-recovery': ({ id }) => openRecovery(id),
+  'copy-code': copyRecoveryCode,
   'save-player': savePlayerMetaNow,
   'download-sheet': downloadOfficialSheet,
   'copy-character': copyCharacterSummary,

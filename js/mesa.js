@@ -2,6 +2,7 @@
 // A conexão com o Firebase fica em firebase.js, que preenche state.cloudTable.
 import { chosenHero, genderWord, saveCharacter, savePlayerMetaLocal, state, updateSelectedDot } from './estado.js';
 import { renderTab } from './navegacao.js';
+import { saveRecovery } from './recuperacao.js';
 import { plainText, showToast } from './util.js';
 
 export async function syncSelectionToCloud() {
@@ -9,6 +10,7 @@ export async function syncSelectionToCloud() {
   const { classId, characterId } = state.chosenCharacter;
   const result = await state.cloudTable.claim(classId, characterId);
   if (result.status === 'taken') loseLocalChoice(result.by);
+  if (result.status === 'ok') saveRecovery();
   return result.status === 'ok';
 }
 
@@ -20,7 +22,10 @@ function loseLocalChoice(playerName) {
   updateSelectedDot();
   if (state.activeTab === 'selected') renderTab('selected');
   refreshPartyViews(true);
-  showToast(`${char?.name || 'Este personagem'} já foi ${genderWord(char, 'escolhid')} por ${playerName || 'outra pessoa'}.`);
+  const name = char?.name || 'Este personagem';
+  showToast(playerName && playerName === state.playerName.trim()
+    ? `${name} está com ${playerName} em outro aparelho. Se for você, recupere com o código.`
+    : `${name} já foi ${genderWord(char, 'escolhid')} por ${playerName || 'outra pessoa'}.`);
 }
 
 // Redesenha a tela atual quando a mesa muda, sem repetir animações nem fechar fichas abertas

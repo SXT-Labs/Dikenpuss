@@ -2,8 +2,10 @@
  * A MESA COMPARTILHADA (Firebase Auth anônimo + Cloud Firestore)
  * Caminho: mesas/{código da mesa}/personagens/{id do personagem}
  * O id do documento é o próprio personagem, então ele só pode ter um dono.
+ * O código de recuperação fica em mesas/{mesa}/codigos/{personagem}.
  * As regras de segurança ficam em firestore.rules.
  * ===================================================================== */
+import { normalizeGear } from './equipamento.js';
 import { state } from './estado.js';
 import { refreshPartyViews, setSyncPill, syncSelectionToCloud } from './mesa.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
@@ -15,6 +17,9 @@ import {
   getFirestore,
   doc,
   deleteDoc,
+  getDoc,
+  setDoc,
+  writeBatch,
   collection,
   onSnapshot,
   runTransaction,
@@ -41,6 +46,7 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
     state.currentUser = user;
 
     const heroRef = (table, characterId) => doc(db, 'mesas', table, 'personagens', characterId);
+    const codeRef = (table, characterId) => doc(db, 'mesas', table, 'codigos', characterId);
     // Corta no limite das regras sem deixar meio emoji no final
     const cutText = (text, max) => text.slice(0, max).replace(/[\uD800-\uDBFF]$/, '');
     let stopListening = null;
@@ -65,14 +71,18 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
         );
       });
 
+    const myOthers = (characterId) =>
+      state.partyMembers.filter((m) => m.uid === user.uid && m.characterId !== characterId);
+
+    // Apagar o código é só limpeza: se falhar, a próxima reserva do personagem o substitui
+    const dropCode = (table, characterId) => deleteDoc(codeRef(table, characterId)).catch(() => {});
+
     // Reserva o personagem e libera o anterior de uma vez só: ou tudo acontece, ou nada
     const claim = async (classId, characterId) => {
       const table = state.campaignCode;
-      const previous = state.partyMembers.filter(
-        (m) => m.uid === user.uid && m.characterId !== characterId
-      );
+      const previous = myOthers(characterId);
       try {
-        return await runTransaction(db, async (tx) => {
+        const result = await runTransaction(db, async (tx) => {
           const ref = heroRef(table, characterId);
           const current = await tx.get(ref);
           if (current.exists() && current.data().uid !== user.uid) {
@@ -89,6 +99,8 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
           });
           return { status: 'ok' };
         });
+        if (result.status === 'ok') previous.forEach((m) => dropCode(table, m.characterId));
+        return result;
       } catch (e) {
         console.warn('Falha ao reservar personagem:', e);
         return { status: 'error' };
@@ -98,6 +110,7 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
     const release = async (table, characterId) => {
       try {
         await deleteDoc(heroRef(table, characterId));
+        dropCode(table, characterId);
         return true;
       } catch (e) {
         console.warn('Falha ao liberar personagem:', e);
@@ -105,10 +118,47 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
       }
     };
 
+    const saveCode = async (characterId, codigo, gear) => {
+      const { cls, origin } = normalizeGear(gear);
+      try {
+        await setDoc(codeRef(state.campaignCode, characterId), { uid: user.uid, codigo, equipamento: `${cls}-${origin}` });
+        return true;
+      } catch (e) {
+        console.warn('Código de recuperação não foi guardado:', e);
+        return false;
+      }
+    };
+
+    // Passa o personagem para este aparelho. Quem confere o código é o firestore.rules
+    const recover = async (characterId, codigo) => {
+      const table = state.campaignCode;
+      const previous = myOthers(characterId);
+      const batch = writeBatch(db);
+      batch.set(doc(db, 'mesas', table, 'provas', user.uid), { codigo });
+      batch.update(codeRef(table, characterId), { uid: user.uid });
+      batch.update(heroRef(table, characterId), { uid: user.uid, updatedAt: Date.now() });
+      previous.forEach((m) => batch.delete(heroRef(table, m.characterId)));
+      try {
+        await batch.commit();
+      } catch (e) {
+        return { status: ['permission-denied', 'not-found'].includes(e.code) ? 'wrong' : 'error' };
+      }
+      previous.forEach((m) => dropCode(table, m.characterId));
+      // Já é da pessoa: se a leitura falhar, só o equipamento volta ao padrão
+      const [code, hero] = await Promise.all(
+        [codeRef(table, characterId), heroRef(table, characterId)].map((ref) => getDoc(ref).catch(() => null))
+      );
+      const [cls, origin] = (code?.data()?.equipamento || '').split('-');
+      const { playerName = '', playerNotes = '' } = hero?.data() || {};
+      return { status: 'ok', gear: normalizeGear({ cls, origin }), playerName, playerNotes };
+    };
+
     await listenTable(state.campaignCode);
     state.cloudTable = {
       claim,
       release,
+      saveCode,
+      recover,
       async changeTable(oldTable) {
         if (state.chosenCharacter) await release(oldTable, state.chosenCharacter.characterId);
         state.partyMembers = [];

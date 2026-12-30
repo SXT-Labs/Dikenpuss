@@ -3,8 +3,9 @@ import { GothicAudio } from './audio.js';
 import { getWaxSealSvg } from './dados/icones.js';
 import { applyGear, DEFAULT_GEAR, normalizeGear } from './equipamento.js';
 import { chosenHero, findHero, genderWord, saveCharacter, state, updatePlayerMeta, updateSelectedDot } from './estado.js';
-import { askConfirm } from './janelas.js';
+import { askConfirm, askSwap } from './janelas.js';
 import { renderTab, switchTab } from './navegacao.js';
+import { saveRecovery } from './recuperacao.js';
 import { escapeHtml, showToast, upperFirst } from './util.js';
 
 function gearOption(group, value, title, text, checked) {
@@ -27,15 +28,7 @@ export async function openGearDialog(characterId, editOnly = false) {
   const { cls, char } = findHero(characterId);
   if (!char) return;
 
-  const { char: mine } = chosenHero();
-  if (mine && mine.id !== characterId) {
-    const confirmed = await askConfirm({
-      title: `Trocar ${mine.name} por ${char.name}?`,
-      text: `Você já escolheu ${mine.name}. Se continuar e confirmar a nova escolha, ${mine.name} fica livre para outra pessoa.`,
-      confirmLabel: 'Quero trocar',
-    });
-    if (!confirmed) return;
-  }
+  if (!(await askSwap(chosenHero().char, char))) return;
 
   const g = char.gear;
   const current =
@@ -108,6 +101,7 @@ export async function openGearDialog(characterId, editOnly = false) {
       state.playerName = document.getElementById('player-name-input')?.value ?? state.playerName;
       state.playerNotes = document.getElementById('player-notes-input')?.value ?? state.playerNotes;
       saveCharacter();
+      saveRecovery();
       renderTab('selected');
       showToast('Equipamento atualizado!');
     } else {
@@ -140,6 +134,7 @@ async function chooseCharacter(characterId, gear) {
   state.chosenCharacter = { classId: cls.id, characterId, gear };
   saveCharacter();
   updateSelectedDot();
+  saveRecovery();
   GothicAudio.playSealStamp();
 
   // Efeito visual de carimbo no próprio cartão antes de avançar

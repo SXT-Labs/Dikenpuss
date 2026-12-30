@@ -140,6 +140,11 @@ export function renderCharactersView() {
                 >
                   ${claimedByOther ? 'Indisponível' : isSelected ? genderWord(char, 'Escolhid') : 'Escolher Personagem'}
                 </button>
+                ${claimedByOther ? `
+                  <button type="button" class="btn btn-ghost" style="width: 100%;" data-action="open-recovery" data-id="${char.id}">
+                    É você? Recuperar
+                  </button>
+                ` : ''}
                 ${isSelected ? `
                   <button type="button" class="btn btn-ghost" style="width: 100%;" data-action="switch-tab" data-tab="selected">
                     Abrir em Meu Personagem →

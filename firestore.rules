@@ -4,6 +4,10 @@ service cloud.firestore {
     // Cada personagem escolhido é um documento único dentro da mesa.
     // Se ele já existe, só o dono consegue alterar ou liberar.
     match /mesas/{mesa}/personagens/{personagem} {
+      // Quem provou saber o código de recuperação passa a constar como dono em "codigos"
+      function recuperou() {
+        return getAfter(/databases/$(database)/documents/mesas/$(mesa)/codigos/$(personagem)).data.uid == request.auth.uid;
+      }
       function fichaValida() {
         let d = request.resource.data;
         return request.auth != null
@@ -18,8 +22,40 @@ service cloud.firestore {
       }
       allow read: if request.auth != null;
       allow create: if fichaValida();
-      allow update: if fichaValida() && resource.data.uid == request.auth.uid;
+      allow update: if fichaValida() && (resource.data.uid == request.auth.uid || recuperou());
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // Código de recuperação de cada personagem: só o dono lê, e ninguém consegue listar.
+    match /mesas/{mesa}/codigos/{personagem} {
+      function codigoValido() {
+        let d = request.resource.data;
+        return request.auth != null
+          && d.keys().hasOnly(['uid', 'codigo', 'equipamento'])
+          && d.uid == request.auth.uid
+          && d.codigo is string && d.codigo.matches('^[A-Z2-9]{12}$')
+          && d.equipamento in ['kit-kit', 'kit-gold', 'gold-kit', 'gold-gold'];
+      }
+      function donoDoPersonagem() {
+        return get(/databases/$(database)/documents/mesas/$(mesa)/personagens/$(personagem)).data.uid == request.auth.uid;
+      }
+      // O código digitado vem no documento "provas" de quem está recuperando. Não dá para conferir
+      // aqui em request.resource: o Firestore preenche com o valor antigo o campo que não foi enviado.
+      function sabeOCodigo() {
+        return request.resource.data.codigo == resource.data.codigo
+          && getAfter(/databases/$(database)/documents/mesas/$(mesa)/provas/$(request.auth.uid)).data.codigo == resource.data.codigo;
+      }
+      allow get: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow create: if codigoValido() && donoDoPersonagem();
+      allow update: if codigoValido() && (donoDoPersonagem() || sabeOCodigo());
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // Código digitado por quem quer recuperar: cada pessoa só escreve o seu, e ninguém lê.
+    match /mesas/{mesa}/provas/{uid} {
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['codigo'])
+        && request.resource.data.codigo is string && request.resource.data.codigo.size() == 12;
     }
   }
 }
