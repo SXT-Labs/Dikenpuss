@@ -1,4 +1,4 @@
-# CLAUDE.md — D&P - Dikenpuss (Site-Campe-es-RPG)
+# CLAUDE.md — D&P - Dikenpuss
 
 Guia de contexto e instruções para assistentes de IA trabalharem neste repositório com segurança, clareza e consistência.
 
@@ -6,7 +6,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 ## 1. Visão Geral
 
-- **Projeto:** `Site-Campe-es-RPG` — seletor de personagens de **D&D 5.5** com estética gótica inspirada em *A Maldição de Strahd* (Baróvia), intitulado **D&P - Dikenpuss**, com o subtítulo *Dungeons and Dragons 5.5*. O nome antigo era *Crônicas das Brumas*: ele continua só nas chaves `cronicas_brumas_*` do navegador, que não podem mudar para não apagar as escolhas salvas.
+- **Projeto:** `Dikenpuss` — seletor de personagens de **D&D 5.5** com estética gótica inspirada em *A Maldição de Strahd* (Baróvia), intitulado **D&P - Dikenpuss**, com o subtítulo *Dungeons and Dragons 5.5*. O nome antigo era *Crônicas das Brumas*: ele continua só nas chaves `cronicas_brumas_*` do navegador, que não podem mudar para não apagar as escolhas salvas.
 - **Idioma:** Português do Brasil (interface, conteúdo, commits e respostas ao usuário).
 - **Stack:** HTML5, CSS3, SVG, Web Audio API e JavaScript vanilla em **módulos ES** (pasta [`js/`](js)), sem bundler, framework, `package.json` ou etapa de build.
 - **Site publicado:** https://site-campe-es-rpg.vercel.app/ (Vercel; o GitHub Pages está desligado).
@@ -56,7 +56,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 ## 4. Deploy (Vercel)
 
-- **Repositório:** `luvtfpn/Site-Campe-es-RPG` (privado), branch `main`, pasta `/`.
+- **Repositório:** `caue-r/Dikenpuss` (público; copiado de `luvtfpn/Site-Campe-es-RPG`, que não recebe mais mudanças daqui), branch `main`, pasta `/`.
 - Site estático: não há comando de build nem pasta de saída.
 - Por padrão a Vercel faz o navegador conferir se cada arquivo mudou. Por isso não usamos `?v=` nos endereços: se a hospedagem mudar, reveja isso.
 - Se o endereço do site mudar, troque também `og:url` e `og:image` no `index.html`: a prévia do link precisa do endereço completo.
@@ -190,7 +190,7 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
   - Tipos: `feat` (novidade no site), `fix` (correção), `docs` (documentação), `style` (formatação do código, sem mudar o que ele faz), `refactor` (reorganização sem mudar o comportamento), `perf` (desempenho), `test` (testes) e `chore` (manutenção).
   - Mudança visual que a pessoa percebe é `feat` ou `fix`, não `style`.
   - Um assunto por commit. Exemplos: `feat(retratos): adiciona os três retratos do Guerreiro`, `fix(mesa): corrige a troca de código da mesa`.
-- **Autoria dos commits:** sempre no usuário `luvtfpn`, dono da conta da Vercel, sem linhas de coautoria ou de sessão do Claude. Com o repositório privado, a Vercel bloqueou os envios assinados por `caue-r`. Antes do primeiro commit: `git config user.name luvtfpn` e `git config user.email 375329255+luvtfpn@users.noreply.github.com`.
+- **Autoria dos commits:** sempre no usuário `caue-r`, sem linhas de coautoria ou de sessão do Claude. Antes do primeiro commit: `git config user.name caue-r` e `git config user.email 128007593+caue-r@users.noreply.github.com`.
 - Antes de publicar alterações no site:
   1. Validar a sintaxe de todos os arquivos: `find js -name '*.js' -exec node --check {} \;`.
   2. Conferir a integridade de `CLASSES_DATA` em `js/dados/classes.js` (IDs únicos, contagens esperadas).
