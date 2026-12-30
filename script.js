@@ -20,24 +20,24 @@ const FIREBASE_CONFIG = {
  * ===================================================================== */
 const CHARACTER_IMAGES = {
   // Bárbaro
-  "barbaro-1": "", // Dvorak Elo-Partido — O Lenhador do Brejo (ele/dele)
-  "barbaro-2": "", // Olga Neveterna — Quebra-Geada (ela/dela)
-  "barbaro-3": "", // Sasha Nonaguarda — Cinza-de-Ferro (elu/delu)
+  "barbaro-1": "assets/retratos/barbaro-1.webp", // Dvorak Elo-Partido — O Lenhador do Brejo (ele/dele)
+  "barbaro-2": "assets/retratos/barbaro-2.webp", // Olga Neveterna — Quebra-Geada (ela/dela)
+  "barbaro-3": "assets/retratos/barbaro-3.webp", // Sasha Nonaguarda — Cinza-de-Ferro (elu/delu)
 
   // Bardo
-  "bardo-1": "", // Milena Florabril — Voz-de-Veludo (ela/dela)
-  "bardo-2": "", // Teodor Cordanegra — Violinista do Diabo (ele/dele)
-  "bardo-3": "", // Jari Bomcaneco — Da Taverna Queimada (elu/delu)
+  "bardo-1": "assets/retratos/bardo-1.webp", // Milena Florabril — Voz-de-Veludo (ela/dela)
+  "bardo-2": "assets/retratos/bardo-2.webp", // Teodor Cordanegra — Violinista do Diabo (ele/dele)
+  "bardo-3": "assets/retratos/bardo-3.webp", // Jari Bomcaneco — Da Taverna Queimada (elu/delu)
 
   // Bruxo
   "bruxo-1": "assets/retratos/bruxo-1.webp", // Morian Novenoites — Do Poço Seco (ele/dele)
   "bruxo-2": "assets/retratos/bruxo-2.webp", // Catarina Cinzamar — Pacto-de-Cinzas (ela/dela)
-  "bruxo-3": "", // Vesper Semninho — Mão-de-Corvo (elu/delu)
+  "bruxo-3": "assets/retratos/bruxo-3.webp", // Vesper Semninho — Mão-de-Corvo (elu/delu)
 
   // Clérigo
-  "clerigo-1": "", // Euphemia Greenbottle — Mãos-de-Mel (ela/dela)
+  "clerigo-1": "assets/retratos/clerigo-1.webp", // Euphemia Greenbottle — Mãos-de-Mel (ela/dela)
   "clerigo-2": "assets/retratos/clerigo-2.webp", // Barendd Holderhek — Martelo-do-Arquivo (ele/dele)
-  "clerigo-3": "", // Enialis Meliamne — Luz-da-Aurora (elu/delu)
+  "clerigo-3": "assets/retratos/clerigo-3.webp", // Enialis Meliamne — Luz-da-Aurora (elu/delu)
 
   // Druida
   "druida-1": "", // Bóris Micélio — Raiz-Torta (ele/dele)
@@ -4022,7 +4022,7 @@ async function downloadOfficialSheet() {
   btn.textContent = 'Escrevendo a ficha...';
   let sheet = null;
   try {
-    sheet = await import('./ficha.js?v=20261230e');
+    sheet = await import('./ficha.js?v=20261230f');
     const { lostSymbols } = await sheet.downloadSheet({
       char: applyGear(base, state.chosenCharacter.gear),
       cls,

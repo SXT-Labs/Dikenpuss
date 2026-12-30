@@ -58,7 +58,7 @@ Estilo: pintura digital semirrealista de fantasia sombria, pinceladas visíveis,
 Violinista do Diabo · Tiferino (Linhagem de Mefistófeles) · ele/dele · Inspiração da história: Paganini, o "violinista do Diabo", e o Noturno dos X-Men.
 
 ```text
-Tiferino de uns 30 anos, magro, rosto longo e aristocrático. Pele azul-acinzentada escura, chifres de carneiro lisos curvados para trás, orelhas pontudas com o interior avermelhado. Cabelo preto comprido preso de qualquer jeito, com fios soltos no rosto. Olhos azul-elétricos, com brilho frio de brasa azul. Casaco preto de concerto com gola alta, puído nos punhos, símbolo sagrado de pergaminho no pescoço. Segura um violino antigo de cordas pretas. Olhar melancólico. Fundo verde-azulado com luz de vela.
+Tiferino de uns 30 anos, magro, rosto longo e aristocrático. Pele vermelha escura, chifres de carneiro estriados e curvados para baixo ao lado do rosto, orelhas pontudas. Cabelo preto comprido preso de qualquer jeito, com fios soltos no rosto. Olhos azul-elétricos, com brilho frio de brasa azul. Casaco preto de concerto com gola alta, puído nos punhos, símbolo sagrado de pergaminho no pescoço. Segura um violino antigo de cordas pretas. Olhar melancólico. Fundo verde-azulado com luz de vela.
 
 Estilo: pintura digital semirrealista de fantasia sombria, pinceladas visíveis, contornos limpos, rosto muito expressivo e com textura, luz de recorte fria vinda de trás, sombras profundas, roupas detalhadas, fundo simples e enevoado em poucas cores. Retrato de busto, câmera na altura dos olhos, um único personagem. Imagem vertical 3:4. Sem texto, sem moldura, sem assinatura e sem marca-d'água.
 ```
