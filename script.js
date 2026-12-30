@@ -82,7 +82,7 @@ const CHARACTER_IMAGES = {
 
 /* =====================================================================
  * 2. CLASSES E 36 PERSONAGENS DE NÍVEL 3 (CENTRALIZADOS EM CLASSES_DATA)
- * Fichas montadas com o Livro do Jogador 2024 (arquivo .md na raiz).
+ * Fichas montadas com o Livro do Jogador 2024.
  * ===================================================================== */
 const CLASSES_DATA = [
   {

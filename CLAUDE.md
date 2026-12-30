@@ -35,7 +35,6 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 | `assets/ficha-editavel.pdf` | Ficha oficial 2024 em PT-BR enviada pelo usuário, com as texturas de fundo comprimidas (12 MB → 3 MB) e as marcas das caixinhas redesenhadas. |
 | `assets/pdf-lib.esm.min.js` | Biblioteca `pdf-lib` 1.17.1 (licença MIT em `pdf-lib.LICENSE.md`). |
 | `.nojekyll` | Arquivo vazio para o GitHub Pages servir arquivos estáticos diretamente, sem processamento Jekyll. |
-| `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md` | Livro de regras usado como fonte das fichas. |
 | `RETRATOS.md` | Descrição visual de cada personagem, pronta para colar numa IA de imagens, com o estilo escolhido pelo usuário. |
 | `README.md` | Descrição curta do projeto (ainda mínima). |
 | `CLAUDE.md` | Este arquivo de contexto e instruções para agentes de IA. |
@@ -96,7 +95,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 Total: **12 classes × 3 personagens = 36 personagens, todos de nível 3**. Cada classe tem 1 mulher (`ela/dela`), 1 homem (`ele/dele`) e 1 personagem agênero (`elu/delu`).
 
-Regras usadas (fonte: `D&D 5.5 - Livro do Jogador (2024) 5.3.7.md`):
+Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: foi removido também do histórico a pedido do usuário; se precisar consultar, peça o arquivo e nunca o publique):
 - Conjunto Padrão (15, 14, 13, 12, 10, 8) + ajuste do antecedente; PV pelos valores fixos por nível; Bônus de Proficiência +2.
 - Equipamento inicial normal de classe e antecedente (opção A; Barendd usa a opção B do Clérigo para comprar a cota de malha). O item mágico Comum sugerido para níveis 2–4 fica a critério do Mestre.
 - Raças de `barbaro-1`, `bardo-1`, `bardo-2`, `feiticeiro-2`, `guerreiro-1`, `guerreiro-3`, `ladino-3` e `monge-2` vêm do *Tomo do Mordenkainen sobre Inimigos* (PDF do usuário, não publicado). Conforme a regra "Espécies de Livros Antigos", os aumentos de atributo da raça são ignorados.
