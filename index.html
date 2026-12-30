@@ -13,18 +13,33 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=20261230g" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Adianta os arquivos que o navegador só descobriria depois de abrir os outros -->
+  <link rel="modulepreload" href="js/util.js" />
+  <link rel="modulepreload" href="js/dados/classes.js" />
+  <link rel="modulepreload" href="js/dados/retratos.js" />
+  <link rel="modulepreload" href="js/dados/atributos.js" />
+  <link rel="modulepreload" href="js/dados/icones.js" />
 </head>
 <body>
+
+  <!-- Desenhos reaproveitados pela página com <use> -->
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+    <defs>
+      <path id="bat-shape" fill="currentColor" d="M32 9l2-5 2 4c5 0 9-3 12-7 6 3 12 9 15 17-5-2-9-1-12 3-3-3-7-2-10 2-3 0-6 2-9 6-3-4-6-6-9-6-3-4-7-5-10-2-3-4-7-5-12-3C4 10 10 4 16 1c3 4 7 7 12 7l2-4z"/>
+      <path id="feather-shape" d="M12 2C20 14 21 34 13 48L12 58L11 48C3 34 4 14 12 2Z"/>
+    </defs>
+  </svg>
 
   <!-- Cenário animado de Baróvia: lua, castelo, florestas, névoa e morcegos -->
   <div class="world-backdrop" aria-hidden="true">
     <div class="scene-moon"></div>
     <div class="scene-lightning"></div>
-    <span class="bat b1"><svg viewBox="0 0 64 30" fill="currentColor"><path d="M32 9l2-5 2 4c5 0 9-3 12-7 6 3 12 9 15 17-5-2-9-1-12 3-3-3-7-2-10 2-3 0-6 2-9 6-3-4-6-6-9-6-3-4-7-5-10-2-3-4-7-5-12-3C4 10 10 4 16 1c3 4 7 7 12 7l2-4z"/></svg></span>
-    <span class="bat b2"><svg viewBox="0 0 64 30" fill="currentColor"><path d="M32 9l2-5 2 4c5 0 9-3 12-7 6 3 12 9 15 17-5-2-9-1-12 3-3-3-7-2-10 2-3 0-6 2-9 6-3-4-6-6-9-6-3-4-7-5-10-2-3-4-7-5-12-3C4 10 10 4 16 1c3 4 7 7 12 7l2-4z"/></svg></span>
-    <span class="bat b3"><svg viewBox="0 0 64 30" fill="currentColor"><path d="M32 9l2-5 2 4c5 0 9-3 12-7 6 3 12 9 15 17-5-2-9-1-12 3-3-3-7-2-10 2-3 0-6 2-9 6-3-4-6-6-9-6-3-4-7-5-10-2-3-4-7-5-12-3C4 10 10 4 16 1c3 4 7 7 12 7l2-4z"/></svg></span>
-    <span class="bat b4"><svg viewBox="0 0 64 30" fill="currentColor"><path d="M32 9l2-5 2 4c5 0 9-3 12-7 6 3 12 9 15 17-5-2-9-1-12 3-3-3-7-2-10 2-3 0-6 2-9 6-3-4-6-6-9-6-3-4-7-5-10-2-3-4-7-5-12-3C4 10 10 4 16 1c3 4 7 7 12 7l2-4z"/></svg></span>
+    <span class="bat b1"><svg viewBox="0 0 64 30"><use href="#bat-shape" /></svg></span>
+    <span class="bat b2"><svg viewBox="0 0 64 30"><use href="#bat-shape" /></svg></span>
+    <span class="bat b3"><svg viewBox="0 0 64 30"><use href="#bat-shape" /></svg></span>
+    <span class="bat b4"><svg viewBox="0 0 64 30"><use href="#bat-shape" /></svg></span>
     <img class="scene-layer scene-castle" src="assets/castelo.svg" alt="" />
     <div class="fog-bank f1"></div>
     <img class="scene-layer scene-forest-far" src="assets/floresta-longe.svg" alt="" />
@@ -45,27 +60,27 @@
   <!-- BARRA DE NAVEGAÇÃO SUPERIOR FIXA -->
   <header class="top-header">
     <div class="container header-inner">
-      <button type="button" class="brand-btn" onclick="switchTab('guide')" aria-label="Voltar ao Guia Rápido">
+      <button type="button" class="brand-btn" data-action="switch-tab" data-tab="guide" aria-label="Voltar ao Guia Rápido">
         <span class="brand-title">Crônicas das Brumas</span>
         <span class="brand-sub">D&amp;D 5e · Baróvia</span>
       </button>
 
       <div class="nav-wrapper">
         <nav class="tabs-nav" aria-label="Navegação principal">
-          <button id="tab-btn-guide" type="button" class="tab-btn active" onclick="switchTab('guide')">
+          <button id="tab-btn-guide" type="button" class="tab-btn active" data-action="switch-tab" data-tab="guide">
             Guia Rápido
           </button>
-          <button id="tab-btn-classes" type="button" class="tab-btn" onclick="switchTab('classes')">
+          <button id="tab-btn-classes" type="button" class="tab-btn" data-action="switch-tab" data-tab="classes">
             Classes
           </button>
-          <button id="tab-btn-characters" type="button" class="tab-btn" onclick="switchTab('characters')">
+          <button id="tab-btn-characters" type="button" class="tab-btn" data-action="switch-tab" data-tab="characters">
             Personagens
           </button>
-          <button id="tab-btn-selected" type="button" class="tab-btn" onclick="switchTab('selected')">
+          <button id="tab-btn-selected" type="button" class="tab-btn" data-action="switch-tab" data-tab="selected">
             Meu Personagem
             <span id="selected-dot" class="seal-dot" aria-hidden="true"></span>
           </button>
-          <button id="tab-btn-party" type="button" class="tab-btn" onclick="switchTab('party')">
+          <button id="tab-btn-party" type="button" class="tab-btn" data-action="switch-tab" data-tab="party">
             A Mesa
           </button>
           <span id="tab-indicator" class="tab-indicator" aria-hidden="true"></span>
@@ -77,8 +92,8 @@
           <span class="sync-dot" aria-hidden="true"></span>
           <span id="sync-status-text">Modo Local</span>
         </span>
-        <button type="button" class="memorial-btn" onclick="openMemorial()">Sempre aqui</button>
-        <button id="audio-toggle-btn" type="button" class="audio-btn" onclick="GothicAudio.toggle()" aria-pressed="false">
+        <button type="button" class="memorial-btn" data-action="open-memorial">Sempre aqui</button>
+        <button id="audio-toggle-btn" type="button" class="audio-btn" data-action="toggle-audio" aria-pressed="false">
           <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
           <span id="audio-label">Som Ambiente</span>
         </button>
@@ -98,8 +113,8 @@
           A névoa se fechou atrás de você e a estrada para casa sumiu. No alto do penhasco, uma janela vermelha acabou de acender.
         </p>
         <div class="hero-actions">
-          <button type="button" class="btn btn-crimson" onclick="switchTab('classes')">Escolher minha classe</button>
-          <button type="button" class="btn" onclick="document.getElementById('guide-start').scrollIntoView({ behavior: 'smooth' })">Primeira vez? Leia o guia</button>
+          <button type="button" class="btn btn-crimson" data-action="switch-tab" data-tab="classes">Escolher minha classe</button>
+          <button type="button" class="btn" data-action="read-guide">Primeira vez? Leia o guia</button>
         </div>
       </div>
 
@@ -158,7 +173,7 @@
             Escolha um modificador e clique no dado para testar uma rolagem com animação física.
           </p>
           <div class="dice-stage">
-            <button id="d20-btn" type="button" class="d20-btn" onclick="rollFateDie()" aria-label="Rolar d20">
+            <button id="d20-btn" type="button" class="d20-btn" data-action="roll-die" aria-label="Rolar d20">
               <svg width="70" height="70" viewBox="0 0 64 64" fill="#181416" stroke="currentColor" stroke-width="1.6">
                 <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" />
                 <polygon points="32,14 48,40 16,40" fill="none" opacity="0.45" />
@@ -276,7 +291,7 @@
             <dt>Espaços no nível 3</dt><dd>Quatro de 1º círculo e dois de 2º. Voltam no Descanso Longo.</dd>
             <dt>Combina com</dt><dd>Quem gosta de planejar e ter uma solução para cada problema.</dd>
           </dl>
-          <button type="button" class="btn" onclick="openClass('mago')">Ver personagens de Mago</button>
+          <button type="button" class="btn" data-action="open-class" data-id="mago">Ver personagens de Mago</button>
         </article>
         <article class="tome-card info-card caster-card">
           <h3>Feiticeiro</h3>
@@ -287,7 +302,7 @@
             <dt>Espaços no nível 3</dt><dd>Quatro de 1º círculo e dois de 2º. Voltam no Descanso Longo.</dd>
             <dt>Combina com</dt><dd>Quem quer poucas magias, usadas com muito impacto.</dd>
           </dl>
-          <button type="button" class="btn" onclick="openClass('feiticeiro')">Ver personagens de Feiticeiro</button>
+          <button type="button" class="btn" data-action="open-class" data-id="feiticeiro">Ver personagens de Feiticeiro</button>
         </article>
         <article class="tome-card info-card caster-card">
           <h3>Bruxo</h3>
@@ -298,12 +313,12 @@
             <dt>Espaços no nível 3</dt><dd>Só dois, mas ambos de 2º círculo. Voltam até no Descanso Curto, de 1 hora.</dd>
             <dt>Combina com</dt><dd>Quem prefere menos coisas para controlar e um ataque confiável.</dd>
           </dl>
-          <button type="button" class="btn" onclick="openClass('bruxo')">Ver personagens de Bruxo</button>
+          <button type="button" class="btn" data-action="open-class" data-id="bruxo">Ver personagens de Bruxo</button>
         </article>
       </div>
 
       <div class="cta-center">
-        <button type="button" class="btn btn-crimson" onclick="switchTab('classes')">
+        <button type="button" class="btn btn-crimson" data-action="switch-tab" data-tab="classes">
           Explorar as Classes →
         </button>
       </div>
@@ -320,18 +335,18 @@
             Escolha uma vocação para conhecer três personagens prontos com atributos distribuídos e conceito definido.
           </p>
         </div>
-        <button type="button" class="btn btn-ghost" onclick="switchTab('guide')">
+        <button type="button" class="btn btn-ghost" data-action="switch-tab" data-tab="guide">
           ← Guia Rápido
         </button>
       </div>
 
       <div class="filters-bar">
         <div class="filter-ribbons" role="group" aria-label="Filtrar por papel">
-          <button type="button" class="filter-btn active" data-role="Todas">Todas</button>
-          <button type="button" class="filter-btn" data-role="Linha de Frente">Linha de Frente</button>
-          <button type="button" class="filter-btn" data-role="Conjurador">Conjurador</button>
-          <button type="button" class="filter-btn" data-role="Suporte">Suporte</button>
-          <button type="button" class="filter-btn" data-role="Especialista">Especialista</button>
+          <button type="button" data-action="filter-role" class="filter-btn active" data-role="Todas">Todas</button>
+          <button type="button" data-action="filter-role" class="filter-btn" data-role="Linha de Frente">Linha de Frente</button>
+          <button type="button" data-action="filter-role" class="filter-btn" data-role="Conjurador">Conjurador</button>
+          <button type="button" data-action="filter-role" class="filter-btn" data-role="Suporte">Suporte</button>
+          <button type="button" data-action="filter-role" class="filter-btn" data-role="Especialista">Especialista</button>
         </div>
 
         <div class="search-box">
@@ -383,7 +398,14 @@
 
   <!-- Homenagem aberta pelo botão "Sempre aqui" -->
   <dialog id="memorial-dialog" class="memorial-dialog" aria-labelledby="memorial-title">
-    <div class="memorial-feathers" aria-hidden="true"><svg viewBox="0 0 24 60"><path d="M12 2C20 14 21 34 13 48L12 58L11 48C3 34 4 14 12 2Z"/></svg><svg viewBox="0 0 24 60"><path d="M12 2C20 14 21 34 13 48L12 58L11 48C3 34 4 14 12 2Z"/></svg><svg viewBox="0 0 24 60"><path d="M12 2C20 14 21 34 13 48L12 58L11 48C3 34 4 14 12 2Z"/></svg><svg viewBox="0 0 24 60"><path d="M12 2C20 14 21 34 13 48L12 58L11 48C3 34 4 14 12 2Z"/></svg><svg viewBox="0 0 24 60"><path d="M12 2C20 14 21 34 13 48L12 58L11 48C3 34 4 14 12 2Z"/></svg><svg viewBox="0 0 24 60"><path d="M12 2C20 14 21 34 13 48L12 58L11 48C3 34 4 14 12 2Z"/></svg></div>
+    <div class="memorial-feathers" aria-hidden="true">
+      <svg viewBox="0 0 24 60"><use href="#feather-shape" /></svg>
+      <svg viewBox="0 0 24 60"><use href="#feather-shape" /></svg>
+      <svg viewBox="0 0 24 60"><use href="#feather-shape" /></svg>
+      <svg viewBox="0 0 24 60"><use href="#feather-shape" /></svg>
+      <svg viewBox="0 0 24 60"><use href="#feather-shape" /></svg>
+      <svg viewBox="0 0 24 60"><use href="#feather-shape" /></svg>
+    </div>
     <div class="memorial-body">
       <span class="memorial-halo" aria-hidden="true"></span>
       <h2 id="memorial-title">Sempre aqui</h2>
@@ -396,15 +418,12 @@
       </ul>
       <p class="memorial-text">A bruma leva muita coisa, mas nunca o lugar de vocês nesta mesa.</p>
       <p class="memorial-honor">Com menção honrosa para <strong>Carrapicho</strong> e <strong>Tyrion</strong></p>
-      <button type="button" class="memorial-close" onclick="this.closest('dialog').close()">Até sempre</button>
+      <button type="button" class="memorial-close" data-action="close-dialog">Até sempre</button>
     </div>
   </dialog>
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261230g"></script>
-
-  <!-- Mesa compartilhada: só conecta quando FIREBASE_CONFIG (script.js) está preenchido -->
-  <script type="module" src="firebase.js?v=20261230g"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

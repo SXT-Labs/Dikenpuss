@@ -8,15 +8,15 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 - **Projeto:** `Site-Campe-es-RPG` — seletor de personagens de **D&D 5e** com estética gótica inspirada em *A Maldição de Strahd* (Baróvia), intitulado **Crônicas das Brumas**.
 - **Idioma:** Português do Brasil (interface, conteúdo, commits e respostas ao usuário).
-- **Stack:** HTML5, CSS3, SVG, Web Audio API e JavaScript vanilla em **arquivos separados** ([`index.html`](index.html), [`styles.css`](styles.css), [`script.js`](script.js) e [`firebase.js`](firebase.js)), sem bundler, framework, `package.json` ou etapa de build.
-- **Site publicado:** https://luvtfpn.github.io/Site-Campe-es-RPG/
+- **Stack:** HTML5, CSS3, SVG, Web Audio API e JavaScript vanilla em **módulos ES** (pasta [`js/`](js)), sem bundler, framework, `package.json` ou etapa de build.
+- **Hospedagem:** Vercel (o GitHub Pages está desligado).
 
 ---
 
 ## 2. Perfil do Usuário e Fluxo de Trabalho
 
 - O usuário se descreve como **leigo em programação**: sempre explique alterações em linguagem simples, direta e sem jargão desnecessário.
-- **Regra explícita de publicação:** toda mudança solicitada deve ser aplicada no código e **enviada diretamente para a branch `main`**, confirmando a atualização automática no **GitHub Pages** (`pages-build-deployment` + verificação `HTTP 200`).
+- **Regra explícita de publicação:** toda mudança solicitada deve ser aplicada no código e **enviada diretamente para a branch `main`**, de onde a **Vercel** publica o site.
 - **Não** coloque credenciais, tokens ou dados sensíveis no repositório (o repositório é público).
 
 ---
@@ -25,30 +25,38 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 | Arquivo | Função |
 |---|---|
-| `index.html` | Estrutura HTML da página (~302 linhas, ~14 KB): cabeçalho, 5 abas e importação de `styles.css`, `script.js` e `firebase.js`. |
-| `styles.css` | Estilos CSS completos (~2277 linhas, ~51 KB): variáveis `:root`, estética *Noite nas Brumas*, animações e responsividade. |
-| `script.js` | JavaScript principal (~3661 linhas, ~183 KB): `FIREBASE_CONFIG`, `CHARACTER_IMAGES`, `CLASSES_DATA`, renderização das abas, `localStorage`, áudio procedural (`GothicAudio`) e partículas em `<canvas>`. |
-| `firebase.js` | Módulo ES da mesa compartilhada: login anônimo + Cloud Firestore, com reserva exclusiva de personagem (só conecta com `FIREBASE_CONFIG` preenchido). |
-| `ficha.js` | Módulo ES que preenche a ficha oficial em PDF no navegador (carregado só no clique): mapa dos campos do PDF, tabela de magias e `buildSheetData` / `fillSheet` / `downloadSheet`. |
+| `index.html` | Estrutura da página: cabeçalho, abas e o texto fixo do Guia Rápido. |
+| `styles.css` | Todos os estilos: variáveis `:root`, estética *Noite nas Brumas*, animações e responsividade. |
+| `js/main.js` | Ponto de partida: lista de ações dos botões (`ACTIONS`), registro das telas e inicialização. |
+| `js/estado.js` | `state`, `localStorage` e consultas sobre personagens (`findHero`, `chosenHero`, `findClaimByOther`, `genderWord`). |
+| `js/navegacao.js` | Troca de telas (`switchTab`, `renderTab`) e histórico do navegador. |
+| `js/telas/` | Uma tela por arquivo: `guia`, `classes`, `personagens`, `historia`, `meu-personagem` e `mesa`. |
+| `js/componentes.js` | Pedaços de tela repetidos: retrato, medidores, etiquetas, atributos e ficha completa. |
+| `js/escolha.js` | Escolher, trocar e largar personagem (inclui a janela de equipamento). |
+| `js/equipamento.js` | Cálculo de CA, ataques e moedas conforme o equipamento (`applyGear`). |
+| `js/janelas.js` | Confirmação (`askConfirm`) e homenagem (`openMemorial`). |
+| `js/busca.js` | Busca por classe, raça e personagem. |
+| `js/mesa.js` | Regras da mesa compartilhada: reserva perdida, troca de código e atualização ao vivo. |
+| `js/firebase.js` | `FIREBASE_CONFIG`, login anônimo e Cloud Firestore. Carregado por último; se falhar, o site segue em Modo Local. |
+| `js/ficha.js` | Preenche a ficha oficial em PDF (carregado só no clique): `buildSheetData` / `fillSheet` / `downloadSheet`. |
+| `js/audio.js`, `js/cenario.js` | Som procedural (`GothicAudio`); paralaxe, cinzas e morcegos. |
+| `js/util.js` | Funções pequenas sem dependências (`escapeHtml`, `plainText`, `showToast`, `copyText`...). |
+| `js/dados/` | Conteúdo: `classes.js` (`CLASSES_DATA`), `retratos.js` (`CHARACTER_IMAGES`), `atributos.js` e `icones.js`. |
 | `firestore.rules` | Regras de segurança do Firestore. Não são aplicadas sozinhas: precisam ser coladas em Firestore → Regras, no Console do Firebase. |
-| `assets/` | Ilustrações originais em SVG: `castelo`, `floresta-longe`, `floresta-perto` e `cemiterio` (cenário de fundo e retratos provisórios). |
+| `assets/` | Cenário em SVG (`castelo`, `floresta-longe`, `floresta-perto`, `cemiterio`) e `retratos/` em WebP. |
 | `assets/ficha-editavel.pdf` | Ficha oficial 2024 em PT-BR enviada pelo usuário, com as texturas de fundo comprimidas (12 MB → 3 MB) e as marcas das caixinhas redesenhadas. |
 | `assets/pdf-lib.esm.min.js` | Biblioteca `pdf-lib` 1.17.1 (licença MIT em `pdf-lib.LICENSE.md`). |
-| `.nojekyll` | Arquivo vazio para o GitHub Pages servir arquivos estáticos diretamente, sem processamento Jekyll. |
 | `RETRATOS.md` | Descrição visual de cada personagem, pronta para colar numa IA de imagens, com o estilo escolhido pelo usuário. |
-| `README.md` | Descrição curta do projeto (ainda mínima). |
-| `CLAUDE.md` | Este arquivo de contexto e instruções para agentes de IA. |
 
 ---
 
-## 4. Deploy (GitHub Pages)
+## 4. Deploy (Vercel)
 
-- **Repositório:** `luvtfpn/Site-Campe-es-RPG` (público)
-- **Branch / pasta:** `main` / `/` (`build_type: legacy`)
-- **HTTPS:** forçado (`https_enforced: true`)
-- **URL pública:** https://luvtfpn.github.io/Site-Campe-es-RPG/
-- **Workflow:** `pages-build-deployment` (executado automaticamente a cada push em `main`).
-- Hospedagem fica só no GitHub Pages; a Vercel não é necessária. O Firebase entra apenas como banco de dados da aba *A Mesa*.
+- **Repositório:** `luvtfpn/Site-Campe-es-RPG` (público), branch `main`, pasta `/`.
+- Site estático: não há comando de build nem pasta de saída.
+- Por padrão a Vercel faz o navegador conferir se cada arquivo mudou. Por isso não usamos `?v=` nos endereços: se a hospedagem mudar, reveja isso.
+- O Firebase entra apenas como banco de dados da aba *A Mesa*.
+- Os módulos só funcionam por um servidor: abrir o `index.html` com dois cliques não carrega o site. Para testar: `python3 -m http.server`.
 
 ---
 
@@ -61,9 +69,14 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 4. **Meu Personagem** (`#view-selected`) — ficha resumida da escolha atual, barras de atributos, dois maiores trunfos, detalhes completos da ficha (quando presentes), nome/anotações do jogador e botão de copiar resumo.
 5. **A Mesa** (`#view-party`) — visão do grupo filtrada por código de campanha (`barovia-principal` por padrão) e cópia do resumo da mesa.
 
+### Regras da organização
+- **Cliques:** nada de `onclick` no HTML. Use `data-action="nome"` (com `data-id` etc. para os detalhes) e registre a ação em `ACTIONS`, no `main.js`. Campos do jogador usam `data-player-field`.
+- **Dependências:** `util` e `dados/` não importam telas; as telas não são importadas por ninguém além do `main.js`. Para redesenhar uma tela de fora, use `renderTab('nome')`.
+- **Tela nova:** criar em `js/telas/`, registrar em `registerTabs` e em `TAB_ORDER`, e criar a `<section id="view-nome">`.
+
 ### Blocos e funções-chave
 - `FIREBASE_CONFIG` — chaves públicas do app web do Firebase (podem ficar no repositório; a proteção vem de `firestore.rules`). Nunca publicar chave de conta de serviço.
-- `cloudTable` / `findClaimByOther()` / `refreshPartyViews()` — reserva na nuvem, cartão cinza (`.is-claimed`) e atualização ao vivo.
+- `state.cloudTable` / `findClaimByOther()` / `refreshPartyViews()` — reserva na nuvem, cartão cinza (`.is-claimed`) e atualização ao vivo.
 - `CHARACTER_IMAGES` — mapa de 36 chaves (`barbaro-1` .. `patrulheiro-3`) para URLs ou caminhos relativos de retratos.
 - `CLASSES_DATA` — fonte única de verdade com as 12 classes e seus 3 personagens cada.
 - `renderCharMetaPills(char)` — exibe etiquetas (`pronouns`, `race`, `subclass`, `background`), destacando `elu/delu` quando `isNeutral: true`.
@@ -151,10 +164,10 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
 
 ## 7. Pendências e Pontos de Atenção
 
-- **Imagens dos personagens:** o usuário gera os retratos no Gemini, em lotes, e envia. Já no site: Bárbaro, Bardo, Bruxo, Clérigo, Druida e Feiticeiro completos (18); os demais têm entrada vazia em `CHARACTER_IMAGES` e usam a cena provisória. Ao receber, recortar em 3:4, salvar em WebP (qualidade 84, 864×1152) em `assets/retratos/{id}.webp` e preencher `CHARACTER_IMAGES`.
+- **Imagens dos personagens:** o usuário gera os retratos no Gemini, em lotes, e envia. Já no site: Bárbaro, Bardo, Bruxo, Clérigo, Druida e Feiticeiro completos (18); os demais têm entrada vazia em `CHARACTER_IMAGES` e usam a cena provisória. Ao receber, recortar em 3:4, salvar em WebP (qualidade 84, 864×1152) em `assets/retratos/{id}.webp` e preencher `CHARACTER_IMAGES` (`js/dados/retratos.js`).
 - **Firebase:** ligado ao projeto `maldicaodestrahd` (plano grátis Spark), com login anônimo, Firestore e regras publicadas e testadas. Se `firestore.rules` mudar, o usuário precisa colar de novo no Console. Para testes, use outro código de mesa (ex.: `teste-tecnico`) e apague o que criar.
-- **Ficha em PDF:** ao trocar magias, ataques ou textos das fichas, confira se `ficha.js` ainda reconhece tudo (magia nova precisa entrar em `SPELLS`; `fillSheet` devolve em `overflow` os campos onde o texto não coube). Aparência e alinhamento ficam em branco para o jogador.
-- **README.md:** ainda contém apenas uma frase curta; pode ser atualizado futuramente com o link do GitHub Pages e instruções básicas.
+- **Ficha em PDF:** ao trocar magias, ataques ou textos das fichas, confira se `js/ficha.js` ainda reconhece tudo (magia nova precisa entrar em `SPELLS`; `fillSheet` devolve em `overflow` os campos onde o texto não coube). Aparência e alinhamento ficam em branco para o jogador.
+- **Endereço na Vercel:** ainda não está anotado aqui; pedir ao usuário.
 
 ---
 
@@ -165,8 +178,8 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
 - Toda animação nova precisa respeitar `prefers-reduced-motion`.
 - Preserve a funcionalidade opcional (campos novos em personagens devem ser tratados com fallback).
 - Antes de publicar alterações no site:
-  1. Validar a sintaxe de `script.js`, `firebase.js` e `ficha.js` com `node --check`.
-  2. Conferir a integridade de `CLASSES_DATA` em `script.js` (IDs únicos, contagens esperadas).
-  3. Trocar a versão `?v=` (data + letra) de `styles.css`, `script.js` e `firebase.js` no `index.html` e de `ficha.js` no `script.js`. Sem isso o navegador pode misturar a página nova com arquivos antigos guardados.
+  1. Validar a sintaxe de todos os arquivos: `find js -name '*.js' -exec node --check {} \;`.
+  2. Conferir a integridade de `CLASSES_DATA` em `js/dados/classes.js` (IDs únicos, contagens esperadas).
+  3. Abrir o site num servidor local e conferir que o console não mostra erros.
   4. Fazer commit descritivo em português e `git push origin main`.
-  5. Acompanhar o workflow `pages-build-deployment` até concluir e confirmar `HTTP 200` em https://luvtfpn.github.io/Site-Campe-es-RPG/.
+  5. Conferir na Vercel se a publicação terminou e abrir o site.

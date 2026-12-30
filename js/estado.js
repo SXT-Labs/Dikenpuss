@@ -1,0 +1,116 @@
+// O que o site precisa lembrar: a tela aberta, a escolha da pessoa e quem está na mesa.
+import { CLASSES_DATA } from './dados/classes.js';
+import { escapeHtml } from './util.js';
+
+const STORAGE_KEY = 'cronicas_brumas_character_v2';
+
+const META_STORAGE_KEY = 'cronicas_brumas_meta_v1';
+
+export const state = {
+  activeTab: 'guide',
+  isTransitioning: false,
+  storyCharacterId: null,
+  storyFrom: 'characters',
+  roleFilter: 'Todas',
+  searchQuery: '',
+  activeClassId: null,
+  chosenCharacter: null,
+  playerName: '',
+  playerNotes: '',
+  campaignCode: 'barovia-principal',
+  partyMembers: [],
+  currentUser: null,
+  cloudTable: null, // preenchido por firebase.js quando a mesa conecta
+};
+
+// Devolve a classe e o personagem pelo id ("mago-1"), ou {} se não existir
+export function findHero(characterId) {
+  const cls = CLASSES_DATA.find((c) => c.id === characterId?.split('-')[0]);
+  const char = cls?.characters.find((ch) => ch.id === characterId);
+  return char ? { cls, char } : {};
+}
+
+export const chosenHero = () => findHero(state.chosenCharacter?.characterId);
+
+// Quem mais, nesta mesa, já está com o personagem
+export function findClaimByOther(characterId) {
+  const myUid = state.currentUser?.uid || null;
+  return state.partyMembers.find(
+    (m) => m.campaignCode === state.campaignCode && m.characterId === characterId && m.uid !== myUid
+  );
+}
+
+export const claimedByText = (char, claim) =>
+  `${genderWord(char, 'Escolhid')} por ${escapeHtml(claim.playerName || 'outra pessoa')}`;
+
+// Concorda com os pronomes: genderWord(char, 'escolhid') -> escolhido, escolhida ou escolhide
+export function genderWord(char, stem) {
+  return stem + ({ 'ela/dela': 'a', 'elu/delu': 'e' }[char?.pronouns] || 'o');
+}
+
+export function loadSavedCharacter() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    const { cls } = findHero(parsed?.characterId);
+    if (!cls || cls.id !== parsed.classId) return;
+    state.chosenCharacter = parsed;
+    state.activeClassId = cls.id;
+    updateSelectedDot();
+  } catch (e) {
+    console.warn('Erro ao ler localStorage:', e);
+  }
+}
+
+export function saveCharacter() {
+  try {
+    if (state.chosenCharacter) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.chosenCharacter));
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+  } catch (e) {
+    console.warn('Erro ao salvar localStorage:', e);
+  }
+}
+
+export function updateSelectedDot() {
+  document.getElementById('selected-dot').classList.toggle('visible', !!state.chosenCharacter);
+}
+
+export function loadPlayerMeta() {
+  try {
+    const raw = localStorage.getItem(META_STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (typeof parsed.playerName === 'string') state.playerName = parsed.playerName;
+    if (typeof parsed.playerNotes === 'string') state.playerNotes = parsed.playerNotes;
+    if (typeof parsed.campaignCode === 'string' && parsed.campaignCode.trim()) {
+      state.campaignCode = parsed.campaignCode.trim();
+    }
+  } catch (e) {
+    console.warn('Erro ao ler metadados:', e);
+  }
+}
+
+export function savePlayerMetaLocal() {
+  try {
+    localStorage.setItem(
+      META_STORAGE_KEY,
+      JSON.stringify({
+        playerName: state.playerName,
+        playerNotes: state.playerNotes,
+        campaignCode: state.campaignCode,
+      })
+    );
+  } catch (e) {
+    console.warn('Erro ao salvar metadados:', e);
+  }
+}
+
+export function updatePlayerMeta(field, value) {
+  if (field === 'name') state.playerName = value;
+  if (field === 'notes') state.playerNotes = value;
+  savePlayerMetaLocal();
+}

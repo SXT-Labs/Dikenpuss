@@ -4,6 +4,8 @@
  * O id do documento é o próprio personagem, então ele só pode ter um dono.
  * As regras de segurança ficam em firestore.rules.
  * ===================================================================== */
+import { state } from './estado.js';
+import { refreshPartyViews, setSyncPill, syncSelectionToCloud } from './mesa.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
 import {
   getAuth,
@@ -17,6 +19,17 @@ import {
   onSnapshot,
   runTransaction,
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+// Chaves públicas por natureza: quem protege os dados é o firestore.rules.
+// Vazio = cada pessoa vê só a própria escolha, guardada no aparelho.
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyC7kzQkbPgd2w3k6g8GzetYjyoR4Vp7N6I",
+  authDomain: "maldicaodestrahd.firebaseapp.com",
+  projectId: "maldicaodestrahd",
+  storageBucket: "maldicaodestrahd.firebasestorage.app",
+  messagingSenderId: "791698712292",
+  appId: "1:791698712292:web:1e08a4bb486eaa79ccaef1",
+};
 
 if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
   setSyncPill('syncing', 'Conectando...');
@@ -92,26 +105,19 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
       }
     };
 
-    // Reenvia a escolha guardada neste aparelho; se alguém já a pegou, limpa
-    const confirmLocalChoice = async () => {
-      if (!state.chosenCharacter) return;
-      const { classId, characterId } = state.chosenCharacter;
-      const result = await claim(classId, characterId);
-      if (result.status === 'taken') loseLocalChoice(result.by);
-    };
-
     await listenTable(state.campaignCode);
-    cloudTable = {
+    state.cloudTable = {
       claim,
       release,
       async changeTable(oldTable) {
         if (state.chosenCharacter) await release(oldTable, state.chosenCharacter.characterId);
         state.partyMembers = [];
         await listenTable(state.campaignCode);
-        await confirmLocalChoice();
+        await syncSelectionToCloud();
       },
     };
-    await confirmLocalChoice();
+    // Reenvia a escolha guardada neste aparelho; se alguém já a pegou, limpa
+    await syncSelectionToCloud();
   } catch (e) {
     console.warn('Mesa compartilhada indisponível:', e);
     setSyncPill('local', 'Mesa fora do ar');

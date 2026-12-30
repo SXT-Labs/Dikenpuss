@@ -4,7 +4,8 @@
  * navegador (biblioteca pdf-lib, em assets/). Carregado só no clique.
  * Os campos continuam editáveis no arquivo baixado.
  * ===================================================================== */
-import { PDFDocument, StandardFonts, TextAlignment } from './assets/pdf-lib.esm.min.js';
+import { PDFDocument, StandardFonts, TextAlignment } from '../assets/pdf-lib.esm.min.js';
+import { calcMod as mod, formatSigned as signed } from './util.js';
 
 // Nome interno de cada campo do PDF (o arquivo original usa códigos sem significado)
 const FIELDS = {
@@ -537,8 +538,6 @@ const TRAINING = {
   patrulheiro: ['LME', 'Armas Simples e Marciais'],
 };
 
-const mod = (value) => Math.floor((value - 10) / 2);
-const signed = (n) => (n >= 0 ? `+${n}` : `${n}`);
 const toNumber = (text) => parseInt(text.replace('−', '-'), 10);
 
 // A fonte do PDF não tem alguns símbolos usados no site
@@ -822,7 +821,7 @@ export async function fillSheet(input, templateBytes) {
 export async function downloadSheet(input) {
   let template;
   try {
-    const response = await fetch(new URL('./assets/ficha-editavel.pdf', import.meta.url));
+    const response = await fetch(new URL('../assets/ficha-editavel.pdf', import.meta.url));
     if (!response.ok) throw new Error(`Ficha indisponível (${response.status})`);
     template = await response.arrayBuffer();
   } catch (e) {

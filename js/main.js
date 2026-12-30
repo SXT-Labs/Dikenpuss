@@ -1,0 +1,90 @@
+// Ponto de partida: liga as telas, os cliques e os campos, e abre o site.
+import { GothicAudio } from './audio.js';
+import { initAshParticles, initScene } from './cenario.js';
+import { handlePortraitError } from './componentes.js';
+import { handleClearChoice, openGearDialog } from './escolha.js';
+import { loadPlayerMeta, loadSavedCharacter, state, updatePlayerMeta } from './estado.js';
+import { openMemorial } from './janelas.js';
+import { savePlayerMetaNow, updateCampaignCode } from './mesa.js';
+import { initHistory, registerTabs, renderTab, switchTab, updateTabIndicator } from './navegacao.js';
+import { renderClassesGrid } from './telas/classes.js';
+import { renderGuideAttributes, rollFateDie } from './telas/guia.js';
+import { closeStory, openStory, readStoryOf, renderStoryView } from './telas/historia.js';
+import { copyPartySummary, renderPartyView } from './telas/mesa.js';
+import { copyCharacterSummary, downloadOfficialSheet, renderSelectedView } from './telas/meu-personagem.js';
+import { openCharacter, openClass, renderCharactersView, stepClass } from './telas/personagens.js';
+
+registerTabs({
+  classes: renderClassesGrid,
+  characters: renderCharactersView,
+  story: renderStoryView,
+  selected: renderSelectedView,
+  party: renderPartyView,
+});
+
+// Todo botão com data-action="..." cai aqui; os outros data-* do botão são os detalhes do clique
+const ACTIONS = {
+  'switch-tab': ({ tab }) => switchTab(tab),
+  'read-guide': () => document.getElementById('guide-start').scrollIntoView({ behavior: 'smooth' }),
+  'roll-die': rollFateDie,
+  'toggle-audio': () => GothicAudio.toggle(),
+  'open-memorial': openMemorial,
+  'close-dialog': (_, button) => button.closest('dialog').close(),
+  'filter-role': filterByRole,
+  'open-class': ({ id, direction }) => openClass(id, direction),
+  'step-class': ({ offset }) => stepClass(Number(offset)),
+  'open-character': ({ id }) => openCharacter(id),
+  'open-story': ({ id, from }) => openStory(id, from),
+  'read-story': ({ id }) => readStoryOf(id),
+  'close-story': closeStory,
+  'choose-character': ({ id }) => openGearDialog(id),
+  'edit-gear': ({ id }) => openGearDialog(id, true),
+  'clear-choice': handleClearChoice,
+  'save-player': savePlayerMetaNow,
+  'download-sheet': downloadOfficialSheet,
+  'copy-character': copyCharacterSummary,
+  'copy-party': copyPartySummary,
+  'change-table': updateCampaignCode,
+};
+
+function filterByRole({ role }, button) {
+  state.roleFilter = role;
+  document.querySelector('.filter-btn.active').classList.remove('active');
+  button.classList.add('active');
+  GothicAudio.playFilterClick();
+  renderTab('classes');
+}
+
+document.addEventListener('click', (e) => {
+  const button = e.target.closest('[data-action]');
+  if (button) ACTIONS[button.dataset.action](button.dataset, button);
+});
+
+document.addEventListener('input', ({ target }) => {
+  if (target.id === 'class-search') {
+    state.searchQuery = target.value;
+    renderTab('classes');
+  } else if (target.dataset.playerField) {
+    updatePlayerMeta(target.dataset.playerField, target.value);
+  }
+});
+
+// Erros de imagem não sobem pela página: é preciso escutar na descida (capture)
+document.addEventListener('error', ({ target }) => {
+  if (target.dataset?.portrait) handlePortraitError(target);
+}, true);
+
+initScene();
+renderGuideAttributes();
+loadPlayerMeta();
+loadSavedCharacter();
+initHistory();
+initAshParticles();
+
+// O sublinhado do menu depende da largura das letras: mede de novo quando a fonte chega
+updateTabIndicator();
+window.addEventListener('resize', updateTabIndicator);
+document.fonts?.ready.then(updateTabIndicator);
+
+// Por último e à parte: sem internet ou sem Firebase, o site segue em Modo Local
+import('./firebase.js').catch((e) => console.warn('Mesa compartilhada indisponível:', e));
