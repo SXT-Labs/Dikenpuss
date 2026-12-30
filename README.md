@@ -1,6 +1,6 @@
 # D&P - Dikenpuss
 
-**Acesse o site:** https://site-campe-es-rpg.vercel.app/
+**Acesse o site:** https://dikenpuss.vercel.app/
 
 Site para escolher personagens prontos de Dungeons and Dragons 5.5, para a campanha *A Maldição de Strahd*: 12 classes, 36 personagens de nível 3, ficha oficial em PDF e mesa compartilhada em tempo real.
 
