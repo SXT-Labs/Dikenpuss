@@ -28,6 +28,8 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
     state.currentUser = user;
 
     const heroRef = (table, characterId) => doc(db, 'mesas', table, 'personagens', characterId);
+    // Corta no limite das regras sem deixar meio emoji no final
+    const cutText = (text, max) => text.slice(0, max).replace(/[\uD800-\uDBFF]$/, '');
     let stopListening = null;
 
     // Escuta uma mesa e só termina quando a primeira lista chega
@@ -68,8 +70,8 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
             uid: user.uid,
             classId,
             characterId,
-            playerName: (state.playerName.trim() || 'Aventureiro').slice(0, 40),
-            playerNotes: state.playerNotes.slice(0, 240),
+            playerName: cutText(state.playerName.trim() || 'Aventureiro', 40),
+            playerNotes: cutText(state.playerNotes, 240),
             updatedAt: Date.now(),
           });
           return { status: 'ok' };

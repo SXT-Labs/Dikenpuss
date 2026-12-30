@@ -542,8 +542,24 @@ const signed = (n) => (n >= 0 ? `+${n}` : `${n}`);
 const toNumber = (text) => parseInt(text.replace('−', '-'), 10);
 
 // A fonte do PDF não tem alguns símbolos usados no site
+const NOT_IN_FONT = /[^\x20-\x7E\xA0-\xFF€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]/gu;
+const LOOKALIKES = { ł: 'l', Ł: 'L', đ: 'd', Đ: 'D', ı: 'i' };
+
+// Troca letras de outros alfabetos pela versão simples; emojis e o que mais não existir na fonte saem
 const clean = (text) =>
-  String(text).replace(/−/g, '-').replace(/★/g, '*').replace(/→/g, '->').replace(/\s+/g, ' ').trim();
+  String(text)
+    .normalize('NFC')
+    .replace(/−/g, '-')
+    .replace(/★/g, '*')
+    .replace(/→/g, '->')
+    .replace(/\s+/g, ' ')
+    .replace(NOT_IN_FONT, (c) => LOOKALIKES[c] ?? c.normalize('NFKD').replace(NOT_IN_FONT, ''))
+    .replace(/ +/g, ' ')
+    .trim();
+
+// Diz se o texto da pessoa tem símbolos que não vão aparecer na ficha
+const losesSymbols = (text) =>
+  [...String(text).normalize('NFC').replace(/[−★→\s]/g, '')].some((c) => !clean(c));
 
 function parseSkills(char) {
   const skills = {};
@@ -600,6 +616,8 @@ export function buildSheetData({ char, cls, playerName = '', playerNotes = '' })
   const d = char.details;
   const text = {};
   const checks = [];
+  const player = clean(playerName);
+  const notes = clean(playerNotes);
   const put = (key, value) => {
     if (value !== undefined && value !== null && value !== '') text[key] = clean(value);
   };
@@ -684,11 +702,11 @@ export function buildSheetData({ char, cls, playerName = '', playerNotes = '' })
   lines('talentos', (d.feats || []).map((f) => `• ${f}`));
   text.caracteristicas = features.map((f) => `• ${clean(f)}`);
   lines('historia', [
-    playerName.trim() ? `Jogador: ${playerName.trim()}` : '',
+    player ? `Jogador: ${player}` : '',
     `${char.epithet} (${char.pronouns})`,
     char.personality,
     `“${char.quote}”`,
-    playerNotes.trim() ? `Anotações: ${playerNotes.trim()}` : '',
+    notes ? `Anotações: ${notes}` : '',
   ]);
   put('idiomas', d.languages);
   lines('equipamento', d.equipment.replace(/\.$/, '').split(/[,;] /).filter((t) => !/^\d+ PO$/.test(t)).map((t) => `• ${t[0].toUpperCase()}${t.slice(1)}`));
@@ -802,9 +820,16 @@ export async function fillSheet(input, templateBytes) {
 }
 
 export async function downloadSheet(input) {
-  const response = await fetch(new URL('./assets/ficha-editavel.pdf', import.meta.url));
-  if (!response.ok) throw new Error(`Ficha indisponível (${response.status})`);
-  const { bytes, overflow } = await fillSheet(input, await response.arrayBuffer());
+  let template;
+  try {
+    const response = await fetch(new URL('./assets/ficha-editavel.pdf', import.meta.url));
+    if (!response.ok) throw new Error(`Ficha indisponível (${response.status})`);
+    template = await response.arrayBuffer();
+  } catch (e) {
+    e.isNetwork = true;
+    throw e;
+  }
+  const { bytes, overflow } = await fillSheet(input, template);
   if (overflow.length) console.warn('Texto não coube em:', overflow);
   const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
   const link = document.createElement('a');
@@ -814,4 +839,5 @@ export async function downloadSheet(input) {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
+  return { lostSymbols: losesSymbols(`${input.playerName}${input.playerNotes}`) };
 }

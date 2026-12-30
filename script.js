@@ -2367,7 +2367,7 @@ const CLASS_ICONS = {
 
 function getWaxSealSvg(stampNow = false) {
   return `
-    <svg class="wax-seal-floating ${stampNow ? 'stamp-now' : ''}" viewBox="0 0 80 80" aria-label="Escolhido">
+    <svg class="wax-seal-floating ${stampNow ? 'stamp-now' : ''}" viewBox="0 0 80 80" aria-hidden="true">
       <path d="M40 5 C49 4, 56 10, 64 14 C71 18, 76 26, 75 35 C74 44, 77 52, 70 60 C63 68, 55 75, 45 75 C35 75, 25 76, 17 69 C9 62, 5 52, 6 42 C7 32, 4 23, 12 16 C20 9, 30 6, 40 5 Z" fill="#a3182a" stroke="#d42f43" stroke-width="2" />
       <circle cx="40" cy="40" r="22" fill="none" stroke="#f3c3c9" stroke-width="1.2" opacity="0.7" />
       <path d="M40 24 L43 35 L54 35 L45 42 L48 53 L40 46 L32 53 L35 42 L26 35 L37 35 Z" fill="#f2eadb" opacity="0.88" />
@@ -2396,7 +2396,6 @@ const state = {
   campaignCode: 'barovia-principal',
   partyMembers: [],
   currentUser: null,
-  confirmingClear: false,
 };
 
 const ashSystem = {
@@ -2505,9 +2504,101 @@ function releaseBats(isForward) {
   }
 }
 
+/* Cada tela vira uma entrada no histórico do navegador, para o Voltar (do navegador
+   ou do celular) passar pelas telas do site em vez de sair dele. */
+let currentRoute = null;
+let isGoingBack = false;
+let hasPendingRoute = false;
+
+function makeRoute(tab) {
+  const classId = tab === 'characters' ? state.activeClassId : null;
+  const storyId = tab === 'story' ? state.storyCharacterId : null;
+  // A mesma história aberta por outro caminho é outra tela, porque o botão Voltar dela muda
+  const key = [tab, classId || storyId, storyId && state.storyFrom].filter(Boolean).join(':');
+  return { tab, classId, storyId, storyFrom: state.storyFrom, key, index: 0, previousKey: null, scroll: 0 };
+}
+
+// Devolve true quando o destino é a tela anterior: aí o próprio navegador volta e o popstate desenha
+function recordRoute(tab, replace) {
+  const next = makeRoute(tab);
+  if (next.key === currentRoute.key) return false;
+  if (replace) {
+    currentRoute = { ...next, index: currentRoute.index, previousKey: currentRoute.previousKey };
+    history.replaceState(currentRoute, '');
+    return false;
+  }
+  if (next.key === currentRoute.previousKey) {
+    isGoingBack = true;
+    history.back();
+    return true;
+  }
+  history.replaceState({ ...currentRoute, scroll: window.scrollY }, '');
+  currentRoute = { ...next, index: currentRoute.index + 1, previousKey: currentRoute.key };
+  history.pushState(currentRoute, '');
+  return false;
+}
+
+function openRoute(route, direction, instant = false) {
+  const cameFromStory = state.activeTab === 'story' ? state.storyCharacterId : null;
+  currentRoute = route;
+  if (route.classId) state.activeClassId = route.classId;
+  if (route.storyId) state.storyCharacterId = route.storyId;
+  state.storyFrom = route.storyFrom;
+  switchTab(route.tab, {
+    fromHistory: true,
+    force: true,
+    direction,
+    instant,
+    scroll: route.scroll,
+    // Quem volta de uma história cai no cartão daquele personagem
+    anchor: cameFromStory && route.classId === cameFromStory.split('-')[0] ? `card-${cameFromStory}` : null,
+  });
+}
+
+function handlePopState(event) {
+  isGoingBack = false;
+  if (!event.state?.key) {
+    history.replaceState(currentRoute, '');
+    return;
+  }
+  // Com uma janela aberta, Voltar só fecha a janela
+  const dialog = document.querySelector('dialog[open]');
+  if (dialog && event.state.index < currentRoute.index) {
+    dialog.close();
+    history.pushState(currentRoute, '');
+    return;
+  }
+  dialog?.close();
+  if (state.isTransitioning) {
+    hasPendingRoute = true;
+    return;
+  }
+  openRoute(event.state, event.state.index < currentRoute.index ? 'back' : 'forward');
+}
+
+function initHistory() {
+  history.scrollRestoration = 'manual';
+  window.addEventListener('popstate', handlePopState);
+  const saved = history.state;
+  if (saved?.key) {
+    // Página recarregada: continua na mesma tela
+    openRoute(saved, 'forward', true);
+    return;
+  }
+  currentRoute = makeRoute('guide');
+  history.replaceState(currentRoute, '');
+}
+
+function placeScroll({ scroll = 0, anchor }) {
+  const card = anchor && document.getElementById(anchor);
+  if (card) card.scrollIntoView({ block: 'start', behavior: 'instant' });
+  else window.scrollTo({ top: scroll, behavior: 'instant' });
+}
+
 function switchTab(targetTab, options = {}) {
-  if (state.isTransitioning) return;
+  if (state.isTransitioning || isGoingBack) return;
   if (state.activeTab === targetTab && !options.force) return;
+  if (!options.fromHistory && recordRoute(targetTab, options.replace)) return;
 
   const prevTab = state.activeTab;
   const prevIdx = TAB_ORDER.indexOf(prevTab);
@@ -2538,7 +2629,7 @@ function switchTab(targetTab, options = {}) {
   document.getElementById(`tab-btn-${navTabOf(targetTab)}`)?.classList.add('active');
   updateTabIndicator(targetTab);
 
-  if (reduced || prevTab === targetTab) {
+  if (reduced || options.instant || prevTab === targetTab) {
     Object.values(views).forEach((v) => {
       v.className = 'view-section';
     });
@@ -2546,7 +2637,7 @@ function switchTab(targetTab, options = {}) {
     updateSceneDim();
     renderTarget();
     views[targetTab].classList.add('active');
-    window.scrollTo({ top: 0 });
+    placeScroll(options);
     return;
   }
 
@@ -2571,12 +2662,11 @@ function switchTab(targetTab, options = {}) {
     outEl.className = 'view-section';
     state.activeTab = targetTab;
     updateSceneDim();
-    state.confirmingClear = false;
     renderTarget();
-    window.scrollTo({ top: 0, behavior: 'auto' });
 
     const inEl = views[targetTab];
     inEl.className = 'view-section active';
+    placeScroll(options);
     inEl.classList.add(isForward ? 'enter-forward' : 'enter-back');
   }, 250);
 
@@ -2586,6 +2676,11 @@ function switchTab(targetTab, options = {}) {
     const inEl = views[targetTab];
     inEl.classList.remove('enter-forward', 'enter-back');
     state.isTransitioning = false;
+    // Voltaram de novo no meio da animação: segue para onde o navegador já está
+    if (hasPendingRoute) {
+      hasPendingRoute = false;
+      openRoute(history.state, history.state.index < currentRoute.index ? 'back' : 'forward');
+    }
   }, 640);
 }
 
@@ -2695,15 +2790,15 @@ function renderClassesGrid() {
   const grid = document.getElementById('classes-grid');
   const empty = document.getElementById('classes-empty');
   const countEl = document.getElementById('classes-count');
-  const q = state.searchQuery.trim().toLowerCase();
+  const q = plainText(state.searchQuery.trim());
 
   const filtered = CLASSES_DATA.filter((cls) => {
     const matchRole = state.roleFilter === 'Todas' || cls.role === state.roleFilter;
     const matchQuery =
       !q ||
-      cls.name.toLowerCase().includes(q) ||
-      cls.role.toLowerCase().includes(q) ||
-      cls.description.toLowerCase().includes(q);
+      plainText(cls.name).includes(q) ||
+      plainText(cls.role).includes(q) ||
+      plainText(cls.description).includes(q);
     return matchRole && matchQuery;
   });
 
@@ -2751,19 +2846,20 @@ function classAvailability(cls) {
   const total = cls.characters.length;
   const free = cls.characters.filter((ch) => !findClaimByOther(ch.id)).length;
   if (free === total) return `Ver ${total} opções`;
-  return free === 0 ? 'Todos escolhidos' : `${free} de ${total} ${free === 1 ? 'livre' : 'livres'}`;
+  return free === 0 ? 'Sem opções livres' : `${free} de ${total} ${free === 1 ? 'livre' : 'livres'}`;
 }
 
-function openClass(classId, direction = 'forward') {
+function openClass(classId, direction = 'forward', replace = false) {
+  if (state.isTransitioning || isGoingBack) return;
   state.activeClassId = classId;
-  switchTab('characters', { direction, force: true });
+  switchTab('characters', { direction, force: true, replace });
 }
 
 function stepClass(offset) {
   const idx = CLASSES_DATA.findIndex((c) => c.id === state.activeClassId);
   if (idx === -1) return;
   const nextIdx = (idx + offset + CLASSES_DATA.length) % CLASSES_DATA.length;
-  openClass(CLASSES_DATA[nextIdx].id, offset > 0 ? 'forward' : 'back');
+  openClass(CLASSES_DATA[nextIdx].id, offset > 0 ? 'forward' : 'back', true);
 }
 
 function renderCharMetaPills(char) {
@@ -2932,7 +3028,7 @@ function renderCharactersView() {
             >
               <span class="sheen-layer" aria-hidden="true"></span>
               <div style="position: relative;" class="portrait-wrap">
-                ${claimedByOther ? `<span class="claimed-badge">Escolhido por ${escapeHtml(claimedByOther.playerName || 'outra pessoa')}</span>` : ''}
+                ${claimedByOther ? `<span class="claimed-badge">${genderWord(char, 'Escolhid')} por ${escapeHtml(claimedByOther.playerName || 'outra pessoa')}</span>` : ''}
                 ${renderCharacterPortrait(char, cls)}
                 ${isSelected ? getWaxSealSvg(false) : ''}
               </div>
@@ -2978,7 +3074,7 @@ function renderCharactersView() {
                   style="width: 100%;"
                   onclick="openGearDialog('${cls.id}', '${char.id}')"
                 >
-                  ${claimedByOther ? 'Indisponível' : isSelected ? 'Escolhido' : 'Escolher Personagem'}
+                  ${claimedByOther ? 'Indisponível' : isSelected ? genderWord(char, 'Escolhid') : 'Escolher Personagem'}
                 </button>
                 ${isSelected ? `
                   <button type="button" class="btn btn-ghost" style="width: 100%;" onclick="switchTab('selected')">
@@ -2998,28 +3094,26 @@ function renderCharactersView() {
 
 /* Página com a história de cada personagem */
 function openStory(characterId, from = 'characters') {
-  if (state.isTransitioning) return;
+  if (state.isTransitioning || isGoingBack) return;
   state.storyCharacterId = characterId;
   state.storyFrom = from;
   switchTab('story', { direction: 'forward' });
 }
 
 function closeStory() {
-  if (state.isTransitioning) return;
+  if (state.isTransitioning || isGoingBack) return;
   const { storyFrom, storyCharacterId } = state;
   state.activeClassId = storyCharacterId.split('-')[0];
-  switchTab(storyFrom, { direction: 'back' });
   // Volta para o mesmo cartão, em vez do topo da lista
-  if (storyFrom === 'characters') {
-    setTimeout(() => document.getElementById(`card-${storyCharacterId}`)?.scrollIntoView({ block: 'start' }), 300);
-  }
+  switchTab(storyFrom, { direction: 'back', anchor: storyFrom === 'characters' ? `card-${storyCharacterId}` : null });
 }
 
 // Vai para a história de outro personagem da mesma classe
 function readStoryOf(characterId) {
+  if (state.isTransitioning || isGoingBack) return;
   state.storyCharacterId = characterId;
   state.storyFrom = 'characters';
-  switchTab('story', { force: true });
+  switchTab('story', { force: true, replace: true });
 }
 
 function renderStoryView() {
@@ -3059,7 +3153,7 @@ function renderStoryView() {
             <button type="button" class="btn btn-crimson" onclick="switchTab('selected')">Abrir em Meu Personagem →</button>
           ` : `
             <button type="button" class="btn btn-crimson" ${claimedByOther ? 'disabled' : ''} onclick="openGearDialog('${cls.id}', '${char.id}')">
-              ${claimedByOther ? `Escolhido por ${escapeHtml(claimedByOther.playerName || 'outra pessoa')}` : 'Escolher Personagem'}
+              ${claimedByOther ? `${genderWord(char, 'Escolhid')} por ${escapeHtml(claimedByOther.playerName || 'outra pessoa')}` : 'Escolher Personagem'}
             </button>
           `}
         </div>
@@ -3148,15 +3242,58 @@ function gearOption(group, value, title, text, checked) {
   `;
 }
 
+function findCharacter(characterId) {
+  const cls = CLASSES_DATA.find((c) => c.id === characterId?.split('-')[0]);
+  return cls?.characters.find((ch) => ch.id === characterId);
+}
+
+// Concorda com os pronomes: genderWord(char, 'escolhid') -> escolhido, escolhida ou escolhide
+function genderWord(char, stem) {
+  return stem + ({ 'ela/dela': 'a', 'elu/delu': 'e' }[char?.pronouns] || 'o');
+}
+
+// Janela de confirmação; devolve true só se a pessoa clicar no botão vermelho
+function askConfirm({ title, text, confirmLabel }) {
+  const dialog = document.getElementById('confirm-dialog');
+  if (dialog.open) return Promise.resolve(false);
+  dialog.innerHTML = `
+    <h2 id="confirm-title">${escapeHtml(title)}</h2>
+    <p id="confirm-text">${escapeHtml(text)}</p>
+    <div class="gear-actions">
+      <button type="button" class="btn btn-ghost" data-no autofocus>Cancelar</button>
+      <button type="button" class="btn btn-crimson" data-yes>${escapeHtml(confirmLabel)}</button>
+    </div>
+  `;
+  return new Promise((resolve) => {
+    let answer = false;
+    const openedAt = performance.now();
+    dialog.querySelector('[data-no]').addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-yes]').addEventListener('click', () => {
+      // Ignora o segundo toque de um clique duplo no botão que abriu a janela
+      if (performance.now() - openedAt < 500) return;
+      answer = true;
+      dialog.close();
+    });
+    dialog.addEventListener('close', () => resolve(answer), { once: true });
+    dialog.showModal();
+  });
+}
+
 // editOnly: já é o personagem da pessoa e ela só quer trocar o equipamento
-function openGearDialog(classId, characterId, editOnly = false) {
+async function openGearDialog(classId, characterId, editOnly = false) {
   if (state.isTransitioning || isChoosing) return;
   const cls = CLASSES_DATA.find((c) => c.id === classId);
   const char = cls?.characters.find((ch) => ch.id === characterId);
   if (!char) return;
-  if (!char.gear) {
-    chooseCharacter(classId, characterId);
-    return;
+
+  const mine = findCharacter(state.chosenCharacter?.characterId);
+  if (mine && mine.id !== characterId) {
+    const confirmed = await askConfirm({
+      title: `Trocar ${mine.name} por ${char.name}?`,
+      text: `Você já escolheu ${mine.name}. Se continuar e confirmar a nova escolha, ${mine.name} fica livre para outra pessoa.`,
+      confirmLabel: 'Quero trocar',
+    });
+    if (!confirmed) return;
   }
 
   const g = char.gear;
@@ -3167,7 +3304,14 @@ function openGearDialog(classId, characterId, editOnly = false) {
 
   dialog.innerHTML = `
     <form method="dialog" class="gear-form">
-      <h2 id="gear-title">Equipamento de ${escapeHtml(char.name)}</h2>
+      <h2 id="gear-title">${editOnly ? 'Equipamento de' : 'Escolher'} ${escapeHtml(char.name)}</h2>
+      ${editOnly ? '' : `
+        <div class="gear-name">
+          <label class="field-label" for="gear-player-name">Seu nome (obrigatório)</label>
+          <input id="gear-player-name" type="text" class="gothic-input" maxlength="40" required autocomplete="given-name" ${state.playerName.trim() ? '' : 'autofocus'}
+            placeholder="Quem vai jogar?" value="${escapeHtml(state.playerName.trim())}" />
+        </div>
+      `}
       <p class="gear-intro">Pegue o material pronto ou fique com o dinheiro para fazer suas próprias compras.</p>
 
       <fieldset class="gear-group">
@@ -3185,7 +3329,7 @@ function openGearDialog(classId, characterId, editOnly = false) {
       <p id="gear-summary" class="gear-summary" aria-live="polite"></p>
 
       <div class="gear-actions">
-        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+        <button type="button" class="btn btn-ghost" data-close ${editOnly || state.playerName.trim() ? 'autofocus' : ''}>Cancelar</button>
         <button type="submit" class="btn btn-crimson">${editOnly ? 'Salvar equipamento' : `Escolher ${escapeHtml(char.name)}`}</button>
       </div>
     </form>
@@ -3208,6 +3352,12 @@ function openGearDialog(classId, characterId, editOnly = false) {
   };
   updateSummary();
   form.addEventListener('change', updateSummary);
+  const nameInput = form.querySelector('#gear-player-name');
+  // Só espaços não conta como nome
+  const checkName = () =>
+    nameInput?.setCustomValidity(nameInput.value.trim() ? '' : 'Escreva seu nome para a mesa saber quem está com o personagem.');
+  checkName();
+  nameInput?.addEventListener('input', checkName);
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
   form.addEventListener('submit', () => {
     const gear = readGear();
@@ -3220,6 +3370,7 @@ function openGearDialog(classId, characterId, editOnly = false) {
       renderSelectedView();
       showToast('Equipamento atualizado!');
     } else {
+      updatePlayerMeta('name', nameInput.value.trim());
       chooseCharacter(classId, characterId, gear);
     }
   });
@@ -3236,7 +3387,7 @@ async function chooseCharacter(classId, characterId, gear = DEFAULT_GEAR) {
     const result = await cloudTable.claim(classId, characterId);
     isChoosing = false;
     if (result.status === 'taken') {
-      showToast(`Tarde demais: ${result.by || 'outra pessoa'} já escolheu este personagem.`);
+      showToast(`Tarde demais: ${result.by || 'outra pessoa'} já escolheu ${findCharacter(characterId)?.name || 'este personagem'}.`);
       return;
     }
     if (result.status === 'error') {
@@ -3263,8 +3414,7 @@ async function chooseCharacter(classId, characterId, gear = DEFAULT_GEAR) {
   }
 
   if (char) {
-    const sealed = { 'ela/dela': 'selada', 'elu/delu': 'selade' }[char.pronouns] || 'selado';
-    showToast(`${char.name} foi ${sealed} pelas Brumas!`);
+    showToast(`${char.name} foi ${genderWord(char, 'selad')} pelas Brumas!`);
   }
 
   setTimeout(() => {
@@ -3273,21 +3423,23 @@ async function chooseCharacter(classId, characterId, gear = DEFAULT_GEAR) {
 }
 
 async function handleClearChoice() {
-  if (!state.confirmingClear) {
-    state.confirmingClear = true;
-    renderSelectedView();
-    return;
-  }
+  const char = findCharacter(state.chosenCharacter?.characterId);
+  if (!char) return;
+  const confirmed = await askConfirm({
+    title: `Abrir mão de ${char.name}?`,
+    text: `${char.name} fica livre para outra pessoa escolher, e você perde a escolha de equipamento.`,
+    confirmLabel: 'Limpar escolha',
+  });
+  if (!confirmed || !state.chosenCharacter) return;
   if (cloudTable && !(await cloudTable.release(state.campaignCode, state.chosenCharacter.characterId))) {
     showToast('Não consegui falar com a mesa. Confira a internet e tente de novo.');
     return;
   }
   state.chosenCharacter = null;
-  state.confirmingClear = false;
   saveCharacter();
   updateSelectedDot();
   GothicAudio.playFilterClick();
-  showToast('Escolha limpa. Pronto para um novo herói.');
+  showToast('Escolha limpa. Quem será agora?');
   renderSelectedView();
 }
 
@@ -3319,7 +3471,7 @@ function renderSelectedView() {
   container.innerHTML = `
     <div class="selected-wrapper">
       <div class="selected-head stagger-card">
-        <span class="wax-seal-badge">Escolhido</span>
+        <span class="wax-seal-badge">${genderWord(char, 'Escolhid')}</span>
         <h2>${char.name}</h2>
         <p>${cls.name} · ${char.epithet} · ${cls.role}</p>
       </div>
@@ -3378,10 +3530,12 @@ function renderSelectedView() {
                 type="text"
                 class="gothic-input"
                 maxlength="40"
+                required
                 placeholder="Ex.: Lucas"
                 value="${escapeHtml(state.playerName)}"
                 oninput="updatePlayerMeta('name', this.value)"
               />
+              ${state.playerName.trim() ? '' : '<p class="field-hint">Falta seu nome. Escreva aqui e toque em Salvar na Mesa.</p>'}
             </div>
             <div>
               <label class="field-label" for="player-notes-input">Anotações / História (Opcional)</label>
@@ -3425,10 +3579,10 @@ function renderSelectedView() {
             </button>
             <button
               type="button"
-              class="btn ${state.confirmingClear ? 'btn-danger-confirm' : 'btn-ghost'}"
+              class="btn btn-ghost"
               onclick="handleClearChoice()"
             >
-              ${state.confirmingClear ? 'Confirmar Limpeza?' : 'Limpar Escolha'}
+              Limpar Escolha
             </button>
           </div>
         </div>
@@ -3484,9 +3638,15 @@ function updatePlayerMeta(field, value) {
 }
 
 async function savePlayerMetaNow() {
+  if (!state.playerName.trim()) {
+    showToast('Escreva seu nome antes de salvar.');
+    document.getElementById('player-name-input')?.focus();
+    return;
+  }
   savePlayerMetaLocal();
   if (state.chosenCharacter) {
     const saved = await syncSelectionToCloud();
+    if (saved) document.querySelector('#view-selected .field-hint')?.remove();
     if (saved) showToast(cloudTable ? 'Dados atualizados na mesa!' : 'Dados salvos neste aparelho!');
     else if (state.chosenCharacter) showToast('Não consegui falar com a mesa. Tente de novo.');
   } else {
@@ -3494,10 +3654,21 @@ async function savePlayerMetaNow() {
   }
 }
 
+// "Mesa do João!" -> "mesa-do-joao": igual em qualquer celular, com ou sem acento
+function cleanTableCode(text) {
+  return plainText(text).replace(/[^a-z0-9_-]+/g, '-').replace(/^[-_]+|[-_]+$/g, '');
+}
+
 async function updateCampaignCode() {
   const input = document.getElementById('campaign-code-input');
   if (!input) return;
-  const clean = input.value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-') || 'barovia-principal';
+  const typed = input.value.trim();
+  const clean = typed ? cleanTableCode(typed) : 'barovia-principal';
+  if (!clean) {
+    showToast('Use letras ou números no código da mesa.');
+    return;
+  }
+  input.value = clean;
   if (clean === state.campaignCode) return;
   const oldTable = state.campaignCode;
   state.campaignCode = clean;
@@ -3686,7 +3857,7 @@ function loseLocalChoice(playerName) {
   updateSelectedDot();
   if (state.activeTab === 'selected') renderSelectedView();
   refreshPartyViews(true);
-  showToast(`${char?.name || 'Este personagem'} já foi escolhido por ${playerName || 'outra pessoa'}.`);
+  showToast(`${char?.name || 'Este personagem'} já foi ${genderWord(char, 'escolhid')} por ${playerName || 'outra pessoa'}.`);
 }
 
 // Redesenha a tela atual quando a mesa muda, sem repetir animações nem fechar fichas abertas
@@ -3733,18 +3904,23 @@ async function downloadOfficialSheet() {
   const label = btn.textContent;
   btn.disabled = true;
   btn.textContent = 'Escrevendo a ficha...';
+  let sheet = null;
   try {
-    const { downloadSheet } = await import('./ficha.js');
-    await downloadSheet({
+    sheet = await import('./ficha.js');
+    const { lostSymbols } = await sheet.downloadSheet({
       char: applyGear(base, state.chosenCharacter.gear),
       cls,
       playerName: document.getElementById('player-name-input')?.value ?? state.playerName,
       playerNotes: document.getElementById('player-notes-input')?.value ?? state.playerNotes,
     });
-    showToast('Ficha pronta! Ela continua editável.');
+    showToast(lostSymbols ? 'Ficha pronta! Só os emojis e símbolos especiais ficaram de fora.' : 'Ficha pronta! Ela continua editável.');
   } catch (e) {
     console.warn('Falha ao gerar a ficha:', e);
-    showToast('Não consegui gerar a ficha. Confira a internet e tente de novo.');
+    showToast(
+      !sheet || e.isNetwork
+        ? 'Não consegui baixar a ficha. Confira a internet e tente de novo.'
+        : 'Não consegui montar a ficha. O problema é do site, não da sua internet.'
+    );
   } finally {
     btn.disabled = false;
     btn.textContent = label;
@@ -3904,6 +4080,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderGuideAttributes();
   loadPlayerMeta();
   loadSavedCharacter();
+  initHistory();
   initAshParticles();
 
   document.querySelectorAll('.filter-btn').forEach((btn) => {
@@ -3922,7 +4099,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Posiciona indicador deslizante na aba inicial após o layout carregar
-  requestAnimationFrame(() => updateTabIndicator('guide'));
+  requestAnimationFrame(() => updateTabIndicator(state.activeTab));
   setTimeout(() => updateTabIndicator(state.activeTab), 180);
   document.fonts?.ready.then(() => updateTabIndicator(state.activeTab));
 });

@@ -517,21 +517,6 @@ main.container {
   max-width: 72ch;
 }
 
-.test-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  margin-bottom: 12px;
-  border: 1px solid var(--moon-strong);
-  border-radius: 999px;
-  background: rgba(163, 24, 42, 0.22);
-  color: var(--moon);
-  font-family: var(--font-ui);
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-
 .attr-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1948,13 +1933,6 @@ footer {
 }
 .btn-ghost:hover { color: var(--ink-primary); }
 
-.btn-danger-confirm {
-  background: var(--crimson-deep);
-  border-color: var(--crimson-bright);
-  color: #ffd9dc;
-}
-.btn-danger-confirm::before { background: var(--crimson); }
-
 /* Gota que se espalha no ponto do clique */
 .click-ripple {
   position: absolute;
@@ -2245,6 +2223,11 @@ main.container { overflow-x: clip; }
   padding: 14px 26px 26px;
   background: var(--bg-card);
 }
+.gear-name { margin: 16px 0 18px; }
+.field-hint { margin-top: 6px; font-size: 0.95rem; color: var(--candle); }
+.confirm-dialog { width: min(480px, calc(100vw - 28px)); }
+.confirm-dialog p { margin: 10px 0 14px; line-height: 1.5; color: var(--ink-secondary); }
+
 @media (max-width: 560px) {
   .gear-dialog { padding: 20px; }
   .gear-actions { bottom: -20px; margin: 8px -20px -20px; padding: 12px 20px 20px; }

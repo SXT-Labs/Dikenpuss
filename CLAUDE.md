@@ -26,7 +26,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 | Arquivo | Função |
 |---|---|
 | `index.html` | Estrutura HTML da página (~302 linhas, ~14 KB): cabeçalho, 5 abas e importação de `styles.css`, `script.js` e `firebase.js`. |
-| `styles.css` | Estilos CSS completos (~2277 linhas, ~51 KB): variáveis `:root`, estética *Noite nas Brumas*, animações, selo de teste e responsividade. |
+| `styles.css` | Estilos CSS completos (~2277 linhas, ~51 KB): variáveis `:root`, estética *Noite nas Brumas*, animações e responsividade. |
 | `script.js` | JavaScript principal (~3661 linhas, ~183 KB): `FIREBASE_CONFIG`, `CHARACTER_IMAGES`, `CLASSES_DATA`, renderização das abas, `localStorage`, áudio procedural (`GothicAudio`) e partículas em `<canvas>`. |
 | `firebase.js` | Módulo ES da mesa compartilhada: login anônimo + Cloud Firestore, com reserva exclusiva de personagem (só conecta com `FIREBASE_CONFIG` preenchido). |
 | `ficha.js` | Módulo ES que preenche a ficha oficial em PDF no navegador (carregado só no clique): mapa dos campos do PDF, tabela de magias e `buildSheetData` / `fillSheet` / `downloadSheet`. |
@@ -77,6 +77,10 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - `copyCharacterSummary()` / `copyPartySummary()` — copiam resumos formatados para a área de transferência.
 - `GothicAudio` — síntese procedural de ambiente e efeitos sonoros via Web Audio API.
 - `switchTab()` / `releaseBats()` — troca de página com véu de bruma sutil e revoada de morcegos no sentido da navegação.
+- `recordRoute()` / `handlePopState()` — cada tela é uma entrada no histórico do navegador; o Voltar passa pelas telas, fecha janelas abertas e devolve a rolagem. Navegue sempre por `switchTab()`; use `replace: true` para trocas dentro da mesma tela.
+- `askConfirm()` — janela de confirmação ao limpar ou trocar de personagem. `genderWord(char, 'escolhid')` faz a concordância com os pronomes: use em todo texto sobre um personagem.
+- `cleanTableCode()` — código da mesa sem acento nem símbolos.
+- O nome do jogador é obrigatório na janela de escolha (`openGearDialog`).
 - `initAshParticles()` — partículas de cinza/brasa em `<canvas>`.
 
 ### Dependências externas (CDN)
@@ -145,7 +149,6 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
 
 ## 7. Pendências e Pontos de Atenção
 
-- **Selo de teste ativo:** `.test-badge` (`✦ Teste de Modificação Ativo`) ainda está visível no card inicial (`#view-guide`) e pode ser removido quando o usuário pedir.
 - **Imagens dos personagens:** todas as 36 entradas de `CHARACTER_IMAGES` estão vazias (`""`), usando a cena provisória. O usuário vai gerar os retratos com `RETRATOS.md` e enviar; ao receber, recortar em 3:4, comprimir e salvar em `assets/`.
 - **Firebase:** ligado ao projeto `maldicaodestrahd` (plano grátis Spark), com login anônimo, Firestore e regras publicadas e testadas. Se `firestore.rules` mudar, o usuário precisa colar de novo no Console. Para testes, use outro código de mesa (ex.: `teste-tecnico`) e apague o que criar.
 - **Ficha em PDF:** ao trocar magias, ataques ou textos das fichas, confira se `ficha.js` ainda reconhece tudo (magia nova precisa entrar em `SPELLS`; `fillSheet` devolve em `overflow` os campos onde o texto não coube). Aparência e alinhamento ficam em branco para o jogador.
