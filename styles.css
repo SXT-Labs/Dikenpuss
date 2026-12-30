@@ -2344,14 +2344,14 @@ main.container { overflow-x: clip; }
   font-size: 0.96rem;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.75), 0 0 26px rgba(214, 232, 255, 0.55);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 14px rgba(214, 232, 255, 0.25);
   animation: holyGlow 3.6s ease-in-out infinite;
 }
 .memorial-btn:hover { background: #fff; }
 .memorial-btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 @keyframes holyGlow {
-  50% { box-shadow: 0 0 16px rgba(255, 255, 255, 1), 0 0 44px rgba(214, 232, 255, 0.9); }
+  50% { box-shadow: 0 0 8px rgba(255, 255, 255, 0.55), 0 0 20px rgba(214, 232, 255, 0.38); }
 }
 
 .memorial-dialog {
