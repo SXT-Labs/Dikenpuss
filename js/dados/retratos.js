@@ -52,12 +52,12 @@ export const CHARACTER_IMAGES = {
   "monge-3": "assets/retratos/monge-3.webp", // Noa Lascapedra — Passo-de-Poeira (elu/delu)
 
   // Paladino
-  "paladino-1": "", // Dama Isolda Claraval — Da Aurora (ela/dela)
-  "paladino-2": "", // Godfrey Macieira — Juramento-Pálido (ele/dele)
-  "paladino-3": "", // Auren Espinheiro — Cruz-de-Ferro (elu/delu)
+  "paladino-1": "assets/retratos/paladino-1.webp", // Dama Isolda Claraval — Da Aurora (ela/dela)
+  "paladino-2": "assets/retratos/paladino-2.webp", // Godfrey Macieira — Juramento-Pálido (ele/dele)
+  "paladino-3": "assets/retratos/paladino-3.webp", // Auren Espinheiro — Cruz-de-Ferro (elu/delu)
 
   // Patrulheiro
-  "patrulheiro-1": "", // Lúcia Pegadaleve — Rastro-de-Lobo (ela/dela)
-  "patrulheiro-2": "", // Gregor Fundofalso — Do Pinhal Negro (ele/dele)
-  "patrulheiro-3": "", // Yael Tardeflor — Arco-de-Teixo (elu/delu)
+  "patrulheiro-1": "assets/retratos/patrulheiro-1.webp", // Lúcia Pegadaleve — Rastro-de-Lobo (ela/dela)
+  "patrulheiro-2": "assets/retratos/patrulheiro-2.webp", // Gregor Fundofalso — Do Pinhal Negro (ele/dele)
+  "patrulheiro-3": "assets/retratos/patrulheiro-3.webp", // Yael Tardeflor — Arco-de-Teixo (elu/delu)
 };
