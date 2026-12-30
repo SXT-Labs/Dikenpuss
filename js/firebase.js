@@ -5,9 +5,10 @@
  * O código de recuperação fica em mesas/{mesa}/codigos/{personagem}.
  * As regras de segurança ficam em firestore.rules.
  * ===================================================================== */
+import { setAdminMode } from './admin.js';
 import { normalizeGear } from './equipamento.js';
 import { state } from './estado.js';
-import { refreshPartyViews, setSyncPill, syncSelectionToCloud } from './mesa.js';
+import { loseLocalChoice, refreshPartyViews, setSyncPill, syncSelectionToCloud } from './mesa.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
 import {
   getAuth,
@@ -51,6 +52,27 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
     const cutText = (text, max) => text.slice(0, max).replace(/[\uD800-\uDBFF]$/, '');
     let stopListening = null;
 
+    // Lembra qual reserva o banco já confirmou, para saber se um admin a retirou depois
+    const RESERVED_KEY = 'cronicas_brumas_reserva_v1';
+    const ADMIN_KEY = 'cronicas_brumas_admin_v1';
+    const remember = (key, value) => {
+      try {
+        if (value) localStorage.setItem(key, value);
+        else localStorage.removeItem(key);
+      } catch (e) {
+        console.warn('Erro ao salvar neste aparelho:', e);
+      }
+    };
+    const recall = (key) => {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    };
+    const hasMine = () => state.partyMembers.some((m) => m.uid === user.uid);
+    let ownChanges = 0; // reservas e liberações deste aparelho em andamento
+
     // Escuta uma mesa e só termina quando a primeira lista chega
     const listenTable = (table) =>
       new Promise((resolve, reject) => {
@@ -61,6 +83,16 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
             state.partyMembers = snap.docs.map((d) => ({ ...d.data(), campaignCode: table }));
             setSyncPill('online', 'Mesa conectada');
             refreshPartyViews();
+            const removed = snap.docChanges().some(
+              (c) =>
+                c.type === 'removed' &&
+                c.doc.data().uid === user.uid &&
+                c.doc.id === state.chosenCharacter?.characterId
+            );
+            if (removed && !ownChanges && !hasMine()) {
+              remember(RESERVED_KEY, null);
+              loseLocalChoice(null, true);
+            }
             resolve();
           },
           (err) => {
@@ -81,6 +113,7 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
     const claim = async (classId, characterId) => {
       const table = state.campaignCode;
       const previous = myOthers(characterId);
+      ownChanges++;
       try {
         const result = await runTransaction(db, async (tx) => {
           const ref = heroRef(table, characterId);
@@ -99,22 +132,31 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
           });
           return { status: 'ok' };
         });
-        if (result.status === 'ok') previous.forEach((m) => dropCode(table, m.characterId));
+        if (result.status === 'ok') {
+          remember(RESERVED_KEY, `${table}/${characterId}`);
+          previous.forEach((m) => dropCode(table, m.characterId));
+        }
         return result;
       } catch (e) {
         console.warn('Falha ao reservar personagem:', e);
         return { status: 'error' };
+      } finally {
+        ownChanges--;
       }
     };
 
     const release = async (table, characterId) => {
+      ownChanges++;
       try {
         await deleteDoc(heroRef(table, characterId));
+        remember(RESERVED_KEY, null);
         dropCode(table, characterId);
         return true;
       } catch (e) {
         console.warn('Falha ao liberar personagem:', e);
         return false;
+      } finally {
+        ownChanges--;
       }
     };
 
@@ -138,10 +180,14 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
       batch.update(codeRef(table, characterId), { uid: user.uid });
       batch.update(heroRef(table, characterId), { uid: user.uid, updatedAt: Date.now() });
       previous.forEach((m) => batch.delete(heroRef(table, m.characterId)));
+      ownChanges++;
       try {
         await batch.commit();
+        remember(RESERVED_KEY, `${table}/${characterId}`);
       } catch (e) {
         return { status: ['permission-denied', 'not-found'].includes(e.code) ? 'wrong' : 'error' };
+      } finally {
+        ownChanges--;
       }
       previous.forEach((m) => dropCode(table, m.characterId));
       // Já é da pessoa: se a leitura falhar, só o equipamento volta ao padrão
@@ -153,8 +199,75 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
       return { status: 'ok', gear: normalizeGear({ cls, origin }), playerName, playerNotes };
     };
 
+    // Reenvia a escolha guardada neste aparelho; se alguém já a pegou ou um admin a retirou, limpa
+    const confirmLocalChoice = async () => {
+      const id = state.chosenCharacter?.characterId;
+      const onTable = state.partyMembers.some((m) => m.characterId === id);
+      if (id && !onTable && !hasMine() && recall(RESERVED_KEY) === `${state.campaignCode}/${id}`) {
+        remember(RESERVED_KEY, null);
+        loseLocalChoice(null, true);
+        return;
+      }
+      await syncSelectionToCloud();
+    };
+
+    // Modo admin: quem confere o código e as permissões é o banco (firestore.rules)
+    const adminRef = doc(db, 'admins', user.uid);
+    const adminAction = async (action) => {
+      try {
+        return await runTransaction(db, action);
+      } catch (e) {
+        console.warn('Falha no modo admin:', e);
+        return { status: e.code === 'permission-denied' ? 'denied' : 'error' };
+      }
+    };
+    const admin = {
+      async enter(codigo) {
+        const result = await adminAction(async (tx) => {
+          tx.set(adminRef, { codigo });
+          return { status: 'ok' };
+        });
+        if (result.status === 'ok') remember(ADMIN_KEY, '1');
+        return result;
+      },
+      async leave() {
+        remember(ADMIN_KEY, null);
+        await adminAction(async (tx) => {
+          tx.delete(adminRef);
+        });
+      },
+      add: (classId, characterId, playerName) =>
+        adminAction(async (tx) => {
+          const ref = heroRef(state.campaignCode, characterId);
+          const current = await tx.get(ref);
+          if (current.exists()) return { status: 'taken', by: current.data().playerName };
+          tx.delete(codeRef(state.campaignCode, characterId));
+          tx.set(ref, {
+            uid: 'admin',
+            classId,
+            characterId,
+            playerName: cutText(playerName, 40),
+            playerNotes: '',
+            updatedAt: Date.now(),
+          });
+          return { status: 'ok' };
+        }),
+      // Só retira se ainda for a mesma pessoa que o admin viu na tela
+      remove: (characterId, uid) =>
+        adminAction(async (tx) => {
+          const ref = heroRef(state.campaignCode, characterId);
+          const current = await tx.get(ref);
+          if (current.exists() && current.data().uid !== uid) return { status: 'changed' };
+          tx.delete(ref);
+          // Sem isto, quem saiu poderia voltar com o código de recuperação
+          tx.delete(codeRef(state.campaignCode, characterId));
+          return { status: 'ok' };
+        }),
+    };
+
     await listenTable(state.campaignCode);
     state.cloudTable = {
+      admin,
       claim,
       release,
       saveCode,
@@ -163,11 +276,18 @@ if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
         if (state.chosenCharacter) await release(oldTable, state.chosenCharacter.characterId);
         state.partyMembers = [];
         await listenTable(state.campaignCode);
-        await syncSelectionToCloud();
+        await confirmLocalChoice();
       },
     };
-    // Reenvia a escolha guardada neste aparelho; se alguém já a pegou, limpa
-    await syncSelectionToCloud();
+    await confirmLocalChoice();
+    if (recall(ADMIN_KEY)) {
+      try {
+        setAdminMode((await getDoc(adminRef)).exists());
+      } catch (e) {
+        // O código foi trocado: este aparelho deixa de ser admin
+        if (e.code === 'permission-denied') remember(ADMIN_KEY, null);
+      }
+    }
   } catch (e) {
     console.warn('Mesa compartilhada indisponível:', e);
     setSyncPill('local', 'Mesa fora do ar');

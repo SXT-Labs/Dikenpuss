@@ -38,6 +38,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 | `js/busca.js` | Busca por classe, raça e personagem. |
 | `js/recuperacao.js` | Código de recuperação: mostrar, copiar e recuperar o personagem em outro aparelho. |
 | `js/mesa.js` | Regras da mesa compartilhada: reserva perdida, troca de código e atualização ao vivo. |
+| `js/admin.js` | Modo admin da aba *A Mesa*: janela do código, adicionar e remover personagens da mesa. |
 | `js/firebase.js` | `FIREBASE_CONFIG`, login anônimo e Cloud Firestore. Carregado por último; se falhar, o site segue em Modo Local. |
 | `js/ficha.js` | Preenche a ficha oficial em PDF (carregado só no clique): `buildSheetData` / `fillSheet` / `downloadSheet`. |
 | `js/audio.js`, `js/cenario.js` | Som procedural (`GothicAudio`); paralaxe, cinzas e morcegos. |
@@ -55,7 +56,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 ## 4. Deploy (Vercel)
 
-- **Repositório:** `luvtfpn/Site-Campe-es-RPG` (público), branch `main`, pasta `/`.
+- **Repositório:** `luvtfpn/Site-Campe-es-RPG` (privado), branch `main`, pasta `/`.
 - Site estático: não há comando de build nem pasta de saída.
 - Por padrão a Vercel faz o navegador conferir se cada arquivo mudou. Por isso não usamos `?v=` nos endereços: se a hospedagem mudar, reveja isso.
 - Se o endereço do site mudar, troque também `og:url` e `og:image` no `index.html`: a prévia do link precisa do endereço completo.
@@ -109,7 +110,8 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 ### Persistência
 - **Modo Local (`localStorage`):** chaves `cronicas_brumas_character_v2` e `cronicas_brumas_meta_v1`.
 - A escolha de equipamento fica só em `localStorage` (`gear` dentro da escolha); escolhas antigas sem `gear` valem como material básico. Não envie `gear` para `personagens` no Firestore: as regras não aceitam. A cópia dele para recuperação vai em `codigos`.
-- **Mesa conectada:** login anônimo + Firestore em `mesas/{código}/personagens/{characterId}`. Um documento por personagem, então só existe um dono; a troca é feita em transação. Quem limpar os dados do navegador ou trocar de aparelho recupera a posse com o código de recuperação; sem ele, o Mestre libera apagando o documento no Console.
+- **Mesa conectada:** login anônimo + Firestore em `mesas/{código}/personagens/{characterId}`. Um documento por personagem, então só existe um dono; a troca é feita em transação. Quem limpar os dados do navegador ou trocar de aparelho recupera a posse com o código de recuperação; sem ele, o admin libera pelo modo admin.
+- **Modo admin:** 5 toques no título *A Mesa* abrem a janela do código. O código fica no Firestore em `config/admin` (campo `codigo`, 8 caracteres ou mais), criado pelo usuário no Console, e só `firestore.rules` o confere: nunca o coloque no repositório. Trocar o código derruba os admins. Quem o admin adiciona tem `uid: 'admin'`. Ao remover, o admin apaga também o documento em `codigos`, para a pessoa não recuperar o personagem. O aparelho de quem foi removido percebe pela chave `cronicas_brumas_reserva_v1` e solta a escolha.
 - **Código de recuperação:** um por pessoa, guardado em `mesas/{código}/codigos/{characterId}` (`uid`, `codigo`, `equipamento`; só o dono lê). Para recuperar, o site grava o código digitado em `mesas/{código}/provas/{uid}` e troca o `uid` dos dois documentos no mesmo lote. A conferência é toda das regras. **Nunca** compare o código com `request.resource.data`: o Firestore completa campos omitidos com o valor antigo, e isso deixaria roubar personagens. Se as regras publicadas forem antigas, o código só não aparece.
 - **Importante:** preserve sempre os IDs das classes (`barbaro`, `clerigo`, etc.) e personagens (`clerigo-1`, `mago-3`, etc.) para não quebrar escolhas salvas em `localStorage` ou Firestore.
 
@@ -170,7 +172,7 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
 ## 7. Pendências e Pontos de Atenção
 
 - **Imagens dos personagens:** o usuário gera os retratos no Gemini, em lotes, e envia. Já no site: Bárbaro, Bardo, Bruxo, Clérigo, Druida e Feiticeiro completos (18); os demais têm entrada vazia em `CHARACTER_IMAGES` e usam a cena provisória. Ao receber, recortar em 3:4, salvar em WebP (qualidade 84, 864×1152) em `assets/retratos/{id}.webp` e preencher `CHARACTER_IMAGES` (`js/dados/retratos.js`).
-- **Firebase:** ligado ao projeto `maldicaodestrahd` (plano grátis Spark), com login anônimo e Firestore. **As regras com `codigos` e `provas` ainda precisam ser coladas no Console** (tire este aviso quando o usuário confirmar). Se `firestore.rules` mudar, o usuário precisa colar de novo no Console. Para testes, use outro código de mesa (ex.: `teste-tecnico`) e apague o que criar.
+- **Firebase:** ligado ao projeto `maldicaodestrahd` (plano grátis Spark), com login anônimo, Firestore e as regras de `codigos`, `provas` e modo admin já publicadas. Se `firestore.rules` mudar, o usuário precisa colar de novo no Console. Para testes, use outro código de mesa (ex.: `teste-tecnico`) e apague o que criar.
 - **Ficha em PDF:** ao trocar magias, ataques ou textos das fichas, confira se `js/ficha.js` ainda reconhece tudo (magia nova precisa entrar em `SPELLS`; `fillSheet` devolve em `overflow` os campos onde o texto não coube). Aparência e alinhamento ficam em branco para o jogador.
 
 ---
@@ -185,7 +187,7 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
   - Tipos: `feat` (novidade no site), `fix` (correção), `docs` (documentação), `style` (formatação do código, sem mudar o que ele faz), `refactor` (reorganização sem mudar o comportamento), `perf` (desempenho), `test` (testes) e `chore` (manutenção).
   - Mudança visual que a pessoa percebe é `feat` ou `fix`, não `style`.
   - Um assunto por commit. Exemplos: `feat(retratos): adiciona os três retratos do Guerreiro`, `fix(mesa): corrige a troca de código da mesa`.
-- **Autoria dos commits:** sempre no usuário `caue-r`, sem linhas de coautoria ou de sessão do Claude. Antes do primeiro commit: `git config user.name caue-r` e `git config user.email 128007593+caue-r@users.noreply.github.com`.
+- **Autoria dos commits:** sempre no usuário `luvtfpn`, dono da conta da Vercel, sem linhas de coautoria ou de sessão do Claude. Com o repositório privado, a Vercel bloqueou os envios assinados por `caue-r`. Antes do primeiro commit: `git config user.name luvtfpn` e `git config user.email 375329255+luvtfpn@users.noreply.github.com`.
 - Antes de publicar alterações no site:
   1. Validar a sintaxe de todos os arquivos: `find js -name '*.js' -exec node --check {} \;`.
   2. Conferir a integridade de `CLASSES_DATA` em `js/dados/classes.js` (IDs únicos, contagens esperadas).

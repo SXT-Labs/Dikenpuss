@@ -1,4 +1,5 @@
 // Ponto de partida: liga as telas, os cliques e os campos, e abre o site.
+import { adminAdd, adminRemove, leaveAdminMode, tapPartyTitle } from './admin.js';
 import { GothicAudio } from './audio.js';
 import { initAshParticles, initScene } from './cenario.js';
 import { handlePortraitError } from './componentes.js';
@@ -48,6 +49,9 @@ const ACTIONS = {
   'copy-character': copyCharacterSummary,
   'copy-party': copyPartySummary,
   'change-table': updateCampaignCode,
+  'tap-party-title': tapPartyTitle,
+  'admin-remove': ({ id }) => adminRemove(id),
+  'admin-leave': leaveAdminMode,
 };
 
 function filterByRole({ role }, button) {
@@ -61,6 +65,12 @@ function filterByRole({ role }, button) {
 document.addEventListener('click', (e) => {
   const button = e.target.closest('[data-action]');
   if (button) ACTIONS[button.dataset.action](button.dataset, button);
+});
+
+document.addEventListener('submit', (e) => {
+  if (e.target.id !== 'admin-panel') return;
+  e.preventDefault();
+  adminAdd();
 });
 
 document.addEventListener('input', ({ target }) => {
