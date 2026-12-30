@@ -22,6 +22,7 @@ export const state = {
   campaignCode: 'barovia-principal',
   partyMembers: [],
   currentUser: null,
+  isAdmin: false, // só mostra os controles: quem autoriza é o firestore.rules
   cloudTable: null, // preenchido por firebase.js quando a mesa conecta
 };
 

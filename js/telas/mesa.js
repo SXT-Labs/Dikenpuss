@@ -1,4 +1,5 @@
 // Aba A Mesa: quem já escolheu o quê.
+import { renderAdminPanel } from '../admin.js';
 import { renderCharacterPortrait } from '../componentes.js';
 import { getWaxSealSvg } from '../dados/icones.js';
 import { findHero, state } from '../estado.js';
@@ -24,7 +25,7 @@ export function renderPartyView() {
   container.innerHTML = `
     <div class="section-top-bar">
       <div>
-        <h2>A Mesa</h2>
+        <h2 class="party-title" data-action="tap-party-title">A Mesa</h2>
         <p>Acompanhe em tempo real os personagens já escolhidos pelo seu grupo.</p>
       </div>
       <button type="button" class="btn btn-crimson" data-action="copy-party">
@@ -44,6 +45,8 @@ export function renderPartyView() {
         <strong>${displayMembers.length}</strong> ${displayMembers.length === 1 ? 'personagem na mesa' : 'personagens na mesa'}
       </div>
     </div>
+
+    ${state.isAdmin ? renderAdminPanel(state.partyMembers) : ''}
 
     ${
       displayMembers.length === 0
@@ -79,6 +82,11 @@ export function renderPartyView() {
                     ${
                       m.playerNotes
                         ? `<p style="font-size: 0.88rem; color: var(--ink-secondary); border-left: 2px solid var(--moon-dim); padding-left: 8px;">${escapeHtml(m.playerNotes)}</p>`
+                        : ''
+                    }
+                    ${
+                      state.isAdmin && state.partyMembers.length > 0
+                        ? `<button type="button" class="btn btn-ghost admin-remove" data-action="admin-remove" data-id="${char.id}">Remover da mesa</button>`
                         : ''
                     }
                   </article>

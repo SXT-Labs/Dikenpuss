@@ -2472,3 +2472,33 @@ main.container { overflow-x: clip; }
   .brand-title { font-size: 1.1rem; }
   .memorial-btn { padding: 8px 10px; font-size: 0.9rem; }
 }
+
+/* =========================================================================
+ * 23. MODO ADMIN (só na aba A Mesa)
+ * ========================================================================= */
+/* O título recebe 5 toques seguidos: sem selecionar texto nem dar zoom */
+.party-title { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+
+.admin-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 14px;
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  border-color: var(--crimson-bright);
+}
+.admin-head {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.admin-panel select { color-scheme: dark; }
+.admin-panel option, .admin-panel optgroup { background: var(--bg-card); color: var(--ink-primary); }
+.admin-remove { margin-top: auto; }
+@media (max-width: 700px) {
+  .admin-panel { grid-template-columns: minmax(0, 1fr); }
+}

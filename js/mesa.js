@@ -14,8 +14,8 @@ export async function syncSelectionToCloud() {
   return result.status === 'ok';
 }
 
-// Alguém reservou este personagem antes: desfaz a escolha guardada no aparelho
-function loseLocalChoice(playerName) {
+// Alguém reservou este personagem antes, ou um admin o retirou: desfaz a escolha guardada no aparelho
+export function loseLocalChoice(playerName, wasRemoved = false) {
   const { char } = chosenHero();
   state.chosenCharacter = null;
   saveCharacter();
@@ -23,6 +23,10 @@ function loseLocalChoice(playerName) {
   if (state.activeTab === 'selected') renderTab('selected');
   refreshPartyViews(true);
   const name = char?.name || 'Este personagem';
+  if (wasRemoved) {
+    showToast(`${name} saiu da mesa e está livre para escolha.`);
+    return;
+  }
   showToast(playerName && playerName === state.playerName.trim()
     ? `${name} está com ${playerName} em outro aparelho. Se for você, recupere com o código.`
     : `${name} já foi ${genderWord(char, 'escolhid')} por ${playerName || 'outra pessoa'}.`);
@@ -45,7 +49,16 @@ export function refreshPartyViews(force = false) {
 
   const openCards = [...view.querySelectorAll('.sheet-toggle[open]')].map((d) => d.closest('.char-card').id);
   const typing = document.activeElement?.id === 'campaign-code-input' ? document.activeElement.value : null;
+  // O formulário do admin não pode perder o que estava preenchido quando a mesa muda
+  const adminDraft = ['admin-character', 'admin-player'].map((id) => [id, document.getElementById(id)?.value]);
+  const adminFocus = adminDraft.find(([id]) => document.activeElement?.id === id)?.[0];
   renderTab(state.activeTab);
+  adminDraft.forEach(([id, value]) => {
+    const field = document.getElementById(id);
+    if (field && value) field.value = value;
+    if (field?.selectedIndex === -1) field.selectedIndex = 0; // já foi escolhido por alguém
+  });
+  document.getElementById(adminFocus)?.focus();
   view.querySelectorAll('.stagger-card').forEach((el) => el.classList.remove('stagger-card'));
   openCards.forEach((id) => document.getElementById(id)?.querySelector('.sheet-toggle')?.setAttribute('open', ''));
   if (typing !== null) {
