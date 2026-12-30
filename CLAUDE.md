@@ -44,6 +44,8 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 | `js/dados/` | Conteúdo: `classes.js` (`CLASSES_DATA`), `retratos.js` (`CHARACTER_IMAGES`), `atributos.js` e `icones.js`. |
 | `firestore.rules` | Regras de segurança do Firestore. Não são aplicadas sozinhas: precisam ser coladas em Firestore → Regras, no Console do Firebase. |
 | `assets/` | Cenário em SVG (`castelo`, `floresta-longe`, `floresta-perto`, `cemiterio`) e `retratos/` em WebP. |
+| `assets/previa.jpg` | Imagem (1200×630) mostrada quando alguém envia o link do site. |
+| `assets/icone.svg`, `assets/icone-180.png` | Ícone da aba do navegador e da tela inicial do celular. |
 | `assets/ficha-editavel.pdf` | Ficha oficial 2024 em PT-BR enviada pelo usuário, com as texturas de fundo comprimidas (12 MB → 3 MB) e as marcas das caixinhas redesenhadas. |
 | `assets/pdf-lib.esm.min.js` | Biblioteca `pdf-lib` 1.17.1 (licença MIT em `pdf-lib.LICENSE.md`). |
 | `RETRATOS.md` | Descrição visual de cada personagem, pronta para colar numa IA de imagens, com o estilo escolhido pelo usuário. |
@@ -55,6 +57,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - **Repositório:** `luvtfpn/Site-Campe-es-RPG` (público), branch `main`, pasta `/`.
 - Site estático: não há comando de build nem pasta de saída.
 - Por padrão a Vercel faz o navegador conferir se cada arquivo mudou. Por isso não usamos `?v=` nos endereços: se a hospedagem mudar, reveja isso.
+- Se o endereço do site mudar, troque também `og:url` e `og:image` no `index.html`: a prévia do link precisa do endereço completo.
 - O Firebase entra apenas como banco de dados da aba *A Mesa*.
 - Os módulos só funcionam por um servidor: abrir o `index.html` com dois cliques não carrega o site. Para testar: `python3 -m http.server`.
 
