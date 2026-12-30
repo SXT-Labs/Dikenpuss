@@ -9,7 +9,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - **Projeto:** `Site-Campe-es-RPG` — seletor de personagens de **D&D 5e** com estética gótica inspirada em *A Maldição de Strahd* (Baróvia), intitulado **Crônicas das Brumas**.
 - **Idioma:** Português do Brasil (interface, conteúdo, commits e respostas ao usuário).
 - **Stack:** HTML5, CSS3, SVG, Web Audio API e JavaScript vanilla em **módulos ES** (pasta [`js/`](js)), sem bundler, framework, `package.json` ou etapa de build.
-- **Site publicado:** https://bcnl-rpg.vercel.app/ (Vercel; o GitHub Pages está desligado).
+- **Site publicado:** https://site-campe-es-rpg.vercel.app/ (Vercel; o GitHub Pages está desligado).
 
 ---
 
