@@ -180,6 +180,7 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
   - Tipos: `feat` (novidade no site), `fix` (correção), `docs` (documentação), `style` (formatação do código, sem mudar o que ele faz), `refactor` (reorganização sem mudar o comportamento), `perf` (desempenho), `test` (testes) e `chore` (manutenção).
   - Mudança visual que a pessoa percebe é `feat` ou `fix`, não `style`.
   - Um assunto por commit. Exemplos: `feat(retratos): adiciona os três retratos do Guerreiro`, `fix(mesa): corrige a troca de código da mesa`.
+- **Autoria dos commits:** sempre no usuário `caue-r`, sem linhas de coautoria ou de sessão do Claude. Antes do primeiro commit: `git config user.name caue-r` e `git config user.email 128007593+caue-r@users.noreply.github.com`.
 - Antes de publicar alterações no site:
   1. Validar a sintaxe de todos os arquivos: `find js -name '*.js' -exec node --check {} \;`.
   2. Conferir a integridade de `CLASSES_DATA` em `js/dados/classes.js` (IDs únicos, contagens esperadas).
