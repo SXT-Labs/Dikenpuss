@@ -3906,7 +3906,7 @@ async function downloadOfficialSheet() {
   btn.textContent = 'Escrevendo a ficha...';
   let sheet = null;
   try {
-    sheet = await import('./ficha.js');
+    sheet = await import('./ficha.js?v=20261230a');
     const { lostSymbols } = await sheet.downloadSheet({
       char: applyGear(base, state.chosenCharacter.gear),
       cls,

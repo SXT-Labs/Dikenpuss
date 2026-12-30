@@ -165,5 +165,6 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
 - Antes de publicar alterações no site:
   1. Validar a sintaxe de `script.js`, `firebase.js` e `ficha.js` com `node --check`.
   2. Conferir a integridade de `CLASSES_DATA` em `script.js` (IDs únicos, contagens esperadas).
-  3. Fazer commit descritivo em português e `git push origin main`.
-  4. Acompanhar o workflow `pages-build-deployment` até concluir e confirmar `HTTP 200` em https://luvtfpn.github.io/Site-Campe-es-RPG/.
+  3. Trocar a versão `?v=` (data + letra) de `styles.css`, `script.js` e `firebase.js` no `index.html` e de `ficha.js` no `script.js`. Sem isso o navegador pode misturar a página nova com arquivos antigos guardados.
+  4. Fazer commit descritivo em português e `git push origin main`.
+  5. Acompanhar o workflow `pages-build-deployment` até concluir e confirmar `HTTP 200` em https://luvtfpn.github.io/Site-Campe-es-RPG/.

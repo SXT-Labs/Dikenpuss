@@ -775,8 +775,8 @@ main.container {
 }
 
 .magic-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-.casters-title { margin-top: 34px; font-size: 1.6rem; }
-.casters-intro { margin: 6px 0 18px; color: var(--ink-secondary); }
+.casters-title { margin-top: 64px; font-size: 1.6rem; }
+.casters-intro { margin: 10px 0 30px; color: var(--ink-secondary); }
 .caster-card > p { color: var(--moon); font-weight: 600; }
 .caster-card dt { font-weight: 600; color: var(--moon); }
 .caster-card dd { margin: 2px 0 12px; color: var(--ink-secondary); line-height: 1.45; }
