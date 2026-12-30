@@ -112,7 +112,8 @@ export function loadPlayerMeta() {
     if (typeof parsed.playerName === 'string') state.playerName = parsed.playerName;
     if (typeof parsed.playerNotes === 'string') state.playerNotes = parsed.playerNotes;
     if (typeof parsed.recoveryCode === 'string') state.recoveryCode = parsed.recoveryCode;
-    if (typeof parsed.campaignCode === 'string' && parsed.campaignCode.trim()) {
+    // Uma aba aberta desde antes do lançamento pode ter gravado de novo a mesa de testes
+    if (typeof parsed.campaignCode === 'string' && !['', 'barovia-principal'].includes(parsed.campaignCode.trim())) {
       state.campaignCode = parsed.campaignCode.trim();
     }
   } catch (e) {
