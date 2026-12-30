@@ -56,7 +56,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 ## 4. Deploy (Vercel)
 
-- **Repositório:** `luvtfpn/Site-Campe-es-RPG` (público), branch `main`, pasta `/`.
+- **Repositório:** `luvtfpn/Site-Campe-es-RPG` (privado), branch `main`, pasta `/`.
 - Site estático: não há comando de build nem pasta de saída.
 - Por padrão a Vercel faz o navegador conferir se cada arquivo mudou. Por isso não usamos `?v=` nos endereços: se a hospedagem mudar, reveja isso.
 - Se o endereço do site mudar, troque também `og:url` e `og:image` no `index.html`: a prévia do link precisa do endereço completo.
@@ -187,7 +187,7 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
   - Tipos: `feat` (novidade no site), `fix` (correção), `docs` (documentação), `style` (formatação do código, sem mudar o que ele faz), `refactor` (reorganização sem mudar o comportamento), `perf` (desempenho), `test` (testes) e `chore` (manutenção).
   - Mudança visual que a pessoa percebe é `feat` ou `fix`, não `style`.
   - Um assunto por commit. Exemplos: `feat(retratos): adiciona os três retratos do Guerreiro`, `fix(mesa): corrige a troca de código da mesa`.
-- **Autoria dos commits:** sempre no usuário `caue-r`, sem linhas de coautoria ou de sessão do Claude. Antes do primeiro commit: `git config user.name caue-r` e `git config user.email 128007593+caue-r@users.noreply.github.com`.
+- **Autoria dos commits:** sempre no usuário `luvtfpn`, dono da conta da Vercel, sem linhas de coautoria ou de sessão do Claude. Com o repositório privado, a Vercel bloqueou os envios assinados por `caue-r`. Antes do primeiro commit: `git config user.name luvtfpn` e `git config user.email 375329255+luvtfpn@users.noreply.github.com`.
 - Antes de publicar alterações no site:
   1. Validar a sintaxe de todos os arquivos: `find js -name '*.js' -exec node --check {} \;`.
   2. Conferir a integridade de `CLASSES_DATA` em `js/dados/classes.js` (IDs únicos, contagens esperadas).
