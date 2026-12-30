@@ -116,6 +116,6 @@ export function copyPartySummary() {
     })
     .filter(Boolean);
 
-  const text = [`📜 Mesa: ${state.campaignCode} (Crônicas das Brumas)`, ...lines].join('\n');
+  const text = [`📜 Mesa: ${state.campaignCode} (D&P - Dikenpuss)`, ...lines].join('\n');
   copyText(text, 'Resumo da mesa copiado!');
 }

@@ -1,4 +1,4 @@
-# CLAUDE.md — Crônicas das Brumas (Site-Campe-es-RPG)
+# CLAUDE.md — D&P - Dikenpuss (Site-Campe-es-RPG)
 
 Guia de contexto e instruções para assistentes de IA trabalharem neste repositório com segurança, clareza e consistência.
 
@@ -6,7 +6,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 ## 1. Visão Geral
 
-- **Projeto:** `Site-Campe-es-RPG` — seletor de personagens de **D&D 5e** com estética gótica inspirada em *A Maldição de Strahd* (Baróvia), intitulado **Crônicas das Brumas**.
+- **Projeto:** `Site-Campe-es-RPG` — seletor de personagens de **D&D 5.5** com estética gótica inspirada em *A Maldição de Strahd* (Baróvia), intitulado **D&P - Dikenpuss**, com o subtítulo *Dungeons and Dragons 5.5*. O nome antigo era *Crônicas das Brumas*: ele continua só nas chaves `cronicas_brumas_*` do navegador, que não podem mudar para não apagar as escolhas salvas.
 - **Idioma:** Português do Brasil (interface, conteúdo, commits e respostas ao usuário).
 - **Stack:** HTML5, CSS3, SVG, Web Audio API e JavaScript vanilla em **módulos ES** (pasta [`js/`](js)), sem bundler, framework, `package.json` ou etapa de build.
 - **Site publicado:** https://site-campe-es-rpg.vercel.app/ (Vercel; o GitHub Pages está desligado).
@@ -46,7 +46,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 | `js/dados/` | Conteúdo: `classes.js` (`CLASSES_DATA`), `retratos.js` (`CHARACTER_IMAGES`), `atributos.js` e `icones.js`. |
 | `firestore.rules` | Regras de segurança do Firestore. Não são aplicadas sozinhas: precisam ser coladas em Firestore → Regras, no Console do Firebase. |
 | `assets/` | Cenário em SVG (`castelo`, `floresta-longe`, `floresta-perto`, `cemiterio`) e `retratos/` em WebP. |
-| `assets/previa.jpg` | Imagem (1200×630) mostrada quando alguém envia o link do site. |
+| `assets/previa.jpg` | Imagem (1200×630) mostrada quando alguém envia o link do site. O título está desenhado nela: se o nome mudar, refaça a imagem. |
 | `assets/icone.svg`, `assets/icone-180.png` | Ícone da aba do navegador e da tela inicial do celular. |
 | `assets/ficha-editavel.pdf` | Ficha oficial 2024 em PT-BR enviada pelo usuário, com as texturas de fundo comprimidas (12 MB → 3 MB) e as marcas das caixinhas redesenhadas. |
 | `assets/pdf-lib.esm.min.js` | Biblioteca `pdf-lib` 1.17.1 (licença MIT em `pdf-lib.LICENSE.md`). |

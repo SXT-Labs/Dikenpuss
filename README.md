@@ -1,8 +1,8 @@
-# Crônicas das Brumas
+# D&P - Dikenpuss
 
 **Acesse o site:** https://site-campe-es-rpg.vercel.app/
 
-Site para escolher personagens prontos de D&D 5e, inspirado em *A Maldição de Strahd*: 12 classes, 36 personagens de nível 3, ficha oficial em PDF e mesa compartilhada em tempo real.
+Site para escolher personagens prontos de Dungeons and Dragons 5.5, para a campanha *A Maldição de Strahd*: 12 classes, 36 personagens de nível 3, ficha oficial em PDF e mesa compartilhada em tempo real.
 
 HTML, CSS e JavaScript puros, sem etapa de build. Para rodar no computador:
 
