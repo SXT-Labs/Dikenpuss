@@ -39,6 +39,9 @@ export function renderCharactersView() {
         <button type="button" class="btn btn-crimson" data-action="switch-tab" data-tab="classes">
           Ir para as Classes →
         </button>
+        <button type="button" class="btn" data-action="switch-tab" data-tab="heroes">
+          Ver Todos os Heróis
+        </button>
       </div>
     `;
     return;
@@ -55,6 +58,9 @@ export function renderCharactersView() {
         ← Voltar às Classes
       </button>
       <div class="class-switch-group">
+        <button type="button" class="btn btn-ghost" data-action="switch-tab" data-tab="heroes">
+          Todos os Heróis
+        </button>
         <button type="button" class="btn btn-ghost" data-action="step-class" data-offset="-1" title="Classe anterior: ${prevCls.name}">
           ← ${prevCls.name}
         </button>

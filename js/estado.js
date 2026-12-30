@@ -13,6 +13,8 @@ export const state = {
   storyFrom: 'characters',
   roleFilter: 'Todas',
   searchQuery: '',
+  heroQuery: '',
+  heroSort: { key: 'name', reverse: false },
   activeClassId: null,
   chosenCharacter: null,
   playerName: '',

@@ -11,6 +11,7 @@ import { initHistory, registerTabs, renderTab, switchTab, updateTabIndicator } f
 import { copyRecoveryCode, openRecovery } from './recuperacao.js';
 import { renderClassesGrid } from './telas/classes.js';
 import { renderGuideAttributes, rollFateDie } from './telas/guia.js';
+import { renderHeroesView, sortHeroes } from './telas/herois.js';
 import { closeStory, openStory, readStoryOf, renderStoryView } from './telas/historia.js';
 import { copyPartySummary, renderPartyView } from './telas/mesa.js';
 import { copyCharacterSummary, downloadOfficialSheet, renderSelectedView } from './telas/meu-personagem.js';
@@ -18,6 +19,7 @@ import { openCharacter, openClass, renderCharactersView, stepClass } from './tel
 
 registerTabs({
   classes: renderClassesGrid,
+  heroes: renderHeroesView,
   characters: renderCharactersView,
   story: renderStoryView,
   selected: renderSelectedView,
@@ -33,6 +35,7 @@ const ACTIONS = {
   'open-memorial': openMemorial,
   'close-dialog': (_, button) => button.closest('dialog').close(),
   'filter-role': filterByRole,
+  'sort-heroes': sortHeroes,
   'open-class': ({ id, direction }) => openClass(id, direction),
   'step-class': ({ offset }) => stepClass(Number(offset)),
   'open-character': ({ id }) => openCharacter(id),
@@ -56,7 +59,7 @@ const ACTIONS = {
 
 function filterByRole({ role }, button) {
   state.roleFilter = role;
-  document.querySelector('.filter-btn.active').classList.remove('active');
+  button.parentElement.querySelector('.filter-btn.active').classList.remove('active');
   button.classList.add('active');
   GothicAudio.playFilterClick();
   renderTab('classes');
@@ -77,6 +80,9 @@ document.addEventListener('input', ({ target }) => {
   if (target.id === 'class-search') {
     state.searchQuery = target.value;
     renderTab('classes');
+  } else if (target.id === 'hero-search') {
+    state.heroQuery = target.value;
+    renderTab('heroes');
   } else if (target.dataset.playerField) {
     updatePlayerMeta(target.dataset.playerField, target.value);
   }

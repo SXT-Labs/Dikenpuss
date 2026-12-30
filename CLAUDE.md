@@ -30,7 +30,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 | `js/main.js` | Ponto de partida: lista de ações dos botões (`ACTIONS`), registro das telas e inicialização. |
 | `js/estado.js` | `state`, `localStorage` e consultas sobre personagens (`findHero`, `chosenHero`, `findClaimByOther`, `genderWord`). |
 | `js/navegacao.js` | Troca de telas (`switchTab`, `renderTab`) e histórico do navegador. |
-| `js/telas/` | Uma tela por arquivo: `guia`, `classes`, `personagens`, `historia`, `meu-personagem` e `mesa`. |
+| `js/telas/` | Uma tela por arquivo: `guia`, `classes`, `herois`, `personagens`, `historia`, `meu-personagem` e `mesa`. |
 | `js/componentes.js` | Pedaços de tela repetidos: retrato, medidores, etiquetas, atributos e ficha completa. |
 | `js/escolha.js` | Escolher, trocar e largar personagem (inclui a janela de equipamento). |
 | `js/equipamento.js` | Cálculo de CA, ataques e moedas conforme o equipamento (`applyGear`). |
@@ -70,6 +70,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 ### Abas principais (`switchTab`)
 1. **Guia Rápido** (`#view-guide`) — explicação dos 6 atributos, tabela/fórmula `(Valor − 10) ÷ 2`, mini glossário (`PV`, `CA`, Proficiência, Iniciativa), seção *Magia Sem Mistério* (espaços, atributo de conjuração, CD etc.), comparação entre Mago, Feiticeiro e Bruxo e simulador de `d20` (`rollFateDie`).
 2. **Classes** (`#view-classes`) — lista as 12 classes com busca por classe, raça, personagem, subclasse ou antecedente e filtro por papel (*Linha de Frente*, *Conjurador*, *Suporte*, *Especialista*).
+   - **Todos os Heróis** (`#view-heroes`, sem botão no menu) — miniaturas dos 36 personagens, que crescem com o mouse, com busca (`searchHeroes`) e ordem por nome, vida ou classe (`sortHeroes`). Aberta pelos botões *Ver todos os heróis* da abertura, de Classes e de Personagens. `FACE_AT`, em `js/telas/herois.js`, centraliza o rosto de cada retrato: ao trocar uma imagem, confira a miniatura.
 3. **Personagens** (`#view-characters`) — 3 personagens por classe com cartões interativos, atributos e cartão cinza "Escolhido por…" quando outra pessoa já pegou.
 4. **Meu Personagem** (`#view-selected`) — ficha resumida da escolha atual, barras de atributos, dois maiores trunfos, detalhes completos da ficha (quando presentes), nome/anotações do jogador e botão de copiar resumo.
 5. **A Mesa** (`#view-party`) — visão do grupo filtrada por código de campanha (`barovia-principal` por padrão) e cópia do resumo da mesa.

@@ -44,7 +44,7 @@ export function refreshPartyViews(force = false) {
   lastPartyKey = key;
 
   // Meu Personagem tem campos de texto: redesenhar apagaria o que a pessoa está digitando
-  if (!['classes', 'characters', 'story', 'party'].includes(state.activeTab)) return;
+  if (!['classes', 'heroes', 'characters', 'story', 'party'].includes(state.activeTab)) return;
   const view = document.getElementById(`view-${state.activeTab}`);
 
   const openCards = [...view.querySelectorAll('.sheet-toggle[open]')].map((d) => d.closest('.char-card').id);

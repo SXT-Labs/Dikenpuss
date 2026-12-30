@@ -16,10 +16,11 @@ export const isNavigating = () => state.isTransitioning || isGoingBack;
 
 const viewOf = (tab) => document.getElementById(`view-${tab}`);
 
-const TAB_ORDER = ['guide', 'classes', 'characters', 'story', 'selected', 'party'];
+const TAB_ORDER = ['guide', 'classes', 'heroes', 'characters', 'story', 'selected', 'party'];
 
-// A história não tem botão próprio no menu: fica destacada a aba de onde a pessoa veio
+// Telas sem botão próprio no menu: a história destaca a aba de onde a pessoa veio, e os heróis, Personagens
 function navTabOf(tabName) {
+  if (tabName === 'heroes') return 'characters';
   return tabName === 'story' ? state.storyFrom : tabName;
 }
 

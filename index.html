@@ -134,6 +134,7 @@
         </p>
         <div class="hero-actions">
           <button type="button" class="btn btn-crimson" data-action="switch-tab" data-tab="classes">Escolher minha classe</button>
+          <button type="button" class="btn" data-action="switch-tab" data-tab="heroes">Ver todos os heróis</button>
           <button type="button" class="btn" data-action="read-guide">Primeira vez? Leia o guia</button>
         </div>
       </div>
@@ -355,9 +356,14 @@
             Escolha uma vocação para conhecer três personagens prontos com atributos distribuídos e conceito definido.
           </p>
         </div>
-        <button type="button" class="btn btn-ghost" data-action="switch-tab" data-tab="guide">
-          ← Guia Rápido
-        </button>
+        <div class="top-bar-actions">
+          <button type="button" class="btn btn-ghost" data-action="switch-tab" data-tab="guide">
+            ← Guia Rápido
+          </button>
+          <button type="button" class="btn btn-crimson" data-action="switch-tab" data-tab="heroes">
+            Ver Todos os Heróis
+          </button>
+        </div>
       </div>
 
       <div class="filters-bar">
@@ -384,6 +390,43 @@
       <div id="classes-empty" class="tome-card empty-state" style="display: none;">
         <h2>Nada encontrado</h2>
         <p>Tente outra palavra, como “elfo” ou “mago”, ou escolha outro papel.</p>
+      </div>
+    </section>
+
+    <!-- Todos os Heróis: miniaturas dos 36 personagens (aberta pelos botões "Ver todos os heróis") -->
+    <section id="view-heroes" class="view-section" aria-labelledby="heroes-title">
+      <div class="section-top-bar">
+        <div>
+          <h2 id="heroes-title">Todos os Heróis</h2>
+          <p>Os 36 personagens lado a lado. Escolha um rosto para abrir a ficha.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" data-action="switch-tab" data-tab="classes">
+          Ver por Classe
+        </button>
+      </div>
+
+      <div class="filters-bar">
+        <div id="hero-sort" class="filter-ribbons" role="group" aria-label="Ordenar heróis">
+          <span class="sort-label">Ordenar por</span>
+          <button type="button" class="filter-btn active" data-action="sort-heroes" data-sort="name">Nome <span class="sort-arrow" aria-hidden="true"></span></button>
+          <button type="button" class="filter-btn" data-action="sort-heroes" data-sort="hp">Vida <span class="sort-arrow" aria-hidden="true"></span></button>
+          <button type="button" class="filter-btn" data-action="sort-heroes" data-sort="class">Classe <span class="sort-arrow" aria-hidden="true"></span></button>
+        </div>
+
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="hero-search" type="text" placeholder="Nome, raça ou classe" aria-label="Buscar herói por nome, raça ou classe" />
+        </div>
+      </div>
+
+      <div id="heroes-count" class="results-count tabular" aria-live="polite"></div>
+      <div id="heroes-grid" class="heroes-grid"></div>
+      <div id="heroes-empty" class="tome-card empty-state" hidden>
+        <h2>Nenhum herói encontrado</h2>
+        <p>Tente outra palavra, como “elfa”, “anão ladino” ou “suporte”.</p>
       </div>
     </section>
 

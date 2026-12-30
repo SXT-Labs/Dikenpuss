@@ -25,10 +25,11 @@ function buildPortraitPlaceholderMarkup(characterId, classId) {
   `;
 }
 
-export function renderCharacterPortrait(character, cls) {
+// Só a imagem (ou a cena provisória), sem a moldura em arco
+export function renderPortraitImage(character, cls) {
   const rawUrl = CHARACTER_IMAGES[character.id];
   const imageUrl = typeof rawUrl === 'string' ? rawUrl.trim() : '';
-  const inner = imageUrl
+  return imageUrl
     ? `<img
         class="portrait-img"
         src="${imageUrl}"
@@ -37,13 +38,16 @@ export function renderCharacterPortrait(character, cls) {
         data-portrait="${character.id}"
       />`
     : buildPortraitPlaceholderMarkup(character.id, cls.id);
-  return `<div style="position: relative;"><div class="arch-window">${inner}</div>${ARCH_OUTLINE}</div>`;
+}
+
+export function renderCharacterPortrait(character, cls) {
+  return `<div style="position: relative;"><div class="arch-window">${renderPortraitImage(character, cls)}</div>${ARCH_OUTLINE}</div>`;
 }
 
 // Se a foto não carregar, volta para a cena provisória
 export function handlePortraitError(img) {
   const charId = img.dataset.portrait;
-  img.closest('.arch-window').innerHTML = buildPortraitPlaceholderMarkup(charId, charId.split('-')[0]);
+  img.closest('.arch-window, .thumb-art').innerHTML = buildPortraitPlaceholderMarkup(charId, charId.split('-')[0]);
 }
 
 export function animateStatBars(scopeEl) {

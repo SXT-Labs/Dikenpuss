@@ -54,6 +54,20 @@ function characterWords(char) {
   return wordsOf([char.name, char.race, char.subclass, char.background, ...aliases].join(' '));
 }
 
+// Tela Todos os Heróis: cada palavra pode ser da classe, do papel, da raça ou do personagem
+export function searchHeroes(query) {
+  const all = CLASSES_DATA.flatMap((cls) => cls.characters.map((char) => ({ cls, char })));
+  if (!query.trim()) return all;
+  const terms = searchTerms(query);
+  if (!terms.length) return [];
+  const run = (allowTypos) => all.filter(({ cls, char }) => {
+    const words = [...characterWords(char), ...wordsOf(`${cls.name} ${cls.role}`)];
+    return terms.every((t) => termMatches(t, words, allowTypos));
+  });
+  const exact = run(false);
+  return exact.length ? exact : run(true);
+}
+
 export function searchAll(query, role) {
   const terms = searchTerms(query);
   const inRole = CLASSES_DATA.filter((cls) => role === 'Todas' || cls.role === role);
