@@ -177,9 +177,13 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
 - As ilustrações devem ser originais ou de uso livre: o repositório é público, então não publique arte oficial dos livros.
 - Toda animação nova precisa respeitar `prefers-reduced-motion`.
 - Preserve a funcionalidade opcional (campos novos em personagens devem ser tratados com fallback).
+- **Commits sempre semânticos** (Conventional Commits), em português: `tipo(escopo): descrição`, com verbo no presente, letra minúscula e sem ponto final. O escopo é opcional.
+  - Tipos: `feat` (novidade no site), `fix` (correção), `docs` (documentação), `style` (formatação do código, sem mudar o que ele faz), `refactor` (reorganização sem mudar o comportamento), `perf` (desempenho), `test` (testes) e `chore` (manutenção).
+  - Mudança visual que a pessoa percebe é `feat` ou `fix`, não `style`.
+  - Um assunto por commit. Exemplos: `feat(retratos): adiciona os três retratos do Guerreiro`, `fix(mesa): corrige a troca de código da mesa`.
 - Antes de publicar alterações no site:
   1. Validar a sintaxe de todos os arquivos: `find js -name '*.js' -exec node --check {} \;`.
   2. Conferir a integridade de `CLASSES_DATA` em `js/dados/classes.js` (IDs únicos, contagens esperadas).
   3. Abrir o site num servidor local e conferir que o console não mostra erros.
-  4. Fazer commit descritivo em português e `git push origin main`.
+  4. Fazer commit semântico (formato acima) e `git push origin main`.
   5. Conferir na Vercel se a publicação terminou e abrir o site.
