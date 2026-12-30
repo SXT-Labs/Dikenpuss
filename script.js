@@ -4022,7 +4022,7 @@ async function downloadOfficialSheet() {
   btn.textContent = 'Escrevendo a ficha...';
   let sheet = null;
   try {
-    sheet = await import('./ficha.js?v=20261230b');
+    sheet = await import('./ficha.js?v=20261230c');
     const { lostSymbols } = await sheet.downloadSheet({
       char: applyGear(base, state.chosenCharacter.gear),
       cls,
