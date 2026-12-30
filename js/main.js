@@ -4,7 +4,7 @@ import { GothicAudio } from './audio.js';
 import { initAshParticles, initScene } from './cenario.js';
 import { handlePortraitError } from './componentes.js';
 import { handleClearChoice, openGearDialog } from './escolha.js';
-import { loadPlayerMeta, loadSavedCharacter, state, updatePlayerMeta } from './estado.js';
+import { loadPlayerMeta, loadSavedCharacter, resetForLaunch, state, updatePlayerMeta } from './estado.js';
 import { openMemorial } from './janelas.js';
 import { savePlayerMetaNow, updateCampaignCode } from './mesa.js';
 import { initHistory, registerTabs, renderTab, switchTab, updateTabIndicator } from './navegacao.js';
@@ -95,6 +95,7 @@ document.addEventListener('error', ({ target }) => {
 
 initScene();
 renderGuideAttributes();
+resetForLaunch();
 loadPlayerMeta();
 loadSavedCharacter();
 initHistory();

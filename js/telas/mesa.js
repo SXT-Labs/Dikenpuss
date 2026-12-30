@@ -2,7 +2,7 @@
 import { renderAdminPanel } from '../admin.js';
 import { renderCharacterPortrait } from '../componentes.js';
 import { getWaxSealSvg } from '../dados/icones.js';
-import { findHero, state } from '../estado.js';
+import { DEFAULT_TABLE, findHero, state } from '../estado.js';
 import { copyText, escapeHtml, showToast } from '../util.js';
 
 // Sem ninguém na nuvem (ou em Modo Local), mostra a própria escolha da pessoa
@@ -37,7 +37,7 @@ export function renderPartyView() {
       <div style="flex: 1; min-width: 210px;">
         <label class="field-label" for="campaign-code-input">Código da Campanha / Mesa</label>
         <div style="display: flex; gap: 8px;">
-          <input id="campaign-code-input" type="text" class="gothic-input" value="${escapeHtml(state.campaignCode)}" placeholder="barovia-principal" />
+          <input id="campaign-code-input" type="text" class="gothic-input" value="${escapeHtml(state.campaignCode)}" placeholder="${DEFAULT_TABLE}" />
           <button type="button" class="btn btn-ghost" data-action="change-table">Aplicar</button>
         </div>
       </div>

@@ -1,6 +1,6 @@
 // Regras da mesa compartilhada: quem pegou cada personagem e o que redesenhar quando muda.
 // A conexão com o Firebase fica em firebase.js, que preenche state.cloudTable.
-import { chosenHero, genderWord, saveCharacter, savePlayerMetaLocal, state, updateSelectedDot } from './estado.js';
+import { chosenHero, DEFAULT_TABLE, genderWord, saveCharacter, savePlayerMetaLocal, state, updateSelectedDot } from './estado.js';
 import { renderTab } from './navegacao.js';
 import { saveRecovery } from './recuperacao.js';
 import { plainText, showToast } from './util.js';
@@ -104,7 +104,7 @@ export async function updateCampaignCode() {
   const input = document.getElementById('campaign-code-input');
   if (!input) return;
   const typed = input.value.trim();
-  const clean = typed ? cleanTableCode(typed) : 'barovia-principal';
+  const clean = typed ? cleanTableCode(typed) : DEFAULT_TABLE;
   if (!clean) {
     showToast('Use letras ou números no código da mesa.');
     return;

@@ -73,7 +73,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
    - **Todos os Heróis** (`#view-heroes`, sem botão no menu) — miniaturas dos 36 personagens, que crescem com o mouse, com busca (`searchHeroes`) e ordem por nome, vida ou classe (`sortHeroes`). Aberta pelos botões *Ver todos os heróis* da abertura, de Classes e de Personagens. `FACE_AT`, em `js/telas/herois.js`, centraliza o rosto de cada retrato: ao trocar uma imagem, confira a miniatura.
 3. **Personagens** (`#view-characters`) — 3 personagens por classe com cartões interativos, atributos e cartão cinza "Escolhido por…" quando outra pessoa já pegou.
 4. **Meu Personagem** (`#view-selected`) — ficha resumida da escolha atual, barras de atributos, dois maiores trunfos, detalhes completos da ficha (quando presentes), nome/anotações do jogador e botão de copiar resumo.
-5. **A Mesa** (`#view-party`) — visão do grupo filtrada por código de campanha (`barovia-principal` por padrão) e cópia do resumo da mesa.
+5. **A Mesa** (`#view-party`) — visão do grupo filtrada por código de campanha (`barovia-oficial` por padrão) e cópia do resumo da mesa.
 
 ### Regras da organização
 - **Cliques:** nada de `onclick` no HTML. Use `data-action="nome"` (com `data-id` etc. para os detalhes) e registre a ação em `ACTIONS`, no `main.js`. Campos do jogador usam `data-player-field`.
@@ -110,6 +110,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 ### Persistência
 - **Modo Local (`localStorage`):** chaves `cronicas_brumas_character_v2` e `cronicas_brumas_meta_v1`.
+- **Zerar as escolhas de todos:** troque `LAUNCH` e `DEFAULT_TABLE` em `js/estado.js`. A mesa nova começa vazia e cada aparelho esquece o personagem uma vez (`resetForLaunch`). Os testes antigos ficaram na mesa `barovia-principal`.
 - A escolha de equipamento fica só em `localStorage` (`gear` dentro da escolha); escolhas antigas sem `gear` valem como material básico. Não envie `gear` para `personagens` no Firestore: as regras não aceitam. A cópia dele para recuperação vai em `codigos`.
 - **Mesa conectada:** login anônimo + Firestore em `mesas/{código}/personagens/{characterId}`. Um documento por personagem, então só existe um dono; a troca é feita em transação. Quem limpar os dados do navegador ou trocar de aparelho recupera a posse com o código de recuperação; sem ele, o admin libera pelo modo admin.
 - **Modo admin:** 5 toques no título *A Mesa* abrem a janela do código. O código fica no Firestore em `config/admin` (campo `codigo`, 8 caracteres ou mais), criado pelo usuário no Console, e só `firestore.rules` o confere: nunca o coloque no repositório. Trocar o código derruba os admins. Quem o admin adiciona tem `uid: 'admin'`. Ao remover, o admin apaga também o documento em `codigos`, para a pessoa não recuperar o personagem. O aparelho de quem foi removido percebe pela chave `cronicas_brumas_reserva_v1` e solta a escolha.

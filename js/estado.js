@@ -6,6 +6,13 @@ const STORAGE_KEY = 'cronicas_brumas_character_v2';
 
 const META_STORAGE_KEY = 'cronicas_brumas_meta_v1';
 
+export const DEFAULT_TABLE = 'barovia-oficial';
+
+// Zera as escolhas de todos: mude LAUNCH e DEFAULT_TABLE juntos. Cada aparelho esquece o
+// personagem uma única vez, na próxima visita, e passa para a mesa nova. O nome continua salvo.
+const LAUNCH = 'oficial-1';
+const LAUNCH_KEY = 'cronicas_brumas_lancamento_v1';
+
 export const state = {
   activeTab: 'guide',
   isTransitioning: false,
@@ -21,7 +28,7 @@ export const state = {
   playerNotes: '',
   recoveryCode: '',
   recoverySavedFor: null, // personagem cujo código já está guardado na mesa
-  campaignCode: 'barovia-principal',
+  campaignCode: DEFAULT_TABLE,
   partyMembers: [],
   currentUser: null,
   isAdmin: false, // só mostra os controles: quem autoriza é o firestore.rules
@@ -51,6 +58,19 @@ export const claimedByText = (char, claim) =>
 // Concorda com os pronomes: genderWord(char, 'escolhid') -> escolhido, escolhida ou escolhide
 export function genderWord(char, stem) {
   return stem + ({ 'ela/dela': 'a', 'elu/delu': 'e' }[char?.pronouns] || 'o');
+}
+
+export function resetForLaunch() {
+  try {
+    if (localStorage.getItem(LAUNCH_KEY) === LAUNCH) return;
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('cronicas_brumas_reserva_v1');
+    localStorage.setItem(LAUNCH_KEY, LAUNCH);
+    const { playerName } = JSON.parse(localStorage.getItem(META_STORAGE_KEY)) || {};
+    localStorage.setItem(META_STORAGE_KEY, JSON.stringify({ playerName }));
+  } catch (e) {
+    console.warn('Erro ao zerar as escolhas de teste:', e);
+  }
 }
 
 export function loadSavedCharacter() {
