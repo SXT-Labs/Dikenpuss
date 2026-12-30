@@ -56,7 +56,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 
 ### Abas principais (`switchTab`)
 1. **Guia Rápido** (`#view-guide`) — explicação dos 6 atributos, tabela/fórmula `(Valor − 10) ÷ 2`, mini glossário (`PV`, `CA`, Proficiência, Iniciativa), seção *Magia Sem Mistério* (espaços, atributo de conjuração, CD etc.), comparação entre Mago, Feiticeiro e Bruxo e simulador de `d20` (`rollFateDie`).
-2. **Classes** (`#view-classes`) — lista as 12 classes com busca por texto e filtro por papel (*Linha de Frente*, *Conjurador*, *Suporte*, *Especialista*).
+2. **Classes** (`#view-classes`) — lista as 12 classes com busca por classe, raça, personagem, subclasse ou antecedente e filtro por papel (*Linha de Frente*, *Conjurador*, *Suporte*, *Especialista*).
 3. **Personagens** (`#view-characters`) — 3 personagens por classe com cartões interativos, atributos e cartão cinza "Escolhido por…" quando outra pessoa já pegou.
 4. **Meu Personagem** (`#view-selected`) — ficha resumida da escolha atual, barras de atributos, dois maiores trunfos, detalhes completos da ficha (quando presentes), nome/anotações do jogador e botão de copiar resumo.
 5. **A Mesa** (`#view-party`) — visão do grupo filtrada por código de campanha (`barovia-principal` por padrão) e cópia do resumo da mesa.
@@ -79,6 +79,8 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - `switchTab()` / `releaseBats()` — troca de página com véu de bruma sutil e revoada de morcegos no sentido da navegação.
 - `recordRoute()` / `handlePopState()` — cada tela é uma entrada no histórico do navegador; o Voltar passa pelas telas, fecha janelas abertas e devolve a rolagem. Navegue sempre por `switchTab()`; use `replace: true` para trocas dentro da mesma tela.
 - `askConfirm()` — janela de confirmação ao limpar ou trocar de personagem. `genderWord(char, 'escolhid')` faz a concordância com os pronomes: use em todo texto sobre um personagem.
+- `searchAll()` — busca sem acento, gênero ou plural, com tolerância a uma letra errada. Ao criar uma raça nova, inclua os outros nomes dela em `RACE_ALIASES`.
+- `openMemorial()` — homenagem *"Sempre aqui"* (botão branco na barra). O visual claro e angelical destoa do site de propósito, a pedido do usuário.
 - `cleanTableCode()` — código da mesa sem acento nem símbolos.
 - O nome do jogador é obrigatório na janela de escolha (`openGearDialog`).
 - `initAshParticles()` — partículas de cinza/brasa em `<canvas>`.

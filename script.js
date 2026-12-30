@@ -2590,9 +2590,14 @@ function initHistory() {
 }
 
 function placeScroll({ scroll = 0, anchor }) {
+  let top = scroll;
   const card = anchor && document.getElementById(anchor);
-  if (card) card.scrollIntoView({ block: 'start', behavior: 'instant' });
-  else window.scrollTo({ top: scroll, behavior: 'instant' });
+  if (card) {
+    // offsetTop ignora a animação de entrada, que desloca o cartão por um instante
+    top = -(document.querySelector('header').offsetHeight + 14);
+    for (let el = card; el; el = el.offsetParent) top += el.offsetTop;
+  }
+  window.scrollTo({ top, behavior: 'instant' });
 }
 
 function switchTab(targetTab, options = {}) {
@@ -2786,33 +2791,135 @@ function renderGuideAttributes() {
   ).join('');
 }
 
+/* Busca por classe, raça, nome, subclasse ou antecedente. Ignora acentos, gênero e plural. */
+// Outros nomes de cada raça: o primeiro item é comparado com `race`, sem acentos
+const RACE_ALIASES = [
+  [/^an(ao|ae)\b/, 'anao ana anae dwarf'],
+  [/duergar/, 'duegar'],
+  [/^(elf|alt[aeo] elf)/, 'elfo elfa elfe elf'],
+  [/^alt[aeo] elf/, 'alto alta alte high'],
+  [/drow/, 'negro negra negre escuro escura escure'],
+  [/silvestre/, 'floresta wood'],
+  [/^elf[aeo] do mar/, 'aquatico aquatica aquatique marinho sea'],
+  [/^eladrin/, 'elfo elfa elfe feerico'],
+  [/^shadar/, 'shadarkai elfo elfa elfe sombras'],
+  [/^gnom/, 'gnomo gnoma gnome'],
+  [/bosque/, 'floresta'],
+  [/profundezas/, 'svirfneblin profundo profunda'],
+  [/^pequenin/, 'pequenino pequenina pequenine halfling'],
+  [/^tiferin/, 'tiferino tiferina tiferine tieflino tieflina tiefling'],
+  [/^draconat/, 'draconato draconata draconate dragonborn dragao'],
+  [/^human/, 'humano humana humane human'],
+  [/^golias/, 'goliath gigante'],
+  [/^orc/, 'meio'],
+  [/^gith/, 'gith'],
+];
+const SEARCH_IGNORED = new Set(['de', 'do', 'da', 'dos', 'das', 'e', 'o', 'a', 'os', 'as']);
+
+const wordsOf = (text) => plainText(text).split(/[^a-z0-9]+/).filter(Boolean);
+
+function searchTerms(query) {
+  return wordsOf(query)
+    .filter((w) => !SEARCH_IGNORED.has(w))
+    .map((w) => (w.length > 3 ? w.replace(/oes$/, 'ao').replace(/s$/, '') : w));
+}
+
+// Uma letra trocada, faltando ou sobrando
+function isTypoOf(term, word) {
+  if (Math.abs(term.length - word.length) > 1) return false;
+  let i = 0;
+  while (i < term.length && term[i] === word[i]) i += 1;
+  return (
+    term.slice(i + 1) === word.slice(i + 1) || term.slice(i) === word.slice(i + 1) || term.slice(i + 1) === word.slice(i)
+  );
+}
+
+const termMatches = (term, words, allowTypos) =>
+  words.some((w) => w.startsWith(term) || (allowTypos && term.length >= 5 && isTypoOf(term, w)));
+
+function characterWords(char) {
+  const race = plainText(char.race);
+  const aliases = RACE_ALIASES.filter(([pattern]) => pattern.test(race)).map(([, names]) => names);
+  return wordsOf([char.name, char.race, char.subclass, char.background, ...aliases].join(' '));
+}
+
+function searchAll(query, role) {
+  const terms = searchTerms(query);
+  const inRole = CLASSES_DATA.filter((cls) => role === 'Todas' || cls.role === role);
+  if (!query.trim()) return { classes: inRole, characters: [] };
+  if (!terms.length) return { classes: [], characters: [] };
+
+  const run = (allowTypos) => ({
+    classes: inRole.filter((cls) => {
+      const words = wordsOf(`${cls.name} ${cls.role} ${cls.description}`);
+      return terms.every((t) => termMatches(t, words, allowTypos));
+    }),
+    characters: inRole.flatMap((cls) => {
+      const className = wordsOf(cls.name);
+      return cls.characters
+        .filter((char) => {
+          const words = characterWords(char);
+          // "anão guerreiro" combina raça e classe; só "guerreiro" mostra apenas a classe
+          return (
+            terms.some((t) => termMatches(t, words, allowTypos)) &&
+            terms.every((t) => termMatches(t, words, allowTypos) || termMatches(t, className, allowTypos))
+          );
+        })
+        .map((char) => ({ cls, char }));
+    }),
+  });
+  const exact = run(false);
+  return exact.classes.length || exact.characters.length ? exact : run(true);
+}
+
+// Abre a classe já no cartão do personagem encontrado
+function openCharacter(characterId) {
+  if (state.isTransitioning || isGoingBack) return;
+  state.activeClassId = characterId.split('-')[0];
+  switchTab('characters', { direction: 'forward', force: true, anchor: `card-${characterId}` });
+}
+
+function renderCharacterResults(results) {
+  document.getElementById('character-results').innerHTML = !results.length ? '' : `
+    <h3 class="character-results-title">Personagens</h3>
+    <div class="character-results-grid">
+      ${results.map(({ cls, char }) => {
+        const claimed = findClaimByOther(char.id);
+        const isMine = state.chosenCharacter?.characterId === char.id;
+        const status = claimed
+          ? `${genderWord(char, 'Escolhid')} por ${escapeHtml(claimed.playerName || 'outra pessoa')}`
+          : isMine ? 'Seu personagem' : '';
+        return `
+          <button type="button" class="character-result ${claimed ? 'is-taken' : ''}" onclick="openCharacter('${char.id}')">
+            <span class="character-result-portrait" aria-hidden="true">${renderCharacterPortrait(char, cls)}</span>
+            <span class="character-result-text">
+              <strong>${char.name}</strong>
+              <span>${char.race}</span>
+              <span>${cls.name} · ${char.pronouns}</span>
+              ${status ? `<em>${status}</em>` : ''}
+            </span>
+          </button>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
 function renderClassesGrid() {
   const grid = document.getElementById('classes-grid');
   const empty = document.getElementById('classes-empty');
   const countEl = document.getElementById('classes-count');
-  const q = plainText(state.searchQuery.trim());
+  const { classes: filtered, characters } = searchAll(state.searchQuery, state.roleFilter);
 
-  const filtered = CLASSES_DATA.filter((cls) => {
-    const matchRole = state.roleFilter === 'Todas' || cls.role === state.roleFilter;
-    const matchQuery =
-      !q ||
-      plainText(cls.name).includes(q) ||
-      plainText(cls.role).includes(q) ||
-      plainText(cls.description).includes(q);
-    return matchRole && matchQuery;
-  });
+  const count = (n, one, many) => (n ? `${n} ${n === 1 ? one : many}` : '');
+  const found = [
+    count(filtered.length, 'classe', 'classes'),
+    count(characters.length, 'personagem', 'personagens'),
+  ].filter(Boolean).join(' e ');
+  countEl.textContent = found ? `Exibindo ${found}` : 'Nenhum resultado';
 
-  countEl.textContent = filtered.length === 1
-    ? 'Exibindo 1 classe'
-    : `Exibindo ${filtered.length} classes`;
-
-  if (filtered.length === 0) {
-    grid.innerHTML = '';
-    empty.style.display = 'block';
-    return;
-  }
-
-  empty.style.display = 'none';
+  empty.style.display = found ? 'none' : 'block';
+  renderCharacterResults(characters);
   grid.innerHTML = filtered
     .map(
       (cls, i) => `
@@ -3277,6 +3384,15 @@ function askConfirm({ title, text, confirmLabel }) {
     dialog.addEventListener('close', () => resolve(answer), { once: true });
     dialog.showModal();
   });
+}
+
+// Homenagem "Sempre aqui"; tocar fora da carta também fecha
+function openMemorial() {
+  const dialog = document.getElementById('memorial-dialog');
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+  dialog.showModal();
 }
 
 // editOnly: já é o personagem da pessoa e ela só quer trocar o equipamento
@@ -3906,7 +4022,7 @@ async function downloadOfficialSheet() {
   btn.textContent = 'Escrevendo a ficha...';
   let sheet = null;
   try {
-    sheet = await import('./ficha.js?v=20261230a');
+    sheet = await import('./ficha.js?v=20261230b');
     const { lostSymbols } = await sheet.downloadSheet({
       char: applyGear(base, state.chosenCharacter.gear),
       cls,

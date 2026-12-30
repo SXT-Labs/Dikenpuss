@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=20261230a" />
+  <link rel="stylesheet" href="styles.css?v=20261230b" />
 </head>
 <body>
 
@@ -77,6 +77,7 @@
           <span class="sync-dot" aria-hidden="true"></span>
           <span id="sync-status-text">Modo Local</span>
         </span>
+        <button type="button" class="memorial-btn" onclick="openMemorial()">Sempre aqui</button>
         <button id="audio-toggle-btn" type="button" class="audio-btn" onclick="GothicAudio.toggle()" aria-pressed="false">
           <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
           <span id="audio-label">Som Ambiente</span>
@@ -338,15 +339,16 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input id="class-search" type="text" placeholder="Buscar classe ou estilo..." aria-label="Buscar classe ou estilo" />
+          <input id="class-search" type="text" placeholder="Classe, raça ou personagem" aria-label="Buscar classe, raça ou personagem" />
         </div>
       </div>
 
-      <div id="classes-count" class="results-count tabular">Exibindo 12 classes</div>
+      <div id="classes-count" class="results-count tabular" aria-live="polite">Exibindo 12 classes</div>
       <div id="classes-grid" class="classes-grid"></div>
+      <div id="character-results"></div>
       <div id="classes-empty" class="tome-card empty-state" style="display: none;">
-        <h2>Nenhuma classe encontrada</h2>
-        <p>Tente limpar a busca ou escolher outro papel.</p>
+        <h2>Nada encontrado</h2>
+        <p>Tente outra palavra, como “elfo” ou “mago”, ou escolha outro papel.</p>
       </div>
     </section>
 
@@ -379,11 +381,30 @@
   <dialog id="gear-dialog" class="gear-dialog" aria-labelledby="gear-title"></dialog>
   <dialog id="confirm-dialog" class="gear-dialog confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text"></dialog>
 
+  <!-- Homenagem aberta pelo botão "Sempre aqui" -->
+  <dialog id="memorial-dialog" class="memorial-dialog" aria-labelledby="memorial-title">
+    <div class="memorial-feathers" aria-hidden="true"><svg viewBox="0 0 24 60"><path d="M12 2C20 14 21 34 13 48L12 58L11 48C3 34 4 14 12 2Z"/></svg><svg viewBox="0 0 24 60"><path d="M12 2C20 14 21 34 13 48L12 58L11 48C3 34 4 14 12 2Z"/></svg><svg viewBox="0 0 24 60"><path d="M12 2C20 14 21 34 13 48L12 58L11 48C3 34 4 14 12 2Z"/></svg><svg viewBox="0 0 24 60"><path d="M12 2C20 14 21 34 13 48L12 58L11 48C3 34 4 14 12 2Z"/></svg><svg viewBox="0 0 24 60"><path d="M12 2C20 14 21 34 13 48L12 58L11 48C3 34 4 14 12 2Z"/></svg><svg viewBox="0 0 24 60"><path d="M12 2C20 14 21 34 13 48L12 58L11 48C3 34 4 14 12 2Z"/></svg></div>
+    <div class="memorial-body">
+      <span class="memorial-halo" aria-hidden="true"></span>
+      <h2 id="memorial-title">Sempre aqui</h2>
+      <p>Em memória de</p>
+      <ul class="memorial-names">
+        <li>Nyrph</li>
+        <li>Naberius</li>
+        <li>Combelli</li>
+        <li>Gurius</li>
+      </ul>
+      <p class="memorial-text">A bruma leva muita coisa, mas nunca o lugar de vocês nesta mesa.</p>
+      <p class="memorial-honor">Com menção honrosa para <strong>Carrapicho</strong> e <strong>Tyrion</strong></p>
+      <button type="button" class="memorial-close" onclick="this.closest('dialog').close()">Até sempre</button>
+    </div>
+  </dialog>
+
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261230a"></script>
+  <script src="script.js?v=20261230b"></script>
 
   <!-- Mesa compartilhada: só conecta quando FIREBASE_CONFIG (script.js) está preenchido -->
-  <script type="module" src="firebase.js?v=20261230a"></script>
+  <script type="module" src="firebase.js?v=20261230b"></script>
 </body>
 </html>
