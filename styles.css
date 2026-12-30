@@ -2146,6 +2146,19 @@ footer {
 .char-card:hover .arch-outline { color: var(--moon); }
 .char-card.is-selected .arch-outline { color: var(--crimson-bright); }
 
+/* Retrato clicável do cartão: abre a história */
+.portrait-btn {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+}
+.portrait-btn .arch-window { transition: filter 0.3s ease; }
+.portrait-btn:hover .arch-window { filter: brightness(1.12); }
+/* O selo e o aviso ficam por cima da foto, mas deixam o clique passar */
+.portrait-wrap > .claimed-badge,
+.portrait-wrap > .wax-seal-floating { pointer-events: none; }
+
 .arch-moon {
   position: absolute;
   left: 50%;

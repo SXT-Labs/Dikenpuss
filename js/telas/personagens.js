@@ -99,7 +99,11 @@ export function renderCharactersView() {
               <span class="sheen-layer" aria-hidden="true"></span>
               <div style="position: relative;" class="portrait-wrap">
                 ${claimedByOther ? `<span class="claimed-badge">${claimedByText(char, claimedByOther)}</span>` : ''}
-                ${renderCharacterPortrait(char, cls)}
+                ${char.story ? `
+                  <button type="button" class="portrait-btn" data-action="open-story" data-id="${char.id}" title="Ler a história" aria-label="Ler a história de ${escapeHtml(char.name)}">
+                    ${renderCharacterPortrait(char, cls)}
+                  </button>
+                ` : renderCharacterPortrait(char, cls)}
                 ${isSelected ? getWaxSealSvg(false) : ''}
               </div>
 

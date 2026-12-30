@@ -88,7 +88,7 @@ Guia de contexto e instruções para assistentes de IA trabalharem neste reposit
 - `renderCharMetaPills(char)` — exibe etiquetas (`pronouns`, `race`, `subclass`, `background`), destacando `elu/delu` quando `isNeutral: true`.
 - `renderCharVitals(char)` — medidores separados e animados: Nível (d20), Pontos de Vida (coração) e Classe de Armadura (escudo).
 - `initScene()` / `updateSceneDim()` — paralaxe do cenário, escurecimento ao rolar ou trocar de aba e efeito de clique nos botões.
-- `openStory(id, from)` / `renderStoryView()` — página da história (`#view-story`), aberta pelo botão *"História"* dos cartões e de *Meu Personagem*. Usa `char.story` (dois parágrafos: infância; juventude e motivo de ir a Baróvia).
+- `openStory(id, from)` / `renderStoryView()` — página da história (`#view-story`), aberta pelo retrato e pelo botão *"História"* dos cartões, e pelo botão de *Meu Personagem*. Usa `char.story` (dois parágrafos: infância; juventude e motivo de ir a Baróvia).
 - `renderCharPersonality(char)` — exibe a breve descrição de personalidade no cartão e em *Meu Personagem*.
 - `renderCharSheetDetails(char)` — exibe a *"Ficha Completa"* a partir de `char.details` (combate, salvaguardas, ataques, perícias, características, magias, talentos, traços, ferramentas, idiomas e equipamento), em *Meu Personagem* e no botão *"Ver ficha completa"* de cada cartão.
 - `openGearDialog()` / `applyGear(char, gear)` — escolha entre material básico e dinheiro, separada para classe e antecedente. `char.gear` guarda pacotes, PO e a CA sem a armadura do pacote; `applyGear` devolve o personagem com CA, ataques e equipamento ajustados.
