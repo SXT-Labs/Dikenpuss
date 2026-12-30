@@ -171,7 +171,7 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
 
 ## 7. Pendências e Pontos de Atenção
 
-- **Imagens dos personagens:** o usuário gera os retratos no Gemini, em lotes, e envia. Já no site: Bárbaro, Bardo, Bruxo, Clérigo, Druida e Feiticeiro completos (18); os demais têm entrada vazia em `CHARACTER_IMAGES` e usam a cena provisória. Ao receber, recortar em 3:4, salvar em WebP (qualidade 84, 864×1152) em `assets/retratos/{id}.webp` e preencher `CHARACTER_IMAGES` (`js/dados/retratos.js`).
+- **Imagens dos personagens:** o usuário gera os retratos no Gemini, em lotes, e envia. Já no site: todas as classes, menos Paladino e Patrulheiro (30); esses 6 têm entrada vazia em `CHARACTER_IMAGES` e usam a cena provisória. Ao receber, recortar em 3:4, salvar em WebP (qualidade 84, 864×1152) em `assets/retratos/{id}.webp` e preencher `CHARACTER_IMAGES` (`js/dados/retratos.js`).
 - **Firebase:** ligado ao projeto `maldicaodestrahd` (plano grátis Spark), com login anônimo, Firestore e as regras de `codigos`, `provas` e modo admin já publicadas. Se `firestore.rules` mudar, o usuário precisa colar de novo no Console. Para testes, use outro código de mesa (ex.: `teste-tecnico`) e apague o que criar.
 - **Ficha em PDF:** ao trocar magias, ataques ou textos das fichas, confira se `js/ficha.js` ainda reconhece tudo (magia nova precisa entrar em `SPELLS`; `fillSheet` devolve em `overflow` os campos onde o texto não coube). Aparência e alinhamento ficam em branco para o jogador.
 

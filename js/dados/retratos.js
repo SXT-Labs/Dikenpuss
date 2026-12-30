@@ -32,24 +32,24 @@ export const CHARACTER_IMAGES = {
   "feiticeiro-3": "assets/retratos/feiticeiro-3.webp", // Ariel Calatrovão — Tempestade-Muda (elu/delu)
 
   // Guerreiro
-  "guerreiro-1": "", // Seraphina Falone — Lâmina-de-Segredos (ela/dela)
-  "guerreiro-2": "", // Evendur Evenwood — Duas-Lâminas (ele/dele)
-  "guerreiro-3": "", // Geth Galanodel — Flecha-Certa (elu/delu)
+  "guerreiro-1": "assets/retratos/guerreiro-1.webp", // Seraphina Falone — Lâmina-de-Segredos (ela/dela)
+  "guerreiro-2": "assets/retratos/guerreiro-2.webp", // Evendur Evenwood — Duas-Lâminas (ele/dele)
+  "guerreiro-3": "assets/retratos/guerreiro-3.webp", // Geth Galanodel — Flecha-Certa (elu/delu)
 
   // Ladino
-  "ladino-1": "", // Meriele Amastacia — Passo-de-Pergaminho (ela/dela)
-  "ladino-2": "", // Thoradin Ungart — Quebra-Cadeado (ele/dele)
-  "ladino-3": "", // Rowan Evenwood — Sem-Algemas (elu/delu)
+  "ladino-1": "assets/retratos/ladino-1.webp", // Meriele Amastacia — Passo-de-Pergaminho (ela/dela)
+  "ladino-2": "assets/retratos/ladino-2.webp", // Thoradin Ungart — Quebra-Cadeado (ele/dele)
+  "ladino-3": "assets/retratos/ladino-3.webp", // Rowan Evenwood — Sem-Algemas (elu/delu)
 
   // Mago
-  "mago-1": "", // Jhessail Greycastle — Da Academia Perdida (ela/dela)
-  "mago-2": "", // Ander Liadon — Olho-na-Névoa (ele/dele)
-  "mago-3": "", // Dagnal Brushgather — Runa-Viva (elu/delu)
+  "mago-1": "assets/retratos/mago-1.webp", // Jhessail Greycastle — Da Academia Perdida (ela/dela)
+  "mago-2": "assets/retratos/mago-2.webp", // Ander Liadon — Olho-na-Névoa (ele/dele)
+  "mago-3": "assets/retratos/mago-3.webp", // Dagnal Brushgather — Runa-Viva (elu/delu)
 
   // Monge
-  "monge-1": "", // Tadeu Maré-Mansa — Punho-Mudo (ele/dele)
-  "monge-2": "", // Zofia Penanoite — Do Claustro Alto (ela/dela)
-  "monge-3": "", // Noa Lascapedra — Passo-de-Poeira (elu/delu)
+  "monge-1": "assets/retratos/monge-1.webp", // Tadeu Maré-Mansa — Punho-Mudo (ele/dele)
+  "monge-2": "assets/retratos/monge-2.webp", // Zofia Penanoite — Do Claustro Alto (ela/dela)
+  "monge-3": "assets/retratos/monge-3.webp", // Noa Lascapedra — Passo-de-Poeira (elu/delu)
 
   // Paladino
   "paladino-1": "", // Dama Isolda Claraval — Da Aurora (ela/dela)
