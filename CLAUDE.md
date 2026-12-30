@@ -132,9 +132,9 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
 | `barbaro-2` | Olga Neveterna | `ela/dela` | Golias (Gigante do Gelo) | Guarda | Trilha do Coração Selvagem | 32 | 13 |
 | `barbaro-3` | Sasha Nonaguarda | `elu/delu` | Orc | Soldado | Trilha do Fanático | 32 | 13 |
 | `bardo-1` | Milena Florabril | `ela/dela` | Eladrin (Primavera) | Artista | Colégio do Glamour | 21 | 13 |
-| `bardo-2` | Teodor Cordanegra | `ele/dele` | Tiferino (Linhagem de Mefistófeles) | Acólito | Colégio do Conhecimento | 21 | 13 |
+| `bardo-2` | Teodor Cordanegra | `ele/dele` | Tiefling (Linhagem de Mefistófeles) | Acólito | Colégio do Conhecimento | 21 | 13 |
 | `bardo-3` | Jari Bomcaneco | `elu/delu` | Pequenine | Charlatão | Colégio da Dança | 21 | 16 |
-| `bruxo-1` | Morian Novenoites | `ele/dele` | Tiferino (Legado Ctônico) | Eremita | Patrono O Grande Antigo | 24 | 13 |
+| `bruxo-1` | Morian Novenoites | `ele/dele` | Tiefling (Legado Ctônico) | Eremita | Patrono O Grande Antigo | 24 | 13 |
 | `bruxo-2` | Catarina Cinzamar | `ela/dela` | Humana | Nobre | Patrono Ínfero | 21 | 13 |
 | `bruxo-3` | Vesper Semninho | `elu/delu` | Elfe (Drow) | Andarilho | Patrono Arquifada | 21 | 13 |
 | `clerigo-1` | Euphemia Greenbottle | `ela/dela` | Pequenina | Fazendeira | Domínio da Vida | 30 | 16 |
@@ -160,7 +160,7 @@ Regras usadas (fonte: Livro do Jogador 2024, que **não fica no repositório**: 
 | `monge-3` | Noa Lascapedra | `elu/delu` | Gnome das Rochas | Andarilho | Combatente das Sombras | 21 | 15 |
 | `paladino-1` | Dama Isolda Claraval | `ela/dela` | Aasimar | Nobre | Juramento da Devoção | 25 | 18 |
 | `paladino-2` | Godfrey Macieira | `ele/dele` | Humano | Soldado | Juramento da Vingança | 34 | 18 |
-| `paladino-3` | Auren Espinheiro | `elu/delu` | Tiferine (Legado Infernal) | Artista | Juramento dos Anciões | 25 | 18 |
+| `paladino-3` | Auren Espinheiro | `elu/delu` | Tiefling (Legado Infernal) | Artista | Juramento dos Anciões | 25 | 18 |
 | `patrulheiro-1` | Lúcia Pegadaleve | `ela/dela` | Pequenina | Guia | Senhor das Feras | 25 | 15 |
 | `patrulheiro-2` | Gregor Fundofalso | `ele/dele` | Anão | Criminoso | Vigilante das Sombras | 31 | 15 |
 | `patrulheiro-3` | Yael Tardeflor | `elu/delu` | Draconate (Verde) | Andarilho | Andarilho Feérico | 25 | 15 |

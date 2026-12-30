@@ -17,7 +17,7 @@ const RACE_ALIASES = [
   [/bosque/, 'floresta'],
   [/profundezas/, 'svirfneblin profundo profunda'],
   [/^pequenin/, 'pequenino pequenina pequenine halfling'],
-  [/^tiferin/, 'tiferino tiferina tiferine tieflino tieflina tiefling'],
+  [/^tiefling/, 'tiferino tiferina tiferine tieflino tieflina tiefling'],
   [/^draconat/, 'draconato draconata draconate dragonborn dragao'],
   [/^human/, 'humano humana humane human'],
   [/^golias/, 'goliath gigante'],

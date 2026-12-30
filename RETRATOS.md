@@ -55,10 +55,10 @@ Estilo: pintura digital semirrealista de fantasia sombria, pinceladas visíveis,
 
 ### Teodor Cordanegra (`bardo-2`)
 
-Violinista do Diabo · Tiferino (Linhagem de Mefistófeles) · ele/dele · Inspiração da história: Paganini, o "violinista do Diabo", e o Noturno dos X-Men.
+Violinista do Diabo · Tiefling (Linhagem de Mefistófeles) · ele/dele · Inspiração da história: Paganini, o "violinista do Diabo", e o Noturno dos X-Men.
 
 ```text
-Tiferino de uns 30 anos, magro, rosto longo e aristocrático. Pele vermelha escura, chifres de carneiro estriados e curvados para baixo ao lado do rosto, orelhas pontudas. Cabelo preto comprido preso de qualquer jeito, com fios soltos no rosto. Olhos azul-elétricos, com brilho frio de brasa azul. Casaco preto de concerto com gola alta, puído nos punhos, símbolo sagrado de pergaminho no pescoço. Segura um violino antigo de cordas pretas. Olhar melancólico. Fundo verde-azulado com luz de vela.
+Tiefling de uns 30 anos, magro, rosto longo e aristocrático. Pele vermelha escura, chifres de carneiro estriados e curvados para baixo ao lado do rosto, orelhas pontudas. Cabelo preto comprido preso de qualquer jeito, com fios soltos no rosto. Olhos azul-elétricos, com brilho frio de brasa azul. Casaco preto de concerto com gola alta, puído nos punhos, símbolo sagrado de pergaminho no pescoço. Segura um violino antigo de cordas pretas. Olhar melancólico. Fundo verde-azulado com luz de vela.
 
 Estilo: pintura digital semirrealista de fantasia sombria, pinceladas visíveis, contornos limpos, rosto muito expressivo e com textura, luz de recorte fria vinda de trás, sombras profundas, roupas detalhadas, fundo simples e enevoado em poucas cores. Retrato de busto, câmera na altura dos olhos, um único personagem. Imagem vertical 3:4. Sem texto, sem moldura, sem assinatura e sem marca-d'água.
 ```
@@ -77,10 +77,10 @@ Estilo: pintura digital semirrealista de fantasia sombria, pinceladas visíveis,
 
 ### Morian Novenoites (`bruxo-1`)
 
-Do Poço Seco · Tiferino (Legado Ctônico) · ele/dele · Inspiração da história: A menina Jessica McClure, resgatada de um poço, e o Doutor Estranho.
+Do Poço Seco · Tiefling (Legado Ctônico) · ele/dele · Inspiração da história: A menina Jessica McClure, resgatada de um poço, e o Doutor Estranho.
 
 ```text
-Tiferino de uns 32 anos, traços finos e serenos. Pele cinza-arroxeada, chifres longos e estriados que se curvam para baixo ao lado do rosto. Cabelo preto na altura do queixo, úmido, colado à testa. Olhos totalmente negros com um ponto de luz violeta. Manto de eremita azul-petróleo com capuz caído, ervas secas presas ao cinto, livro fechado com correntes contra o peito. Cabeça um pouco inclinada, como quem escuta alguém fora da cena. Fundo verde-água escuro, com um círculo de luz fraca no alto, como a boca de um poço visto de dentro.
+Tiefling de uns 32 anos, traços finos e serenos. Pele cinza-arroxeada, chifres longos e estriados que se curvam para baixo ao lado do rosto. Cabelo preto na altura do queixo, úmido, colado à testa. Olhos totalmente negros com um ponto de luz violeta. Manto de eremita azul-petróleo com capuz caído, ervas secas presas ao cinto, livro fechado com correntes contra o peito. Cabeça um pouco inclinada, como quem escuta alguém fora da cena. Fundo verde-água escuro, com um círculo de luz fraca no alto, como a boca de um poço visto de dentro.
 
 Estilo: pintura digital semirrealista de fantasia sombria, pinceladas visíveis, contornos limpos, rosto muito expressivo e com textura, luz de recorte fria vinda de trás, sombras profundas, roupas detalhadas, fundo simples e enevoado em poucas cores. Retrato de busto, câmera na altura dos olhos, um único personagem. Imagem vertical 3:4. Sem texto, sem moldura, sem assinatura e sem marca-d'água.
 ```
@@ -353,10 +353,10 @@ Estilo: pintura digital semirrealista de fantasia sombria, pinceladas visíveis,
 
 ### Auren Espinheiro (`paladino-3`)
 
-Cruz-de-Ferro · Tiferine (Legado Infernal) · elu/delu · Inspiração da história: O Hellboy e São Francisco de Assis.
+Cruz-de-Ferro · Tiefling (Legado Infernal) · elu/delu · Inspiração da história: O Hellboy e São Francisco de Assis.
 
 ```text
-Tiferine de aparência andrógina, uns 25 anos, atlétique e radiante. Pele vermelho-escura, chifres longos curvados para cima, com flores brancas silvestres e heras enroladas. Cabelo preto comprido e ondulado, solto. Olhos dourados sem pupila, calorosos. Cota de malha escurecida com videiras de ferro forjadas, ramo de espinheiro florido no escudo, alaúde às costas. Mancha de terra na bochecha. Sorriso luminoso e desafiador. Fundo verde-floresta com luz suave de vela embaixo.
+Tiefling de aparência andrógina, uns 25 anos, atlétique e radiante. Pele vermelho-escura, chifres longos curvados para cima, com flores brancas silvestres e heras enroladas. Cabelo preto comprido e ondulado, solto. Olhos dourados sem pupila, calorosos. Cota de malha escurecida com videiras de ferro forjadas, ramo de espinheiro florido no escudo, alaúde às costas. Mancha de terra na bochecha. Sorriso luminoso e desafiador. Fundo verde-floresta com luz suave de vela embaixo.
 
 Estilo: pintura digital semirrealista de fantasia sombria, pinceladas visíveis, contornos limpos, rosto muito expressivo e com textura, luz de recorte fria vinda de trás, sombras profundas, roupas detalhadas, fundo simples e enevoado em poucas cores. Retrato de busto, câmera na altura dos olhos, um único personagem. Imagem vertical 3:4. Sem texto, sem moldura, sem assinatura e sem marca-d'água.
 ```
